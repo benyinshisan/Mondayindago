@@ -1,0 +1,42 @@
+# Experiment configuration for the CartPole Indago-lite study.
+# Bounds are [x, x_dot, theta, theta_dot]; theta is in radians.
+
+env:
+  name: cartpole
+  max_steps: 200
+
+spaces:
+  # The agent is trained with this narrower domain randomisation.
+  train:
+    low: [-0.20, -0.20, -0.08, -0.20]
+    high: [0.20, 0.20, 0.08, 0.20]
+  # Testing uses a wider operational domain: the induced distribution shift is
+  # what creates failures for an otherwise competent policy.  Initial velocities
+  # are the main stress dimension; theta stays inside the 12-degree termination
+  # limit so that episodes are not trivially invalid from step zero.
+  eval:
+    low: [-1.00, -1.20, -0.15, -1.20]
+    high: [1.00, 1.20, 0.15, 1.20]
+
+agent:
+  algo: PPO
+  total_timesteps: 50000
+  checkpoint_freq: 2500
+  seed: 0
+  device: cpu
+
+dataset:
+  n_configs_per_checkpoint: 120
+  n_final_configs: 600
+  seed: 1
+
+surrogate:
+  filter_percent: 30
+  layers: [1, 2, 3]
+  seeds: [0, 1, 2, 3, 4]
+
+search:
+  n_configs: 30
+  n_trials: 5
+  max_evals: 800
+  sample_size: 1000

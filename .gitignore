@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Experiment artefacts (large / regenerable)
+logs/
+models/
+results/**/cache/
+results/**/raw/
+*.pt
+*.zip
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Reference checkout (kept outside the repository normally)
+reference/

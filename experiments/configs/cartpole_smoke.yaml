@@ -1,0 +1,35 @@
+# Fast smoke configuration used to validate the pipeline end to end.
+env:
+  name: cartpole
+  max_steps: 200
+
+spaces:
+  train:
+    low: [-0.20, -0.20, -0.08, -0.20]
+    high: [0.20, 0.20, 0.08, 0.20]
+  eval:
+    low: [-1.00, -1.20, -0.15, -1.20]
+    high: [1.00, 1.20, 0.15, 1.20]
+
+agent:
+  algo: PPO
+  total_timesteps: 12000
+  checkpoint_freq: 3000
+  seed: 0
+  device: cpu
+
+dataset:
+  n_configs_per_checkpoint: 40
+  n_final_configs: 200
+  seed: 1
+
+surrogate:
+  filter_percent: 30
+  layers: [1, 2]
+  seeds: [0, 1]
+
+search:
+  n_configs: 8
+  n_trials: 2
+  max_evals: 200
+  sample_size: 200
