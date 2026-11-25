@@ -1,41 +1,40 @@
-# 课程论文大纲与写作计划
+# 课程论文大纲（换题后）：官方 Indago Parking 复现
 
-> 工作标题：**基于代理模型的深度强化学习智能体测试：Indago 的轻量复现与实证分析**
+> 工作标题：**官方 Indago 的 Parking 复现：代理模型引导搜索是否优于 sampling？**
 >
-> 英文标题：*Testing Deep Reinforcement Learning Agents with Surrogate Models: A Lightweight Reproduction and Empirical Study on CartPole*
+> 英文标题：*Reproducing Indago on Parking: Does Surrogate-Guided Search Beat Sampling?*
 >
-> 目标篇幅：8–12 页（中文正文约 6,000–8,000 字），图表 4–6 个，参考文献 15–25 条。
+> 目标：8–12 页中文技术论文（>5 页硬要求）；主结果只使用 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 中的 Parking 数据。CartPole 早期探索不作为论文结果。
 
 ---
 
 ## 0. 论文定位
 
-这不是一篇提出全新算法的论文，而是一篇**复现型实证论文（reproduction study）**，贡献在于：
+这是一篇**复现型实证论文**，不是新算法论文。贡献：
 
-1. 在可复现的轻量试验台上完整实现 Indago 的“训练失败 → 代理模型 → 显著性引导搜索”流程；
-2. 用受控实验拆解显著性变异、失败种子、HC/GA 的贡献；
-3. 把代理模型的**保真度**与搜索**收益**联系起来，讨论“低 precision 的代理模型为什么仍然有用”；
-4. 诚实报告与原论文的差异、分布偏移与外部效度限制。
+1. 用官方预训练 agent + 已训 surrogate，在 Parking 上跑通 Indago 的 sampling / HC / GA 全链路。
+2. 给出 100 配置 × 6 方法的失败数与输入/输出多样性基线。
+3. 发现 **failure seeds 是 Indago 有效的关键**；HC+failure 只比 sampling 多 11%，不是论文总体的 50%。
+4. 系统记录官方复现的 11 条工程 blocker，给后续复现者一个可操作的 checklist。
 
-写作时要避免的雷区：
+**不要写**：
 
-- 不要声称“复现了论文的三个案例”或“复现了论文数值”；我们只做方法级复现。
-- 不要把 CartPole 的结论外推到所有 DRL 任务；在讨论与威胁部分明确边界。
-- 不要把“失败更多”直接等同于“测试更好”；要同时报告多样性、成本和失败可解性（若有）。
+- “我们复现了论文三个案例”；
+- “Indago 在 Parking 上多 50%”；
+- 把 CartPole 的数字混进正式结果。
 
 ---
 
 ## 1. 摘要（250–350 字）
 
-建议结构：
+结构：
 
-1. 背景：DRL 智能体在安全关键场景中的测试需求；随机测试低效。
-2. 方法：Indago 用训练交互数据训练失败代理模型，以显著性引导的 HC/GA 搜索失败配置。
-3. 工作：我们在 CartPole 上实现轻量复现，比较 10 种方法，5 次重复，报告失败数、输入/输出多样性与代理模型保真度。
-4. 结果：代理模型引导方法显著多于 random；显著性变异与失败种子的作用依赖于分布偏移；HC 与 GA 存在“数量 vs 多样性”权衡。
-5. 结论：机制可复现，但代理模型质量、配置空间几何与搜索预算是决定收益的关键因素。
+1. 背景：DRL 测试；Indago 用训练失败训练代理模型，引导搜索失败配置。
+2. 工作：按官方 README 在 Parking 上复现；预训练 HER agent + 24 维 AVF；sampling / HC / GA × rnd/fail；100 配置/方法；失败数 + k-means 多样性 + Mann–Whitney。
+3. 结果：sampling 18、HC+failure 20（1.11×，p=0.875）、GA+failure 16；failure seeds 使 HC 1→20、GA 5→16；HC+failure 的失败更多样（k=5 输入 coverage 1.00/entropy 0.89 vs sampling 0.20/0.00）。
+4. 结论：Parking 单案例不支持“多 50%”，但与论文 Parking 表的 13 vs 13 持平方向一致；GA 的 27 未复现；官方复现的工程门槛很高。
 
-关键词：深度强化学习；软件测试；代理模型；搜索-based testing；复现研究
+关键词：深度强化学习；软件测试；代理模型；Indago；复现研究；Parking
 
 ---
 
@@ -43,28 +42,22 @@
 
 ### 2.1 问题
 
-- DRL 从游戏走向自动驾驶、机器人、推荐系统；失败代价高。
-- 测试的难点：输入是环境配置/序列，空间大；每次执行要跑仿真器；失败稀疏。
+- DRL 智能体在安全关键场景中的测试需求。
+- 环境配置空间大、真实执行昂贵、失败稀疏。
 - 随机测试与 sampling 的局限。
 
-### 2.2 已有工作与缺口
+### 2.2 Indago 与缺口
 
-- Uesato et al. 的 sampling：随机候选 + 分类器挑选。
-- Indago：训练失败作为监督 + 局部搜索 + saliency。
-- 缺口：复现成本高（MuJoCo/Unity），缺少对“代理模型质量—搜索收益”关系的系统分析。
+- Indago：训练失败 → 分类器 → saliency + HC/GA。
+- 原论文：三个案例，声称比 sampling 多 50% 失败、多样性高 78%/74%。
+- 缺口：官方复现门槛高（Python 3.6、MuJoCo 2.0、Unity），独立复现证据少；Parking 单案例是否支持 50% 未知。
 
 ### 2.3 本文工作
 
-- 方法级复现 + CartPole 受控试验台。
-- 10 种方法 × 5 次重复 × 30 配置。
-- 贡献列表（对应第 0 节）。
-
-### 2.4 主要发现（预览）
-
-- 代理模型引导方法普遍优于 random；sampling 是强基线。
-- 显著性变异在部分设置下提升失败数/多样性，但不是万能。
-- 失败种子的收益受训练/测试分布偏移影响。
-- 代理模型 precision 高不代表搜索一定好；搜索空间几何与局部性很重要。
+- 官方 Parking 复现（预训练工件）。
+- 6 种方法 × 100 配置；失败数、多样性、统计检验。
+- 工程 blocker 清单。
+- 主要发现预览（1.11×，不是 50%；failure seeds 关键；HC 更多样）。
 
 ---
 
@@ -72,25 +65,23 @@
 
 ### 3.1 DRL 与环境配置
 
-- MDP 简要定义；策略；episode；成功/失败。
-- 环境配置（初始状态、物理参数、地图）作为测试输入。
-- domain randomization 与训练失败。
+- MDP、策略、episode、成功/失败。
+- 环境配置作为测试输入；Parking 的 24 维编码（20 维 parked-vehicle one-hot + goal_lane + heading + position）。
 
-### 3.2 DRL 测试相关工作
+### 3.2 DRL 测试
 
-- 对抗攻击（观测扰动）vs 环境配置测试（本文）。
-- 覆盖率/多样性驱动测试。
-- 搜索-based testing：随机、进化、贝叶斯优化。
-- 代理模型/替代模型在测试中的应用。
+- 对抗攻击（观测扰动）vs 环境配置测试。
+- 覆盖率/多样性驱动测试；搜索-based testing；代理模型。
 
 ### 3.3 Indago
 
-- 方法概述；与 sampling 的区别；三个案例。
-- 复现包与工程门槛。
+- 方法概述；与 sampling 的区别；原论文三案例与结论。
+- 官方复现包与工件。
 
-### 3.4 本文与上述工作的关系
+### 3.4 复现研究
 
-- 不提出新算法；验证机制、拆解组件、讨论边界条件。
+- 复现型论文的价值：验证结论、暴露工程门槛、报告偏差。
+- 本文定位。
 
 ---
 
@@ -98,154 +89,161 @@
 
 ### 4.1 问题形式化
 
-- 配置空间 $E$，有效性约束；失败函数 $f^*: E \to \{0,1\}$。
-- 目标：在预算 $B$ 内生成 $T$ 个配置，最大化失败数与多样性。
+- 配置空间 $E$；失败函数 $f^*:E\to\{0,1\}$。
+- 预算 $B=3$s/配置；生成 $T=100$ 个配置；最大化失败数与多样性。
 
-### 4.2 训练交互数据
+### 4.2 官方工件
 
-- 论文：训练 episode 日志 $(e_i,c_i)$。
-- 本文：中间 checkpoint 在测试分布上的评估，得到 $(e_i,c_i,\text{progress}_i)$。
-- 进度过滤：丢弃前 30%。
+- agent：HER + TQC，200k steps，`best_model.zip`。
+- surrogate：24 维输入，4 层 ×32，filter 50%，oversample 0.0，`best-avf-mlp-50-0.0-4.pkl`。
+- 训练日志：5099 条；filter 50% 后 132 个失败。
 
-### 4.3 代理模型
+### 4.3 搜索方法
 
-- MLP、类别权重、Dropout/BatchNorm、早停。
-- 归一化；输入 4 维。
-- 选择准则 precision-first + recall ≥ 10%。
+- random；
+- sampling：1000 候选，代理模型 top-1；
+- HC：邻域 50，saliency 变异，rnd/fail 种子；
+- GA：种群 50，交叉率 0.75，saliency 变异，rnd/fail 种子；
+- failure seeds：训练失败配置（filter 50 后）；代码把 `FILTER_FAILURE_BASED_APPROACHES` 设为 50 以匹配唯一可用 surrogate（与论文 filter 30 的偏差）。
 
-### 4.4 搜索算子
+### 4.4 指标
 
-- 随机变异：随机选一维，在合法区间采样。
-- 显著性变异：输入梯度，选最大绝对梯度维，按符号采样。
-- HC：邻域 50，保留历史最优。
-- GA：种群 50、单点交叉、精英 5%、停滞重播种。
-- 种子：随机 vs 训练失败（过滤前 30%）。
+- 失败数/100；每 10 seeds 均值 ± s.d.。
+- 输入多样性：24 维配置 k-means coverage/entropy（silhouette 选 k + 固定 k=5 敏感性）。
+- 输出多样性：车辆轨迹零填充后 k-means coverage/entropy。
+- 统计：Mann–Whitney U + Vargha–Delaney A12（每 seed 失败数，n=10）。
 
-### 4.5 基线
+### 4.5 复现协议
 
-- random；sampling（1000 候选）。
-
-### 4.6 复杂度与预算
-
-- 代理模型评估 vs 真实 episode；为什么用评估次数代替墙钟。
-- 计算成本：一次真实 episode ≤200 步；代理模型一次前向 <1ms。
+- 官方代码 branch `ts`，Python 3.8，gym 0.21，SB3 1.0，torch 1.8.1 CPU。
+- 10 seeds × 10 episodes；单进程 100 episodes 会卡住，拆批。
+- 官方 JSON 日志 → `scripts/analyze_official_parking.py`。
 
 ---
 
-## 5. 实验设置（约 1,200 字）
+## 5. 实验设置（约 1,000 字）
 
 ### 5.1 研究问题
 
-- RQ1 有效性；RQ2 组件；RQ3 代理模型保真度；RQ4 多样性。
+- **RQ1（有效性）**：sampling / HC / GA 在 Parking 上各找到多少失败？
+- **RQ2（种子策略）**：failure seeds vs random seeds 的差异？
+- **RQ3（多样性）**：失败配置与轨迹是否更多样？
+- **RQ4（50% 对照）**：Parking 单案例是否支持论文的 50%？若不一致，为什么？
 
-### 5.2 CartPole 试验台
+### 5.2 案例与工件
 
-- 动力学、终止条件、成功定义。
-- 配置空间：训练 vs 测试；为什么分布偏移。
-- 智能体：PPO、50k 步、超参数。
-- 校准：最终失败率 ~11%。
+- Parking / HighwayEnv；为什么不用 Humanoid/Driving。
+- 预训练 agent + surrogate 的来源与版本。
+- 24 维编码与 4 维分支不匹配的修复。
 
-### 5.3 数据与代理模型
+### 5.3 实验矩阵
 
-- 20 checkpoints × 120 配置；600 最终测试配置。
-- 过滤 30%；1,680 样本；类别权重。
-- 代理模型测试指标（precision 82%、recall 44%、AUC 0.79）。
+| 方法 | 种子 | 代理模型 | 预算 |
+|---|---|---|---|
+| random | — | 否 | — |
+| sampling | — | 是（1000 候选） | 3s |
+| hc_saliency_rnd | 随机 | 是 | 3s |
+| hc_saliency_failure | 训练失败 | 是 | 3s |
+| ga_saliency_rnd | 随机 | 是 | 3s |
+| ga_saliency_failure | 训练失败 | 是 | 3s |
 
-### 5.4 搜索矩阵
+### 5.4 可复现性
 
-- 10 种方法表；T=30、5 trials、800 evals。
-- 真实执行：每个配置一次。
-
-### 5.5 指标
-
-- 失败数/率；输入/输出 coverage/entropy；代理模型指标；成本。
-- 聚类细节：silhouette、20% 规则、10 次平均。
-- 统计：均值±标准差；配对差值；可选 Mann–Whitney U。
-
-### 5.6 可复现性
-
-- 固定种子；配置文件；`uv sync`；一键命令；产物路径。
+- 固定 seeds 0–9；官方日志保留；分析脚本独立于 Python 3.6 环境。
+- 工程 blocker 11 条（见第 6 章/附录）。
 
 ---
 
-## 6. 结果（约 1,800 字 + 图表）
+## 6. 结果（约 2,000 字 + 图表）
 
-### 6.1 RQ1：有效性
+### 6.1 RQ1：失败数
 
-- 表：10 种方法的失败数均值±标准差。
-- 图：bar chart with error bars。
-- 预期叙述：sampling/Indago > random；哪些设置最好；与论文趋势对照。
+表：
 
-### 6.2 RQ2：组件消融
+| 方法 | 失败 / 100 | 均值 ± s.d. |
+|---|---:|---:|
+| random | 4 | 0.40 ± 0.52 |
+| sampling | 18 | 1.80 ± 1.48 |
+| hc_saliency_rnd | 1 | 0.10 ± 0.32 |
+| hc_saliency_failure | 20 | 2.00 ± 0.94 |
+| ga_saliency_rnd | 5 | 0.50 ± 0.53 |
+| ga_saliency_failure | 16 | 1.60 ± 1.07 |
 
-- 2×2×2 对比：HC/GA × rnd/fail × random/saliency。
-- 图：分组柱状图或热力图。
-- 预期叙述：saliency 的收益；failure seed 的收益/无效；HC vs GA。
+叙述：sampling 强；failure seeds 关键；HC+failure 略高但不显著；GA+failure 低于 sampling。
 
-### 6.3 RQ3：代理模型保真度 vs 搜索收益
+### 6.2 RQ2：种子策略
 
-- 散点图：precision/recall/AUC vs 失败数（每种方法或每个 trial）。
-- 关键讨论：低 precision 仍可提供方向；高 precision 可能过拟合到“容易失败”的区域。
-- 这是本文相对论文的增量分析。
+- HC：1 → 20（+19）；GA：5 → 16（+11）。
+- random seeds 下 Indago 远不如 sampling（HC 0.06×、GA 0.28×）。
+- 解释：Parking 的训练失败配置提供有效先验；没有 failure seeds，saliency 搜索容易在代理模型的高预测区域打转，但真实失败不多。
 
-### 6.4 RQ4：多样性
+### 6.3 RQ3：多样性
 
-- 表/图：输入/输出 coverage/entropy。
-- 预期叙述：HC 更 diverse，GA 更多 failures；与论文 RQ3 一致/不一致。
-- 例子：失败轨迹图（2–3 条）。
+- silhouette k=2 的粗指标 + 固定 k=5 敏感性。
+- HC+failure：输入 coverage/entropy 1.00/0.89；输出 0.60/0.67。
+- sampling：0.20/0.00；0.40/0.22。
+- GA+failure：0.20/0.00；0.20/0.00。
+- 叙述：HC 的失败更多样；GA 的失败集中在少数区域；sampling 数量多但集中。
 
-### 6.5 失败案例定性分析
+### 6.4 RQ4：与论文 50% 对照
 
-- 选 2–3 个失败配置，展示初始状态、轨迹、失败原因（杆倒/车出界）。
-- 讨论“可解性”：这些失败是否可通过继续训练修复（可选实验）。
+表：
+
+| 方法 | 论文 Parking | 本复现 | 比值 |
+|---|---:|---:|---:|
+| random | 1 | 4 | 4.0× |
+| sampling | 13 | 18 | 1.0× |
+| hcsal+fail | 13 | 20 | 1.11× vs sampling |
+| gasal+fail | 27 | 16 | 0.89× vs sampling |
+
+叙述：
+
+- 论文 50% 是跨三案例总体；Parking 表本身是 13 vs 13（持平），本复现 1.11× 与之一致。
+- GA 的 27 未复现；可能原因：filter 50 vs 30、GA 种群修复、工件版本、种子数、预算。
+- 不应为了对齐 50% 调参；偏差本身是复现结果。
+
+### 6.5 统计检验
+
+| 对比 | 均值差 | p | A12 |
+|---|---:|---:|---:|
+| random vs sampling | −1.40 | 0.034 | 0.77 |
+| hc_rnd vs sampling | −1.70 | 0.005 | 0.83 |
+| hc_fail vs sampling | +0.20 | 0.875 | 0.475 |
+| ga_rnd vs sampling | −1.30 | 0.052 | 0.75 |
+| ga_fail vs sampling | −0.20 | 0.726 | 0.55 |
+
+### 6.6 工程 blocker（可作为一节或附录）
+
+11 条：Docker、gym 0.21、MuJoCo stub、24 vs 4 维编码、日志字段、`mutate_hot` 签名、GA 种群断言、100 episodes 卡住、Dropbox 失效、filter-30 缺失、磁盘。
 
 ---
 
 ## 7. 讨论（约 1,000 字）
 
-### 7.1 为什么代理模型引导有效
-
-- 训练失败提供了“薄弱区域”的先验；局部搜索比从零采样更高效。
-- 代理模型不需要完美，只需要方向。
-
-### 7.2 为什么显著性变异不是万能
-
-- 4 维空间中随机变异也能探索；saliency 的收益取决于梯度稳定性与代理模型精度。
-- 高维空间（论文的 24–47 维）中 saliency 可能更重要。
-
-### 7.3 失败种子的边界条件
-
-- 训练/测试分布偏移越大，训练失败越不代表测试失败。
-- 这与论文 RQ4 的“失败种子可能失效”一致。
-
-### 7.4 数量 vs 多样性
-
-- GA 更容易找到多峰失败；HC 局部搜索产生更分散的失败。
-- 测试目标决定选择： Safety 需要多失败；调试需要多样根因。
-
-### 7.5 对实践的启示
-
-- 先训练代理模型并检查 precision/recall；若 recall 太低，搜索会缺少方向。
-- 用 HC 做多样性探索，用 GA 做失败数量冲刺。
-- 预算有限时，sampling 是强基线，不应省略。
+- 为什么 sampling 强：1000 候选 + 24 维低维空间；代理模型 top-1 已经能覆盖失败区域。
+- 为什么 failure seeds 关键：训练失败提供“真实失败”的先验；random seeds 让 saliency 在代理模型高预测但非真实失败的区域搜索。
+- 为什么 HC 比 GA 多样：HC 每次局部移动，保留种子多样性；GA 的精英/交叉会收敛到少数高适应度个体。
+- 为什么 GA 没复现 27：filter 50 vs 30；GA 种群从 132 failures 截到 50 的修复可能改变多样性；种子数/预算差异。
+- 对论文 50% 的解释：跨案例总体 vs 单案例；Parking 本身持平；不要把总体结论套到单案例。
+- 对实践的启示：sampling 是必须的强基线；failure seeds 要先检查；多样性要单独报告。
 
 ---
 
 ## 8. 威胁与局限（约 600 字）
 
-- **构念效度**：失败定义（200 步）是任务相关的；不同定义改变失败率。
-- **内部效度**：代理模型训练数据来自 checkpoint 评估而非真实训练日志；分布偏移；超参数未全网格搜索。
-- **外部效度**：仅 CartPole；4 维配置；确定性动力学；不能外推到 MuJoCo/Unity。
-- **结论效度**：T=30、5 trials 的样本量有限；聚类 $k$ 选择与随机性；未做严格多重检验。
-- **可复现性**：固定种子与配置；依赖版本锁定；但 GPU/CPU 差异可能影响训练。
+- **构念**：失败定义（未停入车位）；不同定义改变失败率。
+- **内部**：filter 50 复用、GA 修复、10 seeds、3s 预算；未做完整 10 trials。
+- **外部**：仅 Parking；不能外推到 Humanoid/Driving/其他 DRL。
+- **结论**：失败样本少（4–20），聚类 k 选择敏感；固定 k=5 只是敏感性，不是唯一答案；Mann–Whitney n=10 功效有限。
+- **可复现**：官方工件/代码版本不一致；11 条 blocker；日志保留。
 
 ---
 
 ## 9. 结论与未来工作（约 400 字）
 
-- 机制可复现：代理模型 + 局部搜索能找到更多失败。
-- 收益取决于代理模型质量、配置空间几何、分布偏移与预算。
-- 未来：扩展到 Parking（HighwayEnv）；使用真实训练日志；引入 regressor；更大规模统计检验；失败可解性实验。
+- 官方 Parking 链路可跑通；failure seeds 是关键；HC+failure 20 vs sampling 18（1.11×，不显著），不是 50%。
+- HC+failure 的失败更多样；GA 的 27 未复现。
+- 未来：真正的 filter-30 surrogate；20×10 seeds；Humanoid/Driving；失败可解性；把工程 blocker 变成自动化补丁。
 
 ---
 
@@ -253,43 +251,37 @@
 
 | 编号 | 内容 | 来源 |
 |---|---|---|
-| 图 1 | Indago 流程图（训练数据 → 代理模型 → 搜索 → 真实执行） | 自绘 |
-| 图 2 | CartPole 配置空间与失败示例 | 自绘 |
-| 图 3 | 10 种方法的失败数（均值±标准差） | `figures/failures.png` |
-| 图 4 | 输入/输出多样性（coverage/entropy） | `figures/diversity.png` |
-| 图 5 | 代理模型保真度 vs 搜索收益 | `figures/fidelity_vs_gain.png` |
-| 图 6 | 失败轨迹示例 | `figures/trajectories.png` |
-| 表 1 | 论文 vs 本复现的设置对照 | 文档 |
-| 表 2 | 代理模型测试指标 | `summary.json` |
-| 表 3 | 10 种方法的失败数与多样性 | `summary.csv` |
-| 表 4 | 组件消融（saliency/seed/HC-GA） | 由 summary 派生 |
+| 图 1 | Indago 流程图 | 自绘 |
+| 图 2 | Parking 配置/编码示意 | 自绘/论文 Figure 1 |
+| 图 3 | 6 种方法失败数 | `results/official_parking/figures/failures.png` |
+| 图 4 | 多样性（k=5） | `results/official_parking/figures/diversity_k5.png` |
+| 表 1 | 工件与设置 | 文档 |
+| 表 2 | 失败数/均值±s.d. | `summary.json` |
+| 表 3 | 与论文 Parking 对照 | 文档 |
+| 表 4 | 统计检验 | `summary.json` |
+| 表 5 | 工程 blocker | `official-repro.md` |
 
 ---
 
 ## 11. 参考文献（建议）
 
 1. Biagiola & Tonella. Testing of DRL Agents with Surrogate Models. TOSEM 2024.
-2. Uesato et al. Rigorous Agent Evaluation: An Adversarial Approach to Uncover Catastrophic Failures. ICLR 2019.
-3. Raffin et al. Stable-Baselines3: Reliable RL Implementations. JMLR 2021.
-4. Schulman et al. Proximal Policy Optimization Algorithms. arXiv 2017.
-5. Mnih et al. Human-level control through deep RL. Nature 2015.
-6. Bellemare et al. A Distributional Perspective on RL. ICML 2017.
-7. HighwayEnv / Parking environment.
-8. DonkeyCar.
-9. MuJoCo / Gym.
-10. Captum / saliency.
-11. Mann–Whitney U / Vargha–Delaney.
-12. 其他 DRL 测试/覆盖率工作（根据实际引用补充）。
-
-> 写作时用 BibTeX 管理；最终用 `pandoc` 或 LaTeX 生成 PDF。参考文献只列正文实际引用，避免凑数。
+2. Uesato et al. Rigorous Agent Evaluation. ICLR 2019.
+3. Raffin et al. Stable-Baselines3. JMLR 2021.
+4. Schulman et al. PPO. arXiv 2017.
+5. Mnih et al. DQN. Nature 2015.
+6. HighwayEnv / Parking.
+7. MuJoCo / Gym.
+8. Captum / saliency.
+9. Mann–Whitney U / Vargha–Delaney.
+10. 复现研究/实验软件工程相关文献（按需补）。
 
 ---
 
-## 12. 写作顺序（建议）
+## 12. 写作顺序
 
-1. 先写方法 + 实验设置（最确定，先把事实固定）。
-2. 结果部分边跑边填表，图先行。
-3. 讨论部分对照论文 RQ1–RQ4 逐条写。
-4. 引言/摘要最后写，确保与结果一致。
-5. 统一术语：代理模型、环境配置、失败种子、显著性变异、覆盖率、熵。
-6. 全文检查：所有数字都能在 `results/cartpole/summary.json` 或论文表格中找到出处。
+1. 先写方法 + 实验设置（事实固定）。
+2. 结果表/图先定稿（以 `summary.json` 为准）。
+3. 讨论对照论文 RQ1–RQ4。
+4. 引言/摘要最后写。
+5. 全文检查：所有数字可追溯；不出现 CartPole 结果；不声称 50% 已复现。

@@ -1,184 +1,112 @@
-# 第二次 pre 主题：三个方案与推荐
+# 第二次 pre 主题（换题后）：官方 Indago Parking 复现
 
-> 约束：周一「人工智能应用」第二次 pre；同一门课的期末论文；目标论文是 Indago（TOSEM 2024）；希望从「杀戮尖塔 2 强化学习」项目与新 RL 论文（AlphaDefect, arXiv 2611.31076）中找灵感。
+> **2026-11-17 换题**：课程要求改为在**一个 case study** 上按官方 README 完整跑一遍，使用**预训练 agent + 已训 surrogate**，比较 **sampling 基线**与 **Indago 搜索**，记录失败数与多样性，并对照论文“Indago 多约 50% 失败”的结论。
 >
-> 结论先行：**推荐方案 A**。它把“已跑通的 CartPole 复现”作为硬证据，把 STS2 / AlphaDefect 作为“可迁移性”与“未来工作”，既不会变成空泛的 proposal，也不会把课程论文拖进一个跑不完的新环境。
+> **旧方案（CartPole → 杀戮尖塔 / AlphaDefect）作废**，不再作为第二次 pre 的主线；STS2 只能作为“未来工作”的一句话，不能占据核心叙事。
 
 ---
 
-## 方案 A（推荐）：从 CartPole 到杀戮尖塔——代理模型测试的可迁移性
+## 1. 一句话
 
-### 一句话
+> 我们按官方工件在 **Parking** 上跑通了 Indago：用预训练 HER agent 和已训 24 维 AVF 分类器，比较 sampling 与 HC/GA 搜索在 100 个环境配置上的失败数、输入/输出多样性，并如实报告与论文“50% more failures”的差距和工程坑。
 
-> Indago 在 CartPole 上“能跑、能出结果”；但把它搬到杀戮尖塔 2 这类游戏智能体上，哪些假设成立、哪些会失效？我们用一个受控复现 + 一个可迁移性框架回答。
+## 2. 为什么选 Parking
 
-### 为什么好
+- 官方三个案例：Parking（HighwayEnv）、Humanoid（MuJoCo 2.0）、Driving（Unity DonkeyCar）。
+- Humanoid 需要旧版 MuJoCo 许可证；Driving 需要 Unity 模拟器；课程机器上都不稳。
+- Parking 只需要 Python + HighwayEnv + pygame，**官方提供了预训练 agent 和 surrogate**，可以在 CPU 上跑。
+- 因此 Parking 是唯一能在截止时间前“完整跑一遍”的案例。
 
-- **有真实结果**：不是纯文献综述。CartPole 上已经有 10 种方法 × 5 trials 的完整结果，答辩时可以直接展示失败数、多样性、代理模型指标。
-- **有故事线**：从“玩具任务”到“游戏 AI”，自然引出 Indago 的适用边界；这正是课程论文需要的“批判性分析”。
-- **风险可控**：STS2 部分以分析和设计为主，不要求跑通完整训练/测试；如果时间允许，再加一个小 pilot（例如用 STS2 训练日志训练失败分类器）。
-- **与论文一致**：期末论文可以写成“Indago 的轻量复现 + 向游戏智能体的可迁移性研究”，CartPole 是主实验，STS2 是讨论/未来工作。
+## 3. 官方工件
 
-### 建议标题
-
-- 中文：**从 CartPole 到杀戮尖塔：代理模型引导的 DRL 失败搜索及其可迁移性**
-- 英文：*From CartPole to Slay the Spire: Surrogate-Model-Guided Failure Search for DRL Agents and Its Transferability*
-
-### 叙事结构（10–12 分钟）
-
-1. **开场：从“能赢”到“可信”**（1 min）
-   - 你们的 STS2 项目：A10、`--no-peek`、1.07M 参数、单卡 25–28 分钟/seed；锁定测试集上 0/600 A10 胜，但能到 29.98 层、79.8% Act 2+。
-   - AlphaDefect：19.4M 参数、67.9% greedy A10，但 1.37B 决策、336 引擎、3 天。
-   - 问题：我们如何知道智能体“在哪里、为什么”失败？只报告胜率不够。
-
-2. **目标论文 Indago**（1.5 min）
-   - 训练失败 = 免费监督；代理模型 = 失败预测器；saliency + HC/GA = 搜索。
-   - 原论文三个案例与主要结论（50% more failures, 78%/74% more diverse）。
-
-3. **我们的 CartPole 复现**（3 min）
-   - 试验台：可配置初始状态；训练窄、测试宽；最终失败率 11.3%。
-   - 代理模型：precision 82.0%、recall 44.0%、AUC 0.791。
-   - 结果：random 2.4；sampling/GA/HC-random 30/30；HC-saliency 14–18；多样性 trade-off。
-   - 关键信息：**在简单、单调的失败地形上，搜索会饱和；方法差异从数量转向多样性/成本。**
-
-4. **为什么 STS2 更难**（2 min）
-   - 部分可观测：抽牌顺序、未来奖励、敌人意图隐藏。
-   - 配置空间巨大且离散：seed、卡组、遗物、路线、商店/事件选择。
-   - 失败稀疏、方差大：A10 胜率极低，单次 run 是噪声很大的估计。
-   - 仿真昂贵：一次完整 run ~50 层、数百决策；不能像 CartPole 一样毫秒级执行。
-   - 策略非平稳：训练中策略在变，“训练失败”与“最终失败”的分布漂移更严重。
-
-5. **可迁移性矩阵**（2 min）
-   | Indago 组件 | CartPole | STS2 | 迁移结论 |
-   |---|---|---|---|
-   | 低维连续配置 | 4 维初始状态 | 离散/组合配置 | 需重新定义配置表示 |
-   | 训练失败标签 | checkpoint 评估 | run 日志 / 课程阶段 | 可用，但需过滤早期随机策略 |
-   | 代理模型 | MLP | 图/序列/集合编码 | 需结构化编码 |
-   | saliency 变异 | 输入梯度 | 离散 token/卡牌 | 需离散归因/替换 |
-   | HC/GA | 连续变异 | 组合变异/交叉 | 需合法性约束 |
-   | 真实执行 | 毫秒级 | 分钟级 | 预算更关键，代理模型收益更大 |
-
-6. **一个可执行的 STS2 测试设计**（1.5 min）
-   - 配置 $e$：run seed + 初始卡组/遗物 + 路线策略参数（先固定策略，只变 seed/卡组）。
-   - 失败：未到达 Act 2 / 未过 A10 Boss / 层数低于阈值（多阈值）。
-   - 代理模型：用训练日志（run-level 特征 + 早期决策序列）预测失败；类别权重处理稀疏失败。
-   - 搜索：在 seed 空间做局部搜索；在卡组/遗物空间做离散变异；用代理模型排序候选，再真实执行 top-k。
-   - 评价：失败数、层数分布、多样性（卡组/路线聚类）、真实执行成本。
-
-7. **论文计划**（1 min）
-   - 主实验：CartPole 复现（已完成）。
-   - 分析：代理模型保真度 vs 搜索收益；数量/多样性/成本三角。
-   - 讨论：STS2 可迁移性框架；AlphaDefect 的大规模训练 vs Indago 的测试时搜索。
-   - 可选 pilot：STS2 日志上的失败分类器（不跑完整搜索）。
-
-### 需要的材料
-
-- CartPole 结果图：`results/cartpole/figures/failures.png`、`diversity.png`、`predicted_vs_actual.png`、`failure_map.png`。
-- STS2 项目数据：A10 评测结果、训练日志、论文中的 AlphaDefect 数字。
-- 一张“可迁移性矩阵”表。
-- 一张“STS2 测试设计”流程图（可手绘/用 Excalidraw）。
-
-### 风险
-
-- 如果老师追问“你为什么不做 STS2 实验？”——回答：课程时间/算力约束；本次 pre 的目标是验证方法机制并提出可执行方案，完整 STS2 实验是论文的未来工作（或 pilot）。
-- 如果老师追问“CartPole 太简单”——正面承认，并把“天花板效应”作为发现：简单任务上方法会饱和，这恰好说明需要更复杂的 testbed；这也是论文的 threat to validity。
-
----
-
-## 方案 B：Indago vs AlphaDefect——测试时搜索 vs 训练时扩展
-
-### 一句话
-
-> 两种降低 DRL 失败率的路线：Indago 在测试时用代理模型搜索失败配置；AlphaDefect 在训练时用大规模算力把智能体练强。它们各自假设什么、何时该用哪个、能否结合？
-
-### 优点
-
-- 直接对话“新 RL 论文”，思想性强；不需要新实验。
-- 可以把 STS2 项目作为“中间规模”的案例：单卡课程预算 vs 工业级 1.37B 决策。
-
-### 缺点
-
-- 缺少硬实验结果，容易变成文献综述；第二次 pre 通常希望看到“你做了什么”。
-- 与目标论文 Indago 的关系是“比较”，不是“复现”，课程论文的贡献不够实。
-
-### 适用
-
-- 如果 CartPole 实验来不及跑完，或老师明确要求“主题研究”而非“复现”。
-
----
-
-## 方案 C：失败预测器可靠吗？——Indago 在 CartPole 上的保真度—收益分析
-
-### 一句话
-
-> 代理模型的 precision/recall/AUC 与最终能找到多少失败，到底是什么关系？我们用 CartPole 做一个受控的“保真度—收益”研究。
-
-### 优点
-
-- 完全基于已有结果，论文最容易写；统计上最扎实。
-- 可以深入讨论“低 precision 的代理模型为什么仍然有用”（论文的核心直觉）。
-
-### 缺点
-
-- 与 STS2 / AlphaDefect 的连接较弱；可能不符合用户“从引用对话找灵感”的偏好。
-- 故事偏窄，第二次 pre 的“主题感”不如 A。
-
-### 适用
-
-- 如果时间非常紧，或者 CartPole 结果出现意外（例如方法之间没有差异），可以退守 C。
-
----
-
-## 推荐组合
-
-**A 为主，C 为骨，B 为背景**：
-
-- 主实验与论文核心用 C 的实证（CartPole、代理模型、数量/多样性/成本）。
-- 第二次 pre 的叙事用 A（从 CartPole 到 STS2 的可迁移性）。
-- 相关工作/讨论用 B（Indago vs AlphaDefect 的两种范式）。
-
-这样既有“我们做了什么”，又有“为什么重要”，还有“下一步能做什么”。
-
----
-
-## 第二次 pre 的 12 分钟时间分配（建议）
-
-| 时间 | 内容 | 幻灯片 |
+| 工件 | 文件 | 说明 |
 |---|---|---|
-| 0:00–1:00 | 开场：STS2/AlphaDefect 的测试问题 | 1–2 |
-| 1:00–2:30 | Indago 方法回顾 | 3–4 |
-| 2:30–5:30 | CartPole 复现与结果 | 5–8 |
-| 5:30–7:30 | 为什么 STS2 更难 | 9–10 |
-| 7:30–9:30 | 可迁移性矩阵 + 测试设计 | 11–12 |
-| 9:30–11:00 | 论文计划与贡献 | 13 |
-| 11:00–12:00 | 局限、Q&A 预告 | 14 |
+| 预训练 agent | `best_model.zip` | HER + TQC，Parking 200k steps |
+| 已训 surrogate | `best-avf-mlp-50-0.0-4.pkl` | 24 维输入，4 层 ×32，filter 50%，oversample 0.0 |
+| 训练日志 | `training_logs.zip` | 5099 条；filter 50% 后 132 个失败 |
 
----
+来源：<https://drive.switch.ch/index.php/s/pWku5M8uTCKwaZi>（README 的 Dropbox 链接已失效）。
 
-## 答辩可能被问的问题（提前准备）
+## 4. 实验协议
 
-1. **“CartPole 太简单，结论能推广吗？”**
-   - 承认外部效度限制；说明这是方法级复现，不是数值复刻；简单任务上的饱和效应本身是发现；下一步是 Parking/STS2。
-2. **“为什么 saliency 反而失败更少？”**
-   - 4 维、单调失败地形；随机变异探索更快；saliency 每次只动一个最敏感维度，局部性强，容易慢。论文的高维案例可能不同。
-3. **“代理模型 precision 82% 很高，为什么还会饱和？”**
-   - 失败区域是速度平面的角落，代理模型很容易学到；搜索一推到角落就 100% 失败。真正难的是多样性和非平凡失败。
-4. **“你和 AlphaDefect 的区别？”**
-   - AlphaDefect 是训练时扩展（把智能体练强）；Indago 是测试时搜索（在固定智能体上找失败）；两者互补，可以把 AlphaDefect 的训练日志作为 Indago 的监督数据。
-5. **“为什么不用论文的三个案例？”**
-   - 依赖 MuJoCo 2.0/Unity/旧版 Python；课程时间内风险高；CartPole 先验证机制，Parking 是下一步。
-6. **“你的论文贡献是什么？”**
-   - 可复现的轻量实现 + 组件消融 + 保真度—收益分析 + 向游戏智能体的可迁移性框架；不是“又跑了一遍论文”。
+- 每个方法 **100 个环境配置**：10 seeds × 10 episodes（单进程 100 episodes 会卡住，见 blockers）。
+- 搜索预算：每个配置 **3 秒**（官方 README 示例）。
+- 方法：
+  - `random`：纯随机；
+  - `sampling`：`nn`，1000 个随机候选，代理模型选 top-1；
+  - `hc_saliency_rnd`：爬山 + saliency 变异，随机种子；
+  - `ga_saliency_rnd`：遗传算法 + saliency 变异，随机种子。
+- 失败判定：Parking episode 未成功停入目标车位。
+- 多样性：k-means（silhouette 选 k，20% 提升规则）分别对失败配置（24 维）和车辆轨迹做聚类，计算 coverage/entropy；10 次聚类平均。
 
----
+## 5. 结果
 
-## 下一步（与 issue 对应）
+见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 3 节。
 
-- [ ] 仓库可用性验证：测试、冒烟、README、产物清单。
-- [ ] 第二次 pre 主题定稿（本文档）。
-- [ ] 幻灯片与讲稿（`docs/second-pre-outline.md`）。
-- [ ] 补 budget sweep（数量—成本曲线）。
-- [ ] 论文方法与实验章节。
-- [ ] 论文结果与讨论章节。
-- [ ] STS2/AlphaDefect 可迁移性小节（引用 + 矩阵 + 设计）。
-- [ ] 提交打包（PDF/DOCX、参考文献、检查清单）。
+| 方法 | 失败 / 100 | 每 10 seeds 均值 ± s.d. | 输入 coverage / entropy（k=5） | 输出 coverage / entropy（k=5） | 相对 sampling |
+|---|---:|---:|---:|---:|---:|
+| random | 4 | 0.40 ± 0.52 | 0.60 / 0.65 | 0.60 / 0.65 | 0.22x |
+| sampling | 18 | 1.80 ± 1.48 | 0.20 / 0.00 | 0.40 / 0.22 | 1.00x |
+| hc_saliency_rnd | 1 | 0.10 ± 0.32 | 0.20 / 0.00 | 0.20 / 0.00 | 0.06x |
+| **hc_saliency_failure** | **20** | **2.00 ± 0.94** | **1.00 / 0.89** | **0.60 / 0.67** | **1.11x** |
+| ga_saliency_rnd | 5 | 0.50 ± 0.53 | 0.20 / 0.00 | 0.40 / 0.31 | 0.28x |
+| ga_saliency_failure | 16 | 1.60 ± 1.07 | 0.20 / 0.00 | 0.20 / 0.00 | 0.89x |
+
+**一句话**：failure seeds 是 Indago 有效的关键（HC 1→20、GA 5→16）；HC+failure 只比 sampling 多 11%（p=0.875），不是 50%；但 HC 的失败明显更多样；GA 的 27 未复现。
+
+## 6. 如何对照“50% more failures”
+
+论文的 50% 是**跨三个案例、`hcsal+fail` 设置**的总体结论；本复现：
+
+- 只跑 Parking；
+- 用 `*_rnd` 而不是 `*_fail`（官方包只有 filter-50 surrogate，failure-based 会找 filter-30 模型）；
+- 100 个配置、3s 预算、单次随机种子批次。
+
+因此**不能要求 Parking 上必须出现 1.5×**。正确的说法：
+
+> 我们在 Parking 上观察到 sampling 与 Indago 的失败数分别为 X 和 Y；这与论文 Parking 的 13 vs 13（hcsal+fail）方向一致/不一致。差异可能来自种子策略、代理模型版本、预算与编码。论文的 50% 是跨案例总体结论，不应在单案例上强行复刻。
+
+如果 Indago 没有更多失败，这本身是有价值的复现结果：说明在 Parking 的失败地形上，sampling 已经很强，或者 surrogate 的 precision 不足以引导搜索。要如实写，不要为了对齐论文而调参。
+
+## 7. 工程坑（答辩必须讲）
+
+完整列表见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 5 节，核心 6 条：
+
+1. Docker 不可用（权限/磁盘）→ 本地 Python 3.8 环境。
+2. gym 0.21 非法元数据 → pip<24.1 + setuptools 58。
+3. MuJoCo 缺失 → 只跑 Parking；Humanoid 导入用 stub 绕过。
+4. 官方 `ts` 分支的 Parking 编码是 4 维，与 24 维预训练 surrogate 不匹配 → 恢复 `42c477c` 的 Parking 文件。
+5. 旧日志缺 `fitness_values`、`mutate_hot` 签名不匹配 → 小补丁。
+6. 单进程 100 episodes 卡住 → 拆成 10 seeds × 10 episodes，记录为已知问题。
+
+## 8. 第二次 pre 的 10–12 分钟结构
+
+| 时间 | 内容 |
+|---|---|
+| 0:00–1:00 | 换题后的要求：一个 case study、预训练工件、sampling vs Indago |
+| 1:00–2:30 | Indago 方法回顾（训练失败 → 代理模型 → saliency 搜索） |
+| 2:30–4:00 | 为什么选 Parking；官方工件与设置 |
+| 4:00–6:30 | 结果表：失败数、输入/输出多样性 |
+| 6:30–8:00 | 对照论文 50%：一致/不一致及原因 |
+| 8:00–10:00 | 工程坑：6 条 blocker（这是复现研究的价值） |
+| 10:00–11:30 | 局限、下一步（fail seeds、Humanoid、统计检验） |
+| 11:30–12:00 | Q&A 预告 |
+
+## 9. Q&A 预案
+
+1. **“为什么不用 Humanoid/Driving？”**
+   MuJoCo 2.0 许可证与 Unity 模拟器在课程机器上不可行；Parking 是唯一能用官方预训练工件完整跑通的案例。
+2. **“为什么 Indago 没有多 50%？”**
+   50% 是跨三案例、`hcsal+fail` 的总体结论；我们只跑 Parking、用 `*_rnd`、100 配置。单案例不应强行对齐；差异本身是发现。
+3. **“预训练 surrogate 靠谱吗？”**
+   论文报告 Parking precision 24%/recall 17%；它只是方向，不是可靠判定器。我们的结果也说明 sampling/搜索都受限于这个 precision。
+4. **“为什么单进程 100 episodes 会卡？”**
+   观察到 56 次搜索后没有 episode 结束/JSON 写入；拆成 10×10 seeds 后稳定。具体根因未定位，作为 known issue 报告。
+5. **“你的贡献是什么？”**
+   一个可复现的官方 Parking 基线、完整的工程 blocker 清单、对 50% 结论的单案例检验；不是“又跑了一遍论文”。
+
+## 10. 与旧方案的关系
+
+- 旧方案 A（CartPole → STS2）**作废**；相关文档保留但标注 deprecated。
+- STS2/AlphaDefect 只能作为“未来工作”一句话：更大规模、部分可观测、组合配置的游戏智能体是下一步。
+- 当前所有答辩/论文数字以 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 为准。

@@ -1,105 +1,111 @@
-# 项目统筹计划（11/26–11/30）
+# 项目统筹计划（换题后）
 
-> 目标：周一第二次 pre + 课程论文提交。  
-> 原则：**先门禁、再内容、后包装**；答辩与论文共用同一套数字与图，避免两套口径。
+> 目标：周一第二次 pre + 课程论文。
+> 主线：**官方 Indago Parking 复现**（预训练 agent + 已训 surrogate，sampling vs HC/GA）。
+> CartPole/STS2 旧方案已作废，只保留为早期探索。
 
 ---
 
 ## 1. 关键路径
 
 ```
-#1 仓库可用性 ──┬── #4 预算扫描 ──┐
-                │                  ├── #6 结果/讨论 ── #8 提交打包
-#2 主题定稿 ── #3 幻灯片/讲稿     │
-                └── #5 方法/实验 ──┴── #7 可迁移性 ──┘
+官方 Parking 工件/环境 ── 6 种方法 × 10 seeds × 10 episodes ── 失败数/多样性/统计
+        │                                                       │
+        ├── 工程 blocker 清单 ──────────────────────────────────┤
+        │                                                       │
+        └── 第二次 pre（12 页） ────────────────────────────────┴── 论文
 ```
 
-- **#1 是硬门禁**：跑不通就没有可信的数字。
-- **#2 是叙事门禁**：主题不定，幻灯片和论文都会返工。
-- **#3 与 #5/#6 并行**：答辩 deck 可以先用手上的结果；论文随后补细节。
-- **#8 必须留出至少半天**：编译、参考文献、图表编号、错别字。
+---
+
+## 2. 已完成
+
+- [x] 官方代码 + 预训练 agent + 已训 24 维 surrogate 跑通（Parking）。
+- [x] 6 种方法 × 100 配置：random / sampling / HC(rnd,fail) / GA(rnd,fail)。
+- [x] 失败数、输入/输出多样性（silhouette + 固定 k=5）、Mann–Whitney U + A12。
+- [x] 11 条工程 blocker 记录。
+- [x] 结果文档：`docs/official-repro.md`；图：`results/official_parking/figures/`。
+- [x] 第二次 pre 主题与 12 页大纲重写：`docs/second-pre-topic.md`、`docs/second-pre-outline.md`。
+- [x] 论文大纲重写：`docs/paper-outline.md`。
 
 ---
 
-## 2. Issue 清单
+## 3. 核心结果（写进 deck/论文）
 
-| # | 优先级 | 任务 | 产出 | 依赖 |
-|---|---|---|---|---|
-| [#1](https://github.com/benyinshisan/indago/issues/1) | P0 | 仓库可用性与复现门禁 | `docs/reproducibility.md`、测试/冒烟通过 | — |
-| [#2](https://github.com/benyinshisan/indago/issues/2) | P0 | 第二次 pre 主题定稿（方案 A） | `docs/second-pre-topic.md` 冻结 | — |
-| [#3](https://github.com/benyinshisan/indago/issues/3) | P0 | 幻灯片与 12 分钟讲稿 | `slides/` + 讲稿 + 排练 | #1 #2 |
-| [#4](https://github.com/benyinshisan/indago/issues/4) | P1 | 预算扫描 50/100/200/400/800 | `budget_sweep.png` / `.csv` | #1 |
-| [#5](https://github.com/benyinshisan/indago/issues/5) | P1 | 论文方法与实验章节 | 论文第 3–4 章 | #1 #4 |
-| [#6](https://github.com/benyinshisan/indago/issues/6) | P1 | 论文结果、讨论、威胁 | 论文第 5–7 章 | #5 #4 |
-| [#7](https://github.com/benyinshisan/indago/issues/7) | P1 | 可迁移性小节（STS2/AlphaDefect） | `docs/transferability.md` + 论文小节 | #2 #5 |
-| [#8](https://github.com/benyinshisan/indago/issues/8) | P2 | 提交打包与最终检查 | PDF/DOCX/LaTeX + checklist | #5 #6 #7 |
+| 方法 | 失败 / 100 | 相对 sampling |
+|---|---:|---:|
+| random | 4 | 0.22x |
+| sampling | 18 | 1.00x |
+| hc_saliency_rnd | 1 | 0.06x |
+| hc_saliency_failure | 20 | 1.11x（p=0.875） |
+| ga_saliency_rnd | 5 | 0.28x |
+| ga_saliency_failure | 16 | 0.89x |
+
+**一句话**：failure seeds 是关键；HC+failure 只多 11%，不是 50%；HC 失败更多样；GA 的 27 未复现。
 
 ---
 
-## 3. 日程（以周一答辩为终点）
+## 4. 剩余任务（按优先级）
+
+| 优先级 | 任务 | 产出 | 截止 |
+|---|---|---|---|
+| P0 | 第二次 pre deck（12 页） | `slides/` + 讲稿 + 排练 | 周五 |
+| P0 | 论文方法/实验章节 | 第 3–5 章 | 周五 |
+| P1 | 论文结果/讨论/威胁 | 第 6–8 章 | 周六 |
+| P1 | 补 filter-30 surrogate / 更多 seeds（可选） | 复核 GA 27 | 周六 |
+| P2 | 提交打包（PDF/DOCX/LaTeX） | 最终论文 | 周日 |
+| P2 | 把 CartPole 移到 `archive/` | 仓库整洁 | 周日 |
+
+---
+
+## 5. 日程
 
 ### 周四 11/26（今天）
 
-- [x] 仓库搭建、主实验、15 个测试、冒烟。
-- [x] 三个主题方案 + 推荐（`docs/second-pre-topic.md`）。
-- [x] 14 页大纲与讲稿（`docs/second-pre-outline.md`）。
-- [x] 8 个 issue 创建并链接。
-- [ ] 预算扫描跑完（#4）。
-- [ ] 主题 A 最终确认（#2）。
+- [x] 官方 Parking 复现跑通。
+- [x] 结果、统计、图、blocker 文档。
+- [x] 主题/大纲重写。
+- [ ] 做 deck 初稿（用现有图）。
 
 ### 周五 11/27
 
-- [ ] 做幻灯片：14 页 + 备用 3 页（#3）。
-- [ ] 论文方法与实验章节初稿（#5）。
-- [ ] 把预算曲线塞进结果页。
+- [ ] deck 12 页 + 讲稿；第一次试讲。
+- [ ] 论文第 3–5 章。
 
 ### 周六 11/28
 
-- [ ] 论文结果/讨论/威胁（#6）。
-- [ ] 可迁移性小节（#7）。
-- [ ] 第一次完整试讲，计时。
+- [ ] 论文第 6–8 章。
+- [ ] 可选：filter-30 / 更多 seeds。
+- [ ] 第二次试讲。
 
 ### 周日 11/29
 
-- [ ] 统一数字、图表编号、参考文献。
-- [ ] 编译 PDF，检查 >5 页、图/表/公式。
-- [ ] 第二次试讲；准备 Q&A。
-- [ ] 冻结版本（#8）。
+- [ ] 统一数字/图表/参考文献。
+- [ ] 编译 PDF，检查 >5 页。
+- [ ] 冻结版本。
 
 ### 周一 11/30
 
-- [ ] 答辩。
-- [ ] 根据反馈微调论文（如果提交截止在答辩后）。
+- [ ] 答辩；根据反馈微调论文。
 
 ---
 
-## 4. 风险与应对
+## 6. 风险
 
-| 风险 | 概率 | 影响 | 应对 |
-|---|---|---|---|
-| 主题 A 被否，临时换题 | 中 | 高 | 方案 C 可退守（只讲 CartPole 实证）；幻灯片保留可复用页 |
-| 预算扫描结果与主实验冲突 | 低 | 中 | 以主实验为准；预算扫描只作趋势，不强行解释 |
-| 幻灯片超时 | 中 | 高 | 14 页 → 删到 11 页；备用页不讲 |
-| 论文数字与 deck 不一致 | 中 | 高 | 所有数字从 `summary.json` 生成；提交前 grep 检查 |
-| 参考文献格式错 | 中 | 低 | 用 BibTeX；编译后逐条检查 |
-| STS2 部分被质疑“没做实验” | 高 | 中 | 明确“分析/设计”，不声称结果；pilot 只作可行性 |
-| 时间不够 | 中 | 高 | 优先 #1/#2/#3/#8；#4/#7 可缩小 |
+| 风险 | 应对 |
+|---|---|
+| 老师追问“为什么没多 50%” | 50% 是跨三案例总体；论文 Parking 表是 13 vs 13；本复现 1.11× 与停车持平方向一致；GA 的 27 未复现，分析 filter/GA 修复 |
+| 老师追问“为什么只跑 Parking” | MuJoCo 2.0/Unity 在课程机器不可行；Parking 是唯一能完整跑通官方工件的案例 |
+| 失败样本少、多样性不稳 | 报告 silhouette k 和固定 k=5 两套；承认样本量限制 |
+| 时间不够 | 优先 deck + 论文方法/结果；filter-30 可选 |
+| CartPole 旧结果混淆 | README/论文/ deck 明确标注“早期探索，不作数” |
 
 ---
 
-## 5. 答辩前检查清单
+## 7. 答辩前检查
 
-- [ ] 14 页 deck 能在 10–11 分钟讲完。
-- [ ] 每页只讲一个点；图 > 字。
-- [ ] 三个数字背下来：11.3% 失败率、82%/44%/0.79 代理模型、2.4 vs 30 失败数。
-- [ ] 准备好“CartPole 太简单”“为什么 saliency 失败少”“为什么不做 STS2”三个回答。
-- [ ] 带一份 PDF 备份；离线可打开。
-- [ ] 论文 PDF 已上传/打印；文件名规范。
-
----
-
-## 6. 备注
-
-- 第一次 pre 的材料不在本仓库；如果老师要求“承接第一次”，在开场加一句“上次讲了论文与复现方案，这次汇报结果”。
-- 所有 issue 已链接到本 thread；完成一个就在 issue 里勾选并 comment 产物路径。
-- 如果时间冲突，**答辩优先于论文**：deck 是硬截止，论文可在答辩后继续修。
+- [ ] 12 页 deck 10–11 分钟讲完。
+- [ ] 背下 4 个数字：random 4、sampling 18、HC+failure 20、GA+failure 16。
+- [ ] 准备好 3 个回答：50%、为什么只 Parking、failure seeds 为什么关键。
+- [ ] PDF 备份；图不糊；论文与 deck 数字一致。
+- [ ] 不在 deck/论文中出现 CartPole 结果。

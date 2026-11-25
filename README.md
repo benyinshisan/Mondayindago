@@ -1,94 +1,67 @@
-# Indago Lite：面向 DRL 智能体的代理模型测试
+# Indago：官方 Parking 复现（课程第二次 pre + 论文）
 
-> 周一「人工智能应用」课程 · 第二次答辩 + 课程论文
+> **2026-11-17 换题后**：正式复现改为官方 Indago 的 **Parking** 案例——预训练 HER agent + 已训 24 维 AVF surrogate，比较 sampling 与 Indago 搜索。
+> 详细设置、结果、工程坑见 **[docs/official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)**。
+> 此前的 CartPole `indago_lite` 流水线**已作废**，只保留为早期探索，不作为报告/答辩的复现结果。
 >
 > 目标论文：**Testing of Deep Reinforcement Learning Agents with Surrogate Models**（Biagiola & Tonella, TOSEM 2024）
->
-> 本仓库不是论文官方复现包的镜像，而是一个**可运行、可解释、可扩展的轻量复现**：在 CartPole 上完整实现 Indago 的“训练失败 → 失败代理模型 → 显著性引导搜索 → 真实执行”闭环，并补一组代理模型保真度与搜索收益的分析。
 
 ---
 
-## 1. 现在有什么
+## 1. 正式复现结果（Parking）
 
-| 模块 | 内容 | 状态 |
-|---|---|---|
-| 论文精读 | 方法、算法、实验设计、RQ1–RQ4、局限 | ✅ `docs/paper-notes.md` |
-| 复现方案 | 为什么选 CartPole、保真度矩阵、实验矩阵、风险 | ✅ `docs/reproduction-plan.md` |
-| 实验代码 | 可配置 CartPole、PPO、代理模型、HC/GA、sampling、多样性 | ✅ `src/indago_lite/` |
-| 主实验 | 10 种方法 × 5 trials × 30 配置 | ✅ `results/cartpole/` |
-| 图表 | 失败数、多样性、预测校准、失败地图、轨迹 | ✅ `results/cartpole/figures/` |
-| 第二次 pre 主题 | 三个方案 + 推荐（结合 STS2 / AlphaDefect） | ✅ `docs/second-pre-topic.md` |
-| 第二次 pre 大纲 | 14 页逐页内容 + 12 分钟讲稿 | ✅ `docs/second-pre-outline.md` |
-| 可迁移性 | Indago × STS2 × AlphaDefect 的矩阵与测试设计 | ✅ `docs/transferability.md` |
-| 项目计划 | 关键路径、日程、风险、答辩检查 | ✅ `docs/plan.md` |
-| 可复现性 | 环境、命令、耗时、产物、已知差异 | ✅ `docs/reproducibility.md` |
-| 课程论文 | 大纲、方法、实验、结果、讨论 | 🚧 `docs/paper-outline.md` |
+**设置**：官方 `best_model.zip` + `best-avf-mlp-50-0.0-4.pkl`；每个方法 100 个配置（10 seeds × 10 episodes）；搜索预算 3s/配置；失败 = 未成功停入车位。
 
----
+| 方法 | 失败数 / 100 | 每 10 seeds 均值 ± s.d. | 输入 coverage / entropy（k=5） | 输出 coverage / entropy（k=5） |
+|---|---:|---:|---:|---:|
+| random | 4 | 0.40 ± 0.52 | 0.60 / 0.65 | 0.60 / 0.65 |
+| sampling（1000 候选） | **18** | 1.80 ± 1.48 | 0.20 / 0.00 | 0.40 / 0.22 |
+| hc_saliency_rnd | 1 | 0.10 ± 0.32 | 0.20 / 0.00 | 0.20 / 0.00 |
+| **hc_saliency_failure** | **20** | **2.00 ± 0.94** | **1.00 / 0.89** | **0.60 / 0.67** |
+| ga_saliency_rnd | 5 | 0.50 ± 0.53 | 0.20 / 0.00 | 0.40 / 0.31 |
+| ga_saliency_failure | 16 | 1.60 ± 1.07 | 0.20 / 0.00 | 0.20 / 0.00 |
 
-## 2. 一分钟结果（预印版）
+**四个结论**：
 
-**设置**：PPO 50k 步；训练分布较窄，测试分布更宽（初始速度 ±1.2），最终智能体在 600 个测试配置上的失败率为 **11.3%**；代理模型在 336 个留出样本上 **precision 82.0% / recall 44.0% / AUC 0.791**；每种方法生成 30 个配置，重复 5 次。
+1. **failure seeds 是 Indago 有效的关键**：HC 从 1（rnd）→ 20（fail），GA 从 5（rnd）→ 16（fail）。
+2. **Parking 单案例没有“多 50%”**：HC+failure 20 vs sampling 18，仅 **1.11×**，Mann–Whitney p=0.875；论文自己的 Parking 表也是 sampling 13 vs hcsal+fail 13（持平）。50% 是跨三案例的总体结论。
+3. **HC+failure 的失败更多样**：固定 k=5 时输入 coverage/entropy 1.00/0.89，sampling 只有 0.20/0.00；输出 0.60/0.67 vs 0.40/0.22。
+4. **GA+failure 未复现论文的 27**：本复现 16（0.89× sampling），是最明显的偏差；可能与 filter-50 替换、GA 种群修复、工件版本/种子有关，需在论文中讨论。
 
-| 方法 | 失败数（均值 ± s.d.） | 输入熵 | 输出熵 |
-|---|---|---|---|
-| random | 2.4 ± 1.1 | 0.38 | 0.38 |
-| sampling | 30.0 ± 0.0 | 0.32 | 0.54 |
-| hc_random_rnd | 30.0 ± 0.0 | 0.98 | 0.00 |
-| hc_random_fail | 30.0 ± 0.0 | 0.98 | 0.11 |
-| hc_saliency_rnd | 14.4 ± 2.9 | 0.98 | 0.93 |
-| hc_saliency_fail | 18.4 ± 2.4 | 0.98 | 0.86 |
-| ga_*（4 种） | 30.0 ± 0.0 | 0.00–0.41 | 0.81–0.95 |
+图：
 
-**三个值得讲的发现**：
+- [failures.png](/home/cgzzzz/.t3/projects/indago/results/official_parking/figures/failures.png)
+- [diversity_k5.png](/home/cgzzzz/.t3/projects/indago/results/official_parking/figures/diversity_k5.png)
 
-1. **天花板效应**：CartPole 的失败区域是初始速度平面上的“角落”，sampling、GA 和 HC-random 都能把失败数打满 30/30；方法差异从“数量”转向“多样性”和“成本”。
-2. **数量 vs 多样性**：HC-random 找到满额失败，但输出熵为 0（几乎都是同一种早期倒杆）；HC-saliency 只找到 14–18 个失败，却覆盖了更丰富的行为（输出熵 0.86–0.93）。
-3. **显著性变异不是万能**：在 4 维、单调的失败地形上，saliency 的局部移动比随机变异更慢，失败数反而更少；这与论文“saliency 几乎总是更好”的结论形成有条件的对照，值得在论文中讨论。
-
-**预算敏感性**（50/100/200/400/800 evals，6 种代表方法，5 trials）：
-
-- 50 evals 时 sampling 已经找到 **24.2/30**，HC-random 22.6，HC-saliency 16.8；GA 因失败种子初始化直接 **30/30**。
-- 100 evals 时 HC-random 追上（29.4/30）；HC-saliency 始终在 **19–21** 左右平台，不饱和，但输出熵保持 **0.84–0.99**。
-- 这说明：**低预算看 sampling，高预算看 HC；要多样性选 saliency，要数量选 GA/sampling。**
-- 图：`results/cartpole/figures/budget_sweep.png`；表：`results/cartpole/budget_sweep.csv`。
-
-> 这些是**方法级复现**的初步结果，不是论文数值复刻。详细差异见 `docs/reproduction-plan.md` 第 7 节。
+数据：`results/official_parking/summary.json`、`summary.csv`、`table.md`。
 
 ---
 
-## 3. 快速开始
+## 2. 复现方法（简版）
 
-```bash
-# 安装（Python 3.11+，uv 会创建 .venv）
-uv sync --extra dev
+1. **工件**：官方 Switch Drive 包（README 的 Dropbox 链接已失效）→ `best_model.zip` + `best-avf-mlp-50-0.0-4.pkl`。
+2. **代码**：官方 `drl-testing-experiments`（branch `ts`），Python 3.8 + gym 0.21 + SB3 1.0 + torch 1.8.1 CPU。
+3. **方法**：`random` / `nn`（sampling，1000 候选）/ `hc_saliency_{rnd,fail}` / `ga_saliency_{rnd,fail}`，budget 3s。
+4. **分析**：`scripts/analyze_official_parking.py` 从官方 JSON 日志统计失败数、24 维配置的 k-means coverage/entropy、车辆轨迹的 coverage/entropy；并做 Mann–Whitney U + Vargha–Delaney A12。
 
-# 单元测试
-uv run pytest -q
+完整的命令、补丁与 blocker 列表见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)。核心工程坑：
 
-# 快速冒烟：约 1 分钟
-uv run python -m indago_lite.cli run \
-  --config experiments/configs/cartpole_smoke.yaml \
-  --out /tmp/indago_smoke --force
+- Docker 不可用（权限/磁盘）→ 本地 Python 3.8 环境；
+- gym 0.21 非法元数据 → pip<24.1 + setuptools 58；
+- MuJoCo 缺失 → 只跑 Parking，Humanoid 导入用 stub；
+- 官方 `ts` 分支 4 维 Parking 编码 ≠ 24 维预训练 surrogate → 恢复 `42c477c` 的 Parking 文件；
+- 旧日志缺 `fitness_values`、`mutate_hot` 签名不匹配、GA failure 种群断言 → 3 个小补丁；
+- 单进程 100 episodes 卡住 → 拆成 10 seeds × 10 episodes。
 
-# 主实验（已产出结果；重跑约 15–25 分钟，CPU）
-uv run python -m indago_lite.cli run \
-  --config experiments/configs/cartpole.yaml \
-  --out results/cartpole --force
+---
 
-# 只用缓存重画图
-uv run python -m indago_lite.cli plot --out results/cartpole
-```
+## 3. 早期探索（已作废）
 
-产物：
+CartPole `indago_lite` 是换题前的 μPRL 风格流水线：自建可配置 CartPole、PPO、代理模型、HC/GA、预算扫描。代码与结果仍在：
 
-```
-results/cartpole/
-  cache/                 智能体、checkpoints、数据集、代理模型
-  raw/trials.json        每次 trial 的配置、失败、轨迹、预测
-  summary.json/.csv      聚合指标
-  figures/*.png          论文/答辩图
-```
+- 代码：`src/indago_lite/`；结果：`results/cartpole/`；文档：`docs/reproduction-plan.md`、`docs/reproducibility.md`。
+- **不要**把这些数字写进换题后的报告/答辩；它们不是官方 Indago 的复现结果。
+- 保留原因：15 个单元测试、可配置环境、预算扫描等对理解方法有帮助；后续可移到 `archive/`。
 
 ---
 
@@ -96,43 +69,48 @@ results/cartpole/
 
 | 路径 | 说明 |
 |---|---|
+| `docs/official-repro.md` | **正式复现**：要求、工件、命令、结果表、11 条 blocker |
+| `docs/second-pre-topic.md` | 换题后的第二次 pre 主题与 Q&A |
+| `docs/second-pre-outline.md` | 12 页逐页大纲与讲稿 |
+| `docs/paper-outline.md` | 课程论文结构（需按 Parking 结果更新） |
+| `docs/paper-notes.md` | 论文精读（方法、RQ1–RQ4） |
+| `scripts/analyze_official_parking.py` | 官方日志 → 失败数/多样性/统计检验 |
+| `scripts/plot_official_parking.py` | 失败数/多样性图 |
+| `results/official_parking/` | 正式复现的 summary/table/figures |
+| `src/indago_lite/` | 早期 CartPole 探索（已作废，保留） |
+| `results/cartpole/` | 早期 CartPole 结果（已作废，保留） |
 | `papers/2305.12751.pdf` | 目标论文 PDF |
-| `docs/paper-notes.md` | 论文精读（方法、实验、结果、局限） |
-| `docs/reproduction-plan.md` | 复现方案、保真度矩阵、实验矩阵 |
-| `docs/second-pre-outline.md` | 第二次 pre 的逐页大纲与讲稿 |
-| `docs/second-pre-topic.md` | 三个候选主题与推荐（结合 STS2 / AlphaDefect） |
-| `docs/paper-outline.md` | 课程论文结构、图表清单、写作顺序 |
-| `src/indago_lite/env.py` | 可配置 CartPole、配置空间、执行工具 |
-| `src/indago_lite/agent.py` | PPO 训练、checkpoint、训练进度数据 |
-| `src/indago_lite/surrogate.py` | 失败分类器、类别权重、saliency |
-| `src/indago_lite/search.py` | random / sampling / HC / GA |
-| `src/indago_lite/diversity.py` | k-means coverage / entropy |
-| `src/indago_lite/experiment.py` | 端到端编排与聚合 |
-| `src/indago_lite/plots.py` | 论文图 |
-| `experiments/configs/` | 主实验与冒烟配置 |
-| `tests/` | 15 个单元测试 |
 
 ---
 
-## 5. 复现边界（必须知道）
+## 5. 快速命令（正式复现）
 
-- **领域**：CartPole，不是论文的 Parking / Humanoid / Driving。
-- **配置**：4 维初始状态，不是 24–47 维的复杂环境配置。
-- **训练数据**：用中间 checkpoint 在测试分布上的评估近似“训练 episode 日志”，不是真实训练轨迹。
-- **分布偏移**：测试域比训练域宽；这是为了在 CartPole 上制造“非平凡但可复现”的失败。
-- **预算**：用代理模型评估次数（800/配置）代替墙钟时间，保证跨机器可复现。
-- **规模**：T=30、5 trials；论文是 T=100、10 trials。
+官方代码与 Python 3.8 环境在仓库外（`/home/cgzzzz/workplace/drl-testing-experiments` 与 `/tmp/opencode/indago-official`）。完整步骤见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 4 节。分析：
 
-因此，本仓库支持的是**机制性结论**（代理模型引导是否有效、组件如何取舍），而不是论文数值的逐项复刻。论文与答辩中会明确写出这一点。
+```bash
+uv run python scripts/analyze_official_parking.py \
+  --logs-dir /home/cgzzzz/workplace/drl-testing-experiments/logs/her/parking-v0_0 \
+  --out results/official_parking
+
+uv run python scripts/plot_official_parking.py --dir results/official_parking
+```
+
+早期 CartPole 代码的测试（仅用于保留代码健康度）：
+
+```bash
+uv sync --extra dev
+uv run pytest -q      # 15 passed
+```
 
 ---
 
 ## 6. 下一步
 
-1. 完成第二次 pre 幻灯片与讲稿（`docs/second-pre-outline.md`）。
-2. 补一轮 budget sweep（50/100/200/400/800 evals），把“数量 vs 成本”曲线做出来。
-3. 写课程论文：方法、实验、结果、讨论、威胁。
-4. 可选：用 STS2 / AlphaDefect 做“可迁移性”一节（见 `docs/second-pre-topic.md`）。
+1. 重训/补一个真正的 **filter-30** surrogate，去掉 filter-50 复用偏差，复核 GA 的 27 是否能出现。
+2. 增加 seeds/trials（20×10）与统计检验，确认 HC 的 1.11× 是否稳定。
+3. 失败配置定性分析：哪些参数（goal_lane、heading、parked vehicles）导致失败。
+4. 把 CartPole 早期探索移到 `archive/`，让仓库主线干净。
+5. 更新论文大纲与第二次 pre 的数字，确保与 `results/official_parking/summary.json` 一致。
 
 ---
 
@@ -152,3 +130,4 @@ results/cartpole/
 ```
 
 官方复现包：<https://github.com/matteobiagiola/drl-testing-experiments>
+预训练工件：<https://drive.switch.ch/index.php/s/pWku5M8uTCKwaZi>
