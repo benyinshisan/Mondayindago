@@ -2,7 +2,7 @@
 
 > 目的：证明“别人拿到这个仓库，能按 README 跑起来”，并记录一次干净运行的硬件、命令、耗时与产物。
 >
-> 验证日期：2026-11-26；机器：Linux，16 vCPU，29 GiB RAM，RTX 4070（实验实际使用 CPU）。
+> 验证日期：2026-11-26；机器：Linux，16 vCPU，29 GiB RAM，NVIDIA GeForce RTX 4070 Ti SUPER（16 GB；实验实际使用 CPU）。
 
 ---
 
