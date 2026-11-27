@@ -41,7 +41,7 @@
 
 ## 5. 结果
 
-见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 3 节。
+见 [official-repro.md](official-repro.md) 第 3 节。
 
 | 方法 | 失败 / 100 | 每 10 seeds 均值 ± s.d. | 输入 coverage / entropy（k=5） | 输出 coverage / entropy（k=5） | 相对 sampling |
 |---|---:|---:|---:|---:|---:|
@@ -70,7 +70,7 @@
 
 ## 7. 工程坑（答辩必须讲）
 
-完整列表见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 5 节，核心 6 条：
+完整列表见 [official-repro.md](official-repro.md) 第 5 节，核心 6 条：
 
 1. Docker 不可用（权限/磁盘）→ 本地 Python 3.8 环境。
 2. gym 0.21 非法元数据 → pip<24.1 + setuptools 58。
@@ -109,4 +109,4 @@
 
 - 旧方案 A（CartPole → STS2）**作废**；相关文档保留但标注 deprecated。
 - STS2/AlphaDefect 只能作为“未来工作”一句话：更大规模、部分可观测、组合配置的游戏智能体是下一步。
-- 当前所有答辩/论文数字以 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 为准。
+- 当前所有答辩/论文数字以 [official-repro.md](official-repro.md) 为准。

@@ -21,3 +21,7 @@ results/**/raw/
 
 # Reference checkout (kept outside the repository normally)
 reference/
+external/
+data/
+*.mp4
+*.viser

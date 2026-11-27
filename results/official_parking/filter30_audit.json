@@ -1,0 +1,88 @@
+{
+  "zip_total_entries": 8789,
+  "entries_with_progress": 8788,
+  "late_eval_n": 2085,
+  "late_eval_failures": 46,
+  "filters": {
+    "0": {
+      "total_kept_all": 8788,
+      "failure_seeds_count": 529,
+      "failure_seeds_k5_coverage": 1.0,
+      "failure_seeds_k5_entropy": 0.962,
+      "train_pool_n": 6703,
+      "train_pool_failures": 483,
+      "late_stage_eval": {
+        "n": 2085,
+        "positives": 46,
+        "base_rate": 0.022062350119904078,
+        "roc_auc": 0.6528242744738468,
+        "pr_auc": 0.05691510904631426,
+        "precision_05": 0.04230769230769231,
+        "recall_05": 0.4782608695652174,
+        "precision_top10pct": 0.05741626794258373,
+        "brier": 0.19823398196558017,
+        "mean_pred": 0.4374805644261751
+      }
+    },
+    "30": {
+      "total_kept_all": 6948,
+      "failure_seeds_count": 206,
+      "failure_seeds_k5_coverage": 1.0,
+      "failure_seeds_k5_entropy": 0.989,
+      "train_pool_n": 4863,
+      "train_pool_failures": 160,
+      "late_stage_eval": {
+        "n": 2085,
+        "positives": 46,
+        "base_rate": 0.022062350119904078,
+        "roc_auc": 0.5163336673987675,
+        "pr_auc": 0.028006316081741756,
+        "precision_05": 0.022587268993839837,
+        "recall_05": 0.4782608695652174,
+        "precision_top10pct": 0.0430622009569378,
+        "brier": 0.24902243277019773,
+        "mean_pred": 0.4984943127031807
+      }
+    },
+    "50": {
+      "total_kept_all": 5099,
+      "failure_seeds_count": 132,
+      "failure_seeds_k5_coverage": 1.0,
+      "failure_seeds_k5_entropy": 0.965,
+      "train_pool_n": 3014,
+      "train_pool_failures": 86,
+      "late_stage_eval": {
+        "n": 2085,
+        "positives": 46,
+        "base_rate": 0.022062350119904078,
+        "roc_auc": 0.4571827622235964,
+        "pr_auc": 0.022352319693550147,
+        "precision_05": 0.019692307692307693,
+        "recall_05": 0.6956521739130435,
+        "precision_top10pct": 0.014354066985645933,
+        "brier": 0.26674805399061335,
+        "mean_pred": 0.51647921398961
+      }
+    },
+    "70": {
+      "total_kept_all": 3115,
+      "failure_seeds_count": 69,
+      "failure_seeds_k5_coverage": 1.0,
+      "failure_seeds_k5_entropy": 0.982,
+      "train_pool_n": 1030,
+      "train_pool_failures": 23,
+      "late_stage_eval": {
+        "n": 2085,
+        "positives": 46,
+        "base_rate": 0.022062350119904078,
+        "roc_auc": 0.6685182421050387,
+        "pr_auc": 0.035305834880662114,
+        "precision_05": 0.034403669724770644,
+        "recall_05": 0.6521739130434783,
+        "precision_top10pct": 0.03349282296650718,
+        "brier": 0.19677064795677693,
+        "mean_pred": 0.4135752527154893
+      }
+    }
+  }
+}

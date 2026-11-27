@@ -1,0 +1,349 @@
+{
+  "summary": {
+    "random": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 1,
+      "failures_per_100": 1.0,
+      "failure_rate": 0.01,
+      "per_seed_mean": 0.1,
+      "per_seed_std": 0.316,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 99,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": null,
+      "overopt_gap": null,
+      "search_ms_per_config": 0.01,
+      "search_evaluations_mean": 0.0,
+      "input_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 1
+      },
+      "input_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 1
+      },
+      "output_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 1
+      },
+      "output_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 1
+      }
+    },
+    "sampling": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 2,
+      "failures_per_100": 2.0,
+      "failure_rate": 0.02,
+      "per_seed_mean": 0.2,
+      "per_seed_std": 0.422,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 98,
+        "1": 2,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.7565,
+      "overopt_gap": 0.7365,
+      "search_ms_per_config": 0.16,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 2
+      },
+      "input_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 2
+      },
+      "output_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 2
+      },
+      "output_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 2
+      }
+    },
+    "sampling_10k": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 2,
+      "failures_per_100": 2.0,
+      "failure_rate": 0.02,
+      "per_seed_mean": 0.2,
+      "per_seed_std": 0.422,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 98,
+        "1": 2,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.77,
+      "overopt_gap": 0.75,
+      "search_ms_per_config": 1.06,
+      "search_evaluations_mean": 100000.0,
+      "input_div_auto": {
+        "coverage": 0.6666666666666667,
+        "entropy": 0.6309297535714575,
+        "k": 3,
+        "n": 2
+      },
+      "input_div_k5": {
+        "coverage": 0.4,
+        "entropy": 0.43067655807339306,
+        "k": 5,
+        "n": 2
+      },
+      "output_div_auto": {
+        "coverage": 0.6666666666666667,
+        "entropy": 0.6309297535714575,
+        "k": 3,
+        "n": 2
+      },
+      "output_div_k5": {
+        "coverage": 0.4,
+        "entropy": 0.43067655807339306,
+        "k": 5,
+        "n": 2
+      }
+    },
+    "hc_saliency_rnd": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 1,
+      "failures_per_100": 1.0,
+      "failure_rate": 0.01,
+      "per_seed_mean": 0.1,
+      "per_seed_std": 0.316,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 99,
+        "1": 1,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.704,
+      "overopt_gap": 0.694,
+      "search_ms_per_config": 84.37,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 1
+      },
+      "input_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 1
+      },
+      "output_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 1
+      },
+      "output_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 1
+      }
+    },
+    "hc_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 2,
+      "failures_per_100": 2.0,
+      "failure_rate": 0.02,
+      "per_seed_mean": 0.2,
+      "per_seed_std": 0.422,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 98,
+        "1": 2,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.7245,
+      "overopt_gap": 0.7045,
+      "search_ms_per_config": 84.27,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 2
+      },
+      "input_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 2
+      },
+      "output_div_auto": {
+        "coverage": 0.33333333333333337,
+        "entropy": 0.0,
+        "k": 3,
+        "n": 2
+      },
+      "output_div_k5": {
+        "coverage": 0.2,
+        "entropy": 0.0,
+        "k": 5,
+        "n": 2
+      }
+    },
+    "hc_safety_archive_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 4,
+      "failures_per_100": 4.0,
+      "failure_rate": 0.04,
+      "per_seed_mean": 0.4,
+      "per_seed_std": 0.699,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 96,
+        "1": 4,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.3893,
+      "overopt_gap": 0.3493,
+      "search_ms_per_config": 148.5,
+      "search_evaluations_mean": 10027.7,
+      "input_div_auto": {
+        "coverage": 0.6666666666666667,
+        "entropy": 0.6309297535714575,
+        "k": 3,
+        "n": 4
+      },
+      "input_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.6460148371100897,
+        "k": 5,
+        "n": 4
+      },
+      "output_div_auto": {
+        "coverage": 0.6666666666666667,
+        "entropy": 0.6309297535714575,
+        "k": 3,
+        "n": 4
+      },
+      "output_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.6460148371100897,
+        "k": 5,
+        "n": 4
+      }
+    }
+  },
+  "stats_vs_sampling": {
+    "random": {
+      "mean_diff": -0.1,
+      "mann_whitney_u": 45.0,
+      "mann_whitney_p": 0.5827782179740375,
+      "wilcoxon_p": 1.0,
+      "a12": 0.45
+    },
+    "sampling_10k": {
+      "mean_diff": 0.0,
+      "mann_whitney_u": 50.0,
+      "mann_whitney_p": 1.0,
+      "wilcoxon_p": 1.0,
+      "a12": 0.5
+    },
+    "hc_saliency_rnd": {
+      "mean_diff": -0.1,
+      "mann_whitney_u": 45.0,
+      "mann_whitney_p": 0.5827782179740375,
+      "wilcoxon_p": 1.0,
+      "a12": 0.45
+    },
+    "hc_saliency_fail": {
+      "mean_diff": 0.0,
+      "mann_whitney_u": 50.0,
+      "mann_whitney_p": 1.0,
+      "wilcoxon_p": 1.0,
+      "a12": 0.5
+    },
+    "hc_safety_archive_fail": {
+      "mean_diff": 0.2,
+      "mann_whitney_u": 56.0,
+      "mann_whitney_p": 0.5823193735766927,
+      "wilcoxon_p": 0.75,
+      "a12": 0.5599999999999999
+    }
+  },
+  "stats_vs_random": {
+    "sampling": {
+      "mean_diff": 0.1,
+      "mann_whitney_u": 55.0,
+      "mann_whitney_p": 0.5827782179740375,
+      "wilcoxon_p": 1.0,
+      "a12": 0.55
+    },
+    "sampling_10k": {
+      "mean_diff": 0.1,
+      "mann_whitney_u": 55.0,
+      "mann_whitney_p": 0.5827782179740375,
+      "wilcoxon_p": 1.0,
+      "a12": 0.55
+    },
+    "hc_saliency_rnd": {
+      "mean_diff": 0.0,
+      "mann_whitney_u": 50.0,
+      "mann_whitney_p": 1.0,
+      "wilcoxon_p": 1.0,
+      "a12": 0.5
+    },
+    "hc_saliency_fail": {
+      "mean_diff": 0.1,
+      "mann_whitney_u": 55.0,
+      "mann_whitney_p": 0.5827782179740375,
+      "wilcoxon_p": 1.0,
+      "a12": 0.55
+    },
+    "hc_safety_archive_fail": {
+      "mean_diff": 0.30000000000000004,
+      "mann_whitney_u": 60.5,
+      "mann_whitney_p": 0.2780756866208852,
+      "wilcoxon_p": 0.5,
+      "a12": 0.6050000000000001
+    }
+  },
+  "oracle_200_failure_rate": 0.0
+}

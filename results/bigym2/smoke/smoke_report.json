@@ -1,0 +1,39 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4070 Ti SUPER",
+  "root_free_gb": 19.06,
+  "kuorong_free_gb": 32.89,
+  "reach_state_only": {
+    "episodes": 3,
+    "steps_per_episode": 100,
+    "cold_reset_ms": 270.57,
+    "warm_reset_ms": 220.66,
+    "warm_outer_fps": 861.02,
+    "sim_realtime_factor": 17.22,
+    "est_100ep_100steps_sec": 33.7,
+    "max_target_injection_err_m": 0.0
+  },
+  "pick_box_head_camera": {
+    "episodes": 2,
+    "steps_per_episode": 80,
+    "rgb_obs_shape": [
+      1,
+      3,
+      84,
+      84
+    ],
+    "warm_outer_fps": 446.39,
+    "max_post_warmup_box_xy_err_m": 0.0
+  },
+  "fall_and_mp4": {
+    "reach_envelope_frames": 121,
+    "reach_envelope_mp4_kb": 132.9,
+    "reach_envelope_termination": "terminated",
+    "fall_detected": true,
+    "fall_severity": 3,
+    "fall_step": 50,
+    "fall_max_tilt_rad": 2.636,
+    "fall_min_pelvis_z": 0.335,
+    "fall_frames": 76,
+    "fall_mp4_kb": 131.2
+  }
+}

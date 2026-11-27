@@ -1,6 +1,6 @@
 # 可复现性记录（Issue #1）
 
-> **已作废（2026-11-17 换题）**：本文档记录的是早期 CartPole 探索的可复现性，**不是**官方 Indago 的复现记录。正式复现见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)。
+> **已作废（2026-11-17 换题）**：本文档记录的是早期 CartPole 探索的可复现性，**不是**官方 Indago 的复现记录。正式复现见 [official-repro.md](official-repro.md)。
 >
 > 目的：证明“别人拿到这个仓库，能按 README 跑起来”，并记录一次干净运行的硬件、命令、耗时与产物。
 >

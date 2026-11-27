@@ -152,7 +152,10 @@ def prepare_agent_and_surrogate(
         from .surrogate import FailureMLP
 
         info = json.loads(surrogate_meta_path.read_text(encoding="utf-8"))
-        model = FailureMLP(layers=int(info["layers"]))
+        model = FailureMLP(
+            input_size=int(info.get("input_size", eval_space.dim)),
+            layers=int(info["layers"]),
+        )
         import torch
 
         model.load_state_dict(torch.load(surrogate_path, map_location="cpu"))
@@ -309,7 +312,7 @@ def aggregate_results(raw: dict[str, Any], out_dir: Path) -> dict[str, Any]:
         for row in rows:
             failures = [r for r in row["records"] if r["failure"] == 1]
             if not failures:
-                input_groups[row["technique"]] = np.empty((0, 4))
+                input_groups[row["technique"]] = np.empty((0, eval_space.dim))
                 output_groups[row["technique"]] = np.empty((0, global_width * 2))
                 continue
             configs = np.asarray([r["config"] for r in failures], dtype=float)

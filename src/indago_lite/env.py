@@ -24,24 +24,37 @@ CONFIG_NAMES = ("x", "x_dot", "theta", "theta_dot")
 
 @dataclass(frozen=True)
 class ConfigSpace:
-    """Axis-aligned box of valid initial states."""
+    """Axis-aligned box of valid environment configurations."""
 
     low: np.ndarray
     high: np.ndarray
+    names: tuple[str, ...] | None = None
 
     def __post_init__(self) -> None:
         low = np.asarray(self.low, dtype=np.float64)
         high = np.asarray(self.high, dtype=np.float64)
-        if low.shape != (4,) or high.shape != (4,):
-            raise ValueError("CartPole configurations must have four components")
+        if low.ndim != 1 or low.shape != high.shape or len(low) < 1:
+            raise ValueError(
+                f"ConfigSpace bounds must be non-empty 1D arrays of matching shape, "
+                f"got {low.shape} and {high.shape}"
+            )
         if np.any(low >= high):
             raise ValueError(f"Invalid bounds: low={low}, high={high}")
+        if self.names is not None:
+            names = tuple(str(name) for name in self.names)
+            if len(names) != len(low):
+                raise ValueError(f"Expected {len(low)} config names, got {len(names)}")
+            object.__setattr__(self, "names", names)
         object.__setattr__(self, "low", low)
         object.__setattr__(self, "high", high)
 
+    @property
+    def dim(self) -> int:
+        return int(self.low.shape[0])
+
     def sample(self, n: int = 1, rng: np.random.Generator | None = None) -> np.ndarray:
         rng = rng or np.random.default_rng()
-        return rng.uniform(self.low, self.high, size=(n, 4))
+        return rng.uniform(self.low, self.high, size=(n, self.dim))
 
     def clip(self, config: np.ndarray) -> np.ndarray:
         return np.clip(np.asarray(config, dtype=np.float64), self.low, self.high)
@@ -61,12 +74,20 @@ class ConfigSpace:
     def normalize(self, config: np.ndarray) -> np.ndarray:
         return (np.asarray(config) - self.center) / self.scale
 
-    def to_dict(self) -> dict[str, list[float]]:
-        return {"low": self.low.tolist(), "high": self.high.tolist()}
+    def to_dict(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {"low": self.low.tolist(), "high": self.high.tolist()}
+        if self.names is not None:
+            payload["names"] = list(self.names)
+        return payload
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> ConfigSpace:
-        return cls(low=np.asarray(data["low"], dtype=np.float64), high=np.asarray(data["high"], dtype=np.float64))
+        names = tuple(data["names"]) if "names" in data and data["names"] is not None else None
+        return cls(
+            low=np.asarray(data["low"], dtype=np.float64),
+            high=np.asarray(data["high"], dtype=np.float64),
+            names=names,
+        )
 
 
 class ConfigurableCartPole(gym.Env):
@@ -89,6 +110,8 @@ class ConfigurableCartPole(gym.Env):
         render_mode: str | None = None,
     ) -> None:
         super().__init__()
+        if config_space.dim != 4:
+            raise ValueError("CartPole configurations must have four components")
         self.config_space = config_space
         self.max_steps = max_steps
         self.render_mode = render_mode

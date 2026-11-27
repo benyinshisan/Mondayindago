@@ -49,7 +49,7 @@ def run_budget_sweep(
     filter_percent = float(cfg["surrogate"]["filter_percent"])
     eval_space = _config_space(cfg["spaces"]["eval"])
 
-    artifacts, surrogate_model, surrogate_info, progress, final = prepare_agent_and_surrogate(
+    artifacts, surrogate_model, surrogate_info, progress, _final = prepare_agent_and_surrogate(
         cfg, out_dir, force=False
     )
     seed_configs = _failure_seeds(progress, filter_percent)

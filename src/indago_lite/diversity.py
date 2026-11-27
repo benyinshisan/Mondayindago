@@ -111,3 +111,44 @@ def trajectory_representation(
         columns = [0, 2] if use_angle else [0]
         series.append(traj[:, columns].reshape(-1))
     return pad_trajectories(series, width=(width * 2 if width is not None and use_angle else width))
+
+
+def resample_multivariate_trajectory(traj: np.ndarray, target_len: int = 50) -> np.ndarray:
+    """Resample a (T, F) trajectory uniformly to ``target_len`` frames and flatten."""
+    arr = np.asarray(traj, dtype=np.float64)
+    if arr.ndim == 1:
+        arr = arr[:, None]
+    if arr.shape[0] == 0:
+        return np.zeros(target_len * arr.shape[1], dtype=np.float64)
+    if arr.shape[0] == 1:
+        return np.tile(arr[0], (target_len, 1)).reshape(-1)
+    src_t = np.linspace(0.0, 1.0, arr.shape[0])
+    dst_t = np.linspace(0.0, 1.0, target_len)
+    out = np.empty((target_len, arr.shape[1]), dtype=np.float64)
+    for col in range(arr.shape[1]):
+        out[:, col] = np.interp(dst_t, src_t, arr[:, col])
+    return out.reshape(-1)
+
+
+def humanoid_trajectory_representation(
+    records: Sequence[dict[str, Any]],
+    key: str = "whole_body_trajectory",
+    target_len: int = 50,
+    standardize: bool = True,
+) -> np.ndarray:
+    """Embed variable-length humanoid trajectories into fixed-width feature vectors."""
+    if not records:
+        return np.empty((0, 0), dtype=np.float64)
+    rows = []
+    for rec in records:
+        raw = rec.get(key)
+        if raw is None:
+            raw = rec["trajectory"]
+        rows.append(resample_multivariate_trajectory(np.asarray(raw, dtype=np.float64), target_len=target_len))
+    mat = np.asarray(rows, dtype=np.float64)
+    if standardize and len(mat) >= 2:
+        mean = mat.mean(axis=0, keepdims=True)
+        std = mat.std(axis=0, keepdims=True)
+        std = np.where(std < 1e-8, 1.0, std)
+        mat = (mat - mean) / std
+    return mat

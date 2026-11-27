@@ -89,7 +89,7 @@ class BaseGenerator:
 
     def _mutate_random(self, config: np.ndarray) -> np.ndarray:
         child = config.copy()
-        idx = int(self.rng.integers(4))
+        idx = int(self.rng.integers(self.config_space.dim))
         child[idx] = self.rng.uniform(self.config_space.low[idx], self.config_space.high[idx])
         return self.config_space.clip(child)
 
@@ -216,7 +216,10 @@ class GeneticGenerator(BaseGenerator):
         return np.asarray(population)
 
     def _crossover(self, a: np.ndarray, b: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-        cut = int(self.rng.integers(1, 4))
+        if self.config_space.dim == 1:
+            mid = self.config_space.clip(0.5 * (a + b))
+            return mid, mid.copy()
+        cut = int(self.rng.integers(1, self.config_space.dim))
         c1 = np.concatenate([a[:cut], b[cut:]])
         c2 = np.concatenate([b[:cut], a[cut:]])
         return self.config_space.clip(c1), self.config_space.clip(c2)
@@ -271,6 +274,100 @@ class GeneticGenerator(BaseGenerator):
         return results
 
 
+class ArchiveRepulsiveHillClimbingGenerator(HillClimbingGenerator):
+    """Hill climbing with stagnation restarts and archive repulsion in normalized space."""
+
+    def __init__(
+        self,
+        *args: Any,
+        mutation: str = "saliency",
+        neighborhood_size: int = 50,
+        patience: int = 8,
+        min_archive_dist: float = 0.15,
+        repulsion_weight: float = 0.25,
+        external_archive: Sequence[np.ndarray] | None = None,
+        **kwargs: Any,
+    ) -> None:
+        super().__init__(*args, mutation=mutation, neighborhood_size=neighborhood_size, **kwargs)
+        self.patience = max(1, int(patience))
+        self.min_archive_dist = float(min_archive_dist)
+        self.repulsion_weight = float(repulsion_weight)
+        self.archive_norm: list[np.ndarray] = [
+            np.asarray(self.config_space.normalize(c), dtype=np.float64)
+            for c in (external_archive or [])
+        ]
+        self.name = f"hc_archive_{'saliency' if mutation == 'saliency' else 'random'}"
+
+    def _repulsion_penalty(self, configs: np.ndarray) -> np.ndarray:
+        configs = np.atleast_2d(configs)
+        if not self.archive_norm or self.repulsion_weight <= 0.0 or self.min_archive_dist <= 0.0:
+            return np.zeros(len(configs), dtype=np.float64)
+        normed = np.asarray(self.config_space.normalize(configs), dtype=np.float64)
+        archive = np.asarray(self.archive_norm, dtype=np.float64)
+        dists = np.linalg.norm(normed[:, None, :] - archive[None, :, :], axis=-1)
+        min_dist = dists.min(axis=1)
+        return self.repulsion_weight * np.maximum(0.0, 1.0 - min_dist / self.min_archive_dist)
+
+    def _penalized_fitness(self, configs: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        raw = np.asarray(self._fitness(configs), dtype=np.float64)
+        penalized = raw - self._repulsion_penalty(np.atleast_2d(configs))
+        return raw, penalized
+
+    def _restart_seed(self) -> np.ndarray:
+        if self.seed_configs and self.rng.random() < 0.7:
+            return self._seed()
+        return self._random_config()
+
+    def generate(self, n: int) -> list[SearchResult]:
+        results = []
+        for _ in range(n):
+            start_evals = self.stats.evaluations
+            current = self._seed()
+            raw0, pen0 = self._penalized_fitness(current)
+            current_pen = float(pen0[0])
+            best_config = current.copy()
+            best_raw = float(raw0[0])
+            best_pen = current_pen
+            stale_steps = 0
+
+            while self.stats.evaluations - start_evals < self.max_evals:
+                neighbors = np.asarray(
+                    [self.mutate(current, self.mutation) for _ in range(self.neighborhood_size)]
+                )
+                raw_fit, pen_fit = self._penalized_fitness(neighbors)
+                idx = int(np.argmax(pen_fit))
+                cand_pen = float(pen_fit[idx])
+                if cand_pen > current_pen + 1e-9:
+                    current, current_pen = neighbors[idx], cand_pen
+                    stale_steps = 0
+                    if cand_pen > best_pen:
+                        best_config = current.copy()
+                        best_raw = float(raw_fit[idx])
+                        best_pen = cand_pen
+                else:
+                    stale_steps += 1
+                    if stale_steps >= self.patience:
+                        current = self._restart_seed()
+                        raw_r, pen_r = self._penalized_fitness(current)
+                        current_pen = float(pen_r[0])
+                        stale_steps = 0
+                        if current_pen > best_pen:
+                            best_config = current.copy()
+                            best_raw = float(raw_r[0])
+                            best_pen = current_pen
+
+            self.archive_norm.append(np.asarray(self.config_space.normalize(best_config), dtype=np.float64))
+            results.append(
+                SearchResult(
+                    config=best_config,
+                    predicted_failure=best_raw,
+                    evaluations=self.stats.evaluations - start_evals,
+                )
+            )
+            self.stats.generated += 1
+        return results
+
+
 def make_generator(
     technique: str,
     config_space: ConfigSpace,
@@ -291,6 +388,9 @@ def make_generator(
         return RandomGenerator(**common)
     if technique == "sampling":
         return SamplingGenerator(sample_size=sample_size, **common)
+    if technique in {"hc_archive_saliency", "hc_archive_random", "hc_safety_archive"}:
+        mutation = "saliency" if ("saliency" in technique or "safety" in technique) else "random"
+        return ArchiveRepulsiveHillClimbingGenerator(mutation=mutation, **common)
     if technique.startswith("hc_"):
         mutation = "saliency" if "saliency" in technique else "random"
         return HillClimbingGenerator(mutation=mutation, **common)

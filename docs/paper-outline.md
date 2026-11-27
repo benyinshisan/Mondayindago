@@ -4,7 +4,7 @@
 >
 > 英文标题：*Reproducing Indago on Parking: Does Surrogate-Guided Search Beat Sampling?*
 >
-> 目标：8–12 页中文技术论文（>5 页硬要求）；主结果只使用 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 中的 Parking 数据。CartPole 早期探索不作为论文结果。
+> 目标：8–12 页中文技术论文（>5 页硬要求）；主结果只使用 [official-repro.md](official-repro.md) 中的 Parking 数据。CartPole 早期探索不作为论文结果。
 
 ---
 

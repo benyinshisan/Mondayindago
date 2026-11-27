@@ -1,0 +1,550 @@
+{
+  "30": {
+    "sampling": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 95,
+      "failures_per_100": 95.0,
+      "failure_rate": 0.95,
+      "per_seed_mean": 9.5,
+      "per_seed_std": 0.707,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 5,
+        "1": 95,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9428,
+      "overopt_gap": -0.0072,
+      "search_ms_per_config": 0.19,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9709505944546686,
+        "k": 2,
+        "n": 95
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.9513043144764024,
+        "k": 5,
+        "n": 95
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9572951876544019,
+        "k": 2,
+        "n": 95
+      },
+      "output_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.948765908967129,
+        "k": 5,
+        "n": 95
+      }
+    },
+    "hc_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 46,
+      "failures_per_100": 46.0,
+      "failure_rate": 0.46,
+      "per_seed_mean": 4.6,
+      "per_seed_std": 1.838,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 54,
+        "1": 46,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.5747,
+      "overopt_gap": 0.1147,
+      "search_ms_per_config": 105.1,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9503376699710268,
+        "k": 2,
+        "n": 46
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.963229601873665,
+        "k": 5,
+        "n": 46
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9663119245831711,
+        "k": 2,
+        "n": 46
+      },
+      "output_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8780673885337513,
+        "k": 5,
+        "n": 46
+      }
+    },
+    "ga_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 100,
+      "failures_per_100": 100.0,
+      "failure_rate": 1.0,
+      "per_seed_mean": 10.0,
+      "per_seed_std": 0.0,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 0,
+        "1": 100,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9839,
+      "overopt_gap": -0.0161,
+      "search_ms_per_config": 89.27,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.6577047787442194,
+        "k": 2,
+        "n": 100
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.7835095705661885,
+        "k": 5,
+        "n": 100
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.6861048907383875,
+        "k": 2,
+        "n": 100
+      },
+      "output_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8572861731028529,
+        "k": 5,
+        "n": 100
+      }
+    }
+  },
+  "0": {
+    "sampling": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 96,
+      "failures_per_100": 96.0,
+      "failure_rate": 0.96,
+      "per_seed_mean": 9.6,
+      "per_seed_std": 0.516,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 4,
+        "1": 96,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9128,
+      "overopt_gap": -0.0472,
+      "search_ms_per_config": 0.19,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 1.0,
+        "k": 2,
+        "n": 96
+      },
+      "input_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.596757816337522,
+        "k": 5,
+        "n": 96
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.3767150026960246,
+        "k": 2,
+        "n": 96
+      },
+      "output_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.5861448605194961,
+        "k": 5,
+        "n": 96
+      }
+    },
+    "hc_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 43,
+      "failures_per_100": 43.0,
+      "failure_rate": 0.43,
+      "per_seed_mean": 4.3,
+      "per_seed_std": 1.337,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 57,
+        "1": 43,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.5696,
+      "overopt_gap": 0.1396,
+      "search_ms_per_config": 106.61,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.5185697317883058,
+        "k": 2,
+        "n": 43
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8868485513852612,
+        "k": 5,
+        "n": 43
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.693127415328288,
+        "k": 2,
+        "n": 43
+      },
+      "output_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8828041289393169,
+        "k": 5,
+        "n": 43
+      }
+    },
+    "ga_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 100,
+      "failures_per_100": 100.0,
+      "failure_rate": 1.0,
+      "per_seed_mean": 10.0,
+      "per_seed_std": 0.0,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 0,
+        "1": 100,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9575,
+      "overopt_gap": -0.0425,
+      "search_ms_per_config": 90.17,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.6800770457282799,
+        "k": 2,
+        "n": 100
+      },
+      "input_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.3168895990343027,
+        "k": 5,
+        "n": 100
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.08079313589591118,
+        "k": 2,
+        "n": 100
+      },
+      "output_div_k5": {
+        "coverage": 0.5999999999999999,
+        "entropy": 0.3168895990343027,
+        "k": 5,
+        "n": 100
+      }
+    }
+  },
+  "50": {
+    "sampling": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 97,
+      "failures_per_100": 97.0,
+      "failure_rate": 0.97,
+      "per_seed_mean": 9.7,
+      "per_seed_std": 0.483,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 3,
+        "1": 97,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9192,
+      "overopt_gap": -0.0508,
+      "search_ms_per_config": 0.19,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.08283655281361223,
+        "k": 2,
+        "n": 97
+      },
+      "input_div_k5": {
+        "coverage": 0.5599999999999999,
+        "entropy": 0.5268977296396813,
+        "k": 5,
+        "n": 97
+      },
+      "output_div_auto": {
+        "coverage": 0.85,
+        "entropy": 0.05798558696952856,
+        "k": 2,
+        "n": 97
+      },
+      "output_div_k5": {
+        "coverage": 0.58,
+        "entropy": 0.4963380948555705,
+        "k": 5,
+        "n": 97
+      }
+    },
+    "hc_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 59,
+      "failures_per_100": 59.0,
+      "failure_rate": 0.59,
+      "per_seed_mean": 5.9,
+      "per_seed_std": 1.101,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 41,
+        "1": 59,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.6115,
+      "overopt_gap": 0.0215,
+      "search_ms_per_config": 106.47,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.8179252501386403,
+        "k": 2,
+        "n": 59
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8619122075376797,
+        "k": 5,
+        "n": 59
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9493405445255025,
+        "k": 2,
+        "n": 59
+      },
+      "output_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.8224077282472549,
+        "k": 5,
+        "n": 59
+      }
+    },
+    "ga_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 100,
+      "failures_per_100": 100.0,
+      "failure_rate": 1.0,
+      "per_seed_mean": 10.0,
+      "per_seed_std": 0.0,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 0,
+        "1": 100,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9666,
+      "overopt_gap": -0.0334,
+      "search_ms_per_config": 90.05,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 100
+      },
+      "input_div_k5": {
+        "coverage": 0.4,
+        "entropy": 0.2279833154407152,
+        "k": 5,
+        "n": 100
+      },
+      "output_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 100
+      },
+      "output_div_k5": {
+        "coverage": 0.42000000000000004,
+        "entropy": 0.23391425428676493,
+        "k": 5,
+        "n": 100
+      }
+    }
+  },
+  "70": {
+    "sampling": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 96,
+      "failures_per_100": 96.0,
+      "failure_rate": 0.96,
+      "per_seed_mean": 9.6,
+      "per_seed_std": 0.516,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 4,
+        "1": 96,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.8615,
+      "overopt_gap": -0.0985,
+      "search_ms_per_config": 0.19,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 96
+      },
+      "input_div_k5": {
+        "coverage": 0.4,
+        "entropy": 0.42580965813089044,
+        "k": 5,
+        "n": 96
+      },
+      "output_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 96
+      },
+      "output_div_k5": {
+        "coverage": 0.48,
+        "entropy": 0.4401424655468448,
+        "k": 5,
+        "n": 96
+      }
+    },
+    "hc_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 62,
+      "failures_per_100": 62.0,
+      "failure_rate": 0.62,
+      "per_seed_mean": 6.2,
+      "per_seed_std": 1.687,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 38,
+        "1": 62,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.6146,
+      "overopt_gap": -0.0054,
+      "search_ms_per_config": 105.92,
+      "search_evaluations_mean": 10010.0,
+      "input_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.869137580612638,
+        "k": 2,
+        "n": 62
+      },
+      "input_div_k5": {
+        "coverage": 1.0,
+        "entropy": 0.7897138590268243,
+        "k": 5,
+        "n": 62
+      },
+      "output_div_auto": {
+        "coverage": 1.0,
+        "entropy": 0.9629004147713267,
+        "k": 2,
+        "n": 62
+      },
+      "output_div_k5": {
+        "coverage": 0.9400000000000001,
+        "entropy": 0.7965996965218181,
+        "k": 5,
+        "n": 62
+      }
+    },
+    "ga_saliency_fail": {
+      "n_seeds": 10,
+      "n_total": 100,
+      "total_failures": 100,
+      "failures_per_100": 100.0,
+      "failure_rate": 1.0,
+      "per_seed_mean": 10.0,
+      "per_seed_std": 0.0,
+      "total_falls": 0,
+      "fall_rate": 0.0,
+      "severity_counts": {
+        "0": 0,
+        "1": 100,
+        "2": 0,
+        "3": 0
+      },
+      "mean_predicted_failure": 0.9067,
+      "overopt_gap": -0.0933,
+      "search_ms_per_config": 90.05,
+      "search_evaluations_mean": 10000.0,
+      "input_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 100
+      },
+      "input_div_k5": {
+        "coverage": 0.4,
+        "entropy": 0.3424052110550349,
+        "k": 5,
+        "n": 100
+      },
+      "output_div_auto": {
+        "coverage": 0.5,
+        "entropy": 0.0,
+        "k": 2,
+        "n": 100
+      },
+      "output_div_k5": {
+        "coverage": 0.5,
+        "entropy": 0.35870835755725256,
+        "k": 5,
+        "n": 100
+      }
+    }
+  }
+}

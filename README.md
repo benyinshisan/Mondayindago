@@ -1,7 +1,7 @@
 # Indago：官方 Parking 复现（课程第二次 pre + 论文）
 
 > **2026-11-17 换题后**：正式复现改为官方 Indago 的 **Parking** 案例——预训练 HER agent + 已训 24 维 AVF surrogate，比较 sampling 与 Indago 搜索。
-> 详细设置、结果、工程坑见 **[docs/official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)**。
+> 详细设置、结果、工程坑见 **[docs/official-repro.md](docs/official-repro.md)**。
 > 此前的 CartPole `indago_lite` 流水线**已作废**，只保留为早期探索，不作为报告/答辩的复现结果。
 >
 > 目标论文：**Testing of Deep Reinforcement Learning Agents with Surrogate Models**（Biagiola & Tonella, TOSEM 2024）
@@ -30,8 +30,8 @@
 
 图：
 
-- [failures.png](/home/cgzzzz/.t3/projects/indago/results/official_parking/figures/failures.png)
-- [diversity_k5.png](/home/cgzzzz/.t3/projects/indago/results/official_parking/figures/diversity_k5.png)
+- [failures.png](results/official_parking/figures/failures.png)
+- [diversity_k5.png](results/official_parking/figures/diversity_k5.png)
 
 数据：`results/official_parking/summary.json`、`summary.csv`、`table.md`。
 
@@ -44,7 +44,7 @@
 3. **方法**：`random` / `nn`（sampling，1000 候选）/ `hc_saliency_{rnd,fail}` / `ga_saliency_{rnd,fail}`，budget 3s。
 4. **分析**：`scripts/analyze_official_parking.py` 从官方 JSON 日志统计失败数、24 维配置的 k-means coverage/entropy、车辆轨迹的 coverage/entropy；并做 Mann–Whitney U + Vargha–Delaney A12。
 
-完整的命令、补丁与 blocker 列表见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)。核心工程坑：
+完整的命令、补丁与 blocker 列表见 [official-repro.md](docs/official-repro.md)。核心工程坑：
 
 - Docker 不可用（权限/磁盘）→ 本地 Python 3.8 环境；
 - gym 0.21 非法元数据 → pip<24.1 + setuptools 58；
@@ -85,7 +85,7 @@ CartPole `indago_lite` 是换题前的 μPRL 风格流水线：自建可配置 C
 
 ## 5. 快速命令（正式复现）
 
-官方代码与 Python 3.8 环境在仓库外（`/home/cgzzzz/workplace/drl-testing-experiments` 与 `/tmp/opencode/indago-official`）。完整步骤见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 第 4 节。分析：
+官方代码与 Python 3.8 环境在仓库外（`/home/cgzzzz/workplace/drl-testing-experiments` 与 `/tmp/opencode/indago-official`）。完整步骤见 [official-repro.md](docs/official-repro.md) 第 4 节。分析：
 
 ```bash
 uv run python scripts/analyze_official_parking.py \

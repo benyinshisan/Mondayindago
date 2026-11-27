@@ -2,7 +2,7 @@
 
 > 主题：**官方 Indago Parking 复现：sampling vs 代理模型搜索**
 >
-> 时长：10–12 分钟；数字以 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md) 为准。
+> 时长：10–12 分钟；数字以 [official-repro.md](official-repro.md) 为准。
 
 ---
 
@@ -233,7 +233,7 @@ $$
 - 完整工程 blocker 清单
 - 对“50%”的单案例检验与边界讨论
 
-**Q&A 预案**：见 [second-pre-topic.md](/home/cgzzzz/.t3/projects/indago/docs/second-pre-topic.md) 第 9 节。
+**Q&A 预案**：见 [second-pre-topic.md](second-pre-topic.md) 第 9 节。
 
 **讲稿**：
 > 论文会围绕这次 Parking 复现写：不是提出新算法，而是可复现基线 + 工程坑 + 对 50% 结论的单案例检验。谢谢，欢迎提问。

@@ -1,6 +1,6 @@
 # 复现方案：Indago on CartPole
 
-> **已作废（2026-11-17 换题）**：本文档描述的是早期 CartPole 探索，**不是**正式复现，也不作为报告/论文基准。正式复现见 [official-repro.md](/home/cgzzzz/.t3/projects/indago/docs/official-repro.md)。
+> **已作废（2026-11-17 换题）**：本文档描述的是早期 CartPole 探索，**不是**正式复现，也不作为报告/论文基准。正式复现见 [official-repro.md](official-repro.md)。
 >
 > 目标：在课程算力与时间约束下，对 Biagiola & Tonella (TOSEM 2024) 的 Indago 方法做**方法级复现**，并补一组原论文没有的“代理模型保真度—搜索收益”分析，为第二次答辩与课程论文提供可运行证据。
 >

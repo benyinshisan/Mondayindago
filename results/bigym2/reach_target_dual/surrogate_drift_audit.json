@@ -1,0 +1,149 @@
+{
+  "binary_f0": {
+    "filter_percent": 0,
+    "n_kept": 6011,
+    "n_failure_seeds": 5577,
+    "internal_test": {
+      "precision": 0.9702517162471396,
+      "recall": 0.38026905829596414,
+      "f1": 0.5463917525773195,
+      "accuracy": 0.41430948419301167,
+      "auc": 0.7126333694139476,
+      "n": 1202,
+      "positives": 1115
+    },
+    "oracle_500": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.800404508681029,
+      "pr_auc": 0.5707803012608884,
+      "precision_05": 0.47191011235955055,
+      "recall_05": 0.7368421052631579,
+      "precision_top10pct": 0.72,
+      "brier": 0.21002432515718475,
+      "mean_pred": 0.48524494910240173
+    }
+  },
+  "binary_f30": {
+    "filter_percent": 30,
+    "n_kept": 4203,
+    "n_failure_seeds": 3769,
+    "internal_test": {
+      "precision": 0.9529780564263323,
+      "recall": 0.40318302387267907,
+      "f1": 0.5666356011183598,
+      "accuracy": 0.4470868014268728,
+      "auc": 0.6933138205433093,
+      "n": 841,
+      "positives": 754
+    },
+    "oracle_500": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.7725888555585857,
+      "pr_auc": 0.5044976163782305,
+      "precision_05": 0.4444444444444444,
+      "recall_05": 0.7368421052631579,
+      "precision_top10pct": 0.6,
+      "brier": 0.22038634731184495,
+      "mean_pred": 0.49809236097335813
+    }
+  },
+  "binary_f50": {
+    "filter_percent": 50,
+    "n_kept": 3003,
+    "n_failure_seeds": 2569,
+    "internal_test": {
+      "precision": 0.9375,
+      "recall": 0.4669260700389105,
+      "f1": 0.6233766233766234,
+      "accuracy": 0.5174708818635607,
+      "auc": 0.709110425332081,
+      "n": 601,
+      "positives": 514
+    },
+    "oracle_500": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.7810653576947549,
+      "pr_auc": 0.5471190900813467,
+      "precision_05": 0.42105263157894735,
+      "recall_05": 0.7719298245614035,
+      "precision_top10pct": 0.72,
+      "brier": 0.214922795402411,
+      "mean_pred": 0.4932643119692802
+    }
+  },
+  "binary_f70": {
+    "filter_percent": 70,
+    "n_kept": 1803,
+    "n_failure_seeds": 1370,
+    "internal_test": {
+      "precision": 0.9020979020979021,
+      "recall": 0.4708029197080292,
+      "f1": 0.618705035971223,
+      "accuracy": 0.5595567867036011,
+      "auc": 0.7183908045977012,
+      "n": 361,
+      "positives": 274
+    },
+    "oracle_500": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.7674075084083265,
+      "pr_auc": 0.5386541280940932,
+      "precision_05": 0.4079601990049751,
+      "recall_05": 0.7192982456140351,
+      "precision_top10pct": 0.68,
+      "brier": 0.21040052210678842,
+      "mean_pred": 0.4772044250369072
+    }
+  },
+  "safety_f30": {
+    "filter_percent": 30,
+    "training_info": {
+      "input_size": 6,
+      "layers": 2,
+      "hidden": 64,
+      "filter_percent": 30.0,
+      "n_total": 4203,
+      "failures_total": 3769,
+      "falls_total": 1,
+      "best_epoch": 82,
+      "best_val_loss": 0.611322283744812,
+      "test_fail_precision": 0.9351351351351351,
+      "test_fail_recall": 0.6883289124668435,
+      "test_fail_auc": 0.7006463611695479,
+      "test_fell_auc": NaN,
+      "test_margin_mae": 0.04857191443443298
+    },
+    "oracle_500_fail_head": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.8233796927552041,
+      "pr_auc": 0.6322823993346538,
+      "precision_05": 0.3344262295081967,
+      "recall_05": 0.8947368421052632,
+      "precision_top10pct": 0.7,
+      "brier": 0.2517153993914536,
+      "mean_pred": 0.5661515193879605
+    },
+    "oracle_500_composite": {
+      "n": 500,
+      "positives": 114,
+      "base_rate": 0.228,
+      "roc_auc": 0.8216753022452504,
+      "pr_auc": 0.627544831439321,
+      "precision_05": 0.65625,
+      "recall_05": 0.3684210526315789,
+      "precision_top10pct": 0.68,
+      "brier": 0.16601063616627917,
+      "mean_pred": 0.37181086096167565
+    }
+  }
+}
