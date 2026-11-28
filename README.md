@@ -1,6 +1,7 @@
 # Indago：官方 Parking 复现（课程第二次 pre + 论文）
 
-> **2026-11-17 换题后**：正式复现改为官方 Indago 的 **Parking** 案例——预训练 HER agent + 已训 24 维 AVF surrogate，比较 sampling 与 Indago 搜索。
+> **2026-11-17 换题后**：正式复现改为官方 Indago 的 **Parking** 案例——预训练 HER agent + 已训 24 维 AVF surrogate，比较 sampling 与 Indago 搜索；并已拓展至 **BiGym 2.0（Unitree G1）人形具身安全红队**（详见 [docs/bigym2-empirical-findings.md](docs/bigym2-empirical-findings.md)）。
+> **面向 12.14 Pre 的人工代码与数据 Review 检查点指南（CP1–CP5）**：请直接查看 **[docs/review-guide.md](docs/review-guide.md)**。
 > 详细设置、结果、工程坑见 **[docs/official-repro.md](docs/official-repro.md)**。
 > 此前的 CartPole `indago_lite` 流水线**已作废**，只保留为早期探索，不作为报告/答辩的复现结果。
 >
@@ -69,6 +70,8 @@ CartPole `indago_lite` 是换题前的 μPRL 风格流水线：自建可配置 C
 
 | 路径 | 说明 |
 |---|---|
+| `docs/review-guide.md` | **面向 12.14 Pre 的人工代码与数据 Review 检查点指南（CP1–CP5）** |
+| `docs/bigym2-empirical-findings.md` | **BiGym 2.0 + Indago 实证研究与反例分析报告（Phase 1–3）** |
 | `docs/official-repro.md` | **正式复现**：要求、工件、命令、结果表、11 条 blocker |
 | `docs/second-pre-topic.md` | 换题后的第二次 pre 主题与 Q&A |
 | `docs/second-pre-outline.md` | 12 页逐页大纲与讲稿 |
