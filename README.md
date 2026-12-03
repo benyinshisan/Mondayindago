@@ -72,6 +72,7 @@ CartPole `indago_lite` 是换题前的 μPRL 风格流水线：自建可配置 C
 |---|---|
 | `docs/review-guide.md` | **面向 12.14 Pre 的人工代码与数据 Review 检查点指南（CP1–CP5）** |
 | `docs/bigym2-empirical-findings.md` | **BiGym 2.0 + Indago 实证研究与反例分析报告（Phase 1–3）** |
+| `docs/miae01-pong-handoff.md` | **MIAE01 Pong 跨仓库交接**：冻结目标、双人协议、失败搜索证据、三臂混训待办与接口 |
 | `docs/official-repro.md` | **正式复现**：要求、工件、命令、结果表、11 条 blocker |
 | `docs/second-pre-topic.md` | 换题后的第二次 pre 主题与 Q&A |
 | `docs/second-pre-outline.md` | 12 页逐页大纲与讲稿 |
