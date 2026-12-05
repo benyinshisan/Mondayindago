@@ -4,6 +4,8 @@
 > 关联仓库：[`benyinshisan/indago`](https://github.com/benyinshisan/indago) · 对应 Issues：`#10`、`#11`、`#12`、`#13`  
 > 核心原则：本文**全部数据均来自真实物理仿真日志与 JSON 汇总**，同时呈现实证支持与反面证据，不隐藏任何负面结果。
 
+12 月 5 日复核了 #10 的 Phase 2 归档。双臂触达的 Envelope 失败计数可从逐次仿真记录重算。训练 checkpoint、训练日志、过滤消融逐次记录和 15 维轨迹仍需从归档主机交接。热力图底色表示代理模型预测风险，散点标记实际仿真失败。[Phase 2 证据复核](bigym2-phase2-evidence.md)
+
 ---
 
 ## 一、实验全景与算力 / 存储开销
