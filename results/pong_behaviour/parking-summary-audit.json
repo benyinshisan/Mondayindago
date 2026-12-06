@@ -1,0 +1,51 @@
+{
+  "author": "陈博文 2260031814",
+  "date": "2026-12-06",
+  "summary_sha256": "97d78acf325a9ee6cade2240aaeb1ea55a0f0e307d0501b0da0fccb1694b5795",
+  "scope": "Arithmetic audit of the archived per-seed aggregate. Original VM logs and clustering inputs were not available locally; this is not a fresh official-environment execution.",
+  "rows": [
+    {
+      "method": "random",
+      "failures": 4,
+      "configurations": 100,
+      "mean": 0.4,
+      "sample_sd": 0.5163977794943223
+    },
+    {
+      "method": "sampling",
+      "failures": 18,
+      "configurations": 100,
+      "mean": 1.8,
+      "sample_sd": 1.4757295747452437
+    },
+    {
+      "method": "hc_saliency_rnd",
+      "failures": 1,
+      "configurations": 100,
+      "mean": 0.1,
+      "sample_sd": 0.31622776601683794
+    },
+    {
+      "method": "hc_saliency_failure",
+      "failures": 20,
+      "configurations": 100,
+      "mean": 2,
+      "sample_sd": 0.9428090415820634
+    },
+    {
+      "method": "ga_saliency_rnd",
+      "failures": 5,
+      "configurations": 100,
+      "mean": 0.5,
+      "sample_sd": 0.5270462766947299
+    },
+    {
+      "method": "ga_saliency_failure",
+      "failures": 16,
+      "configurations": 100,
+      "mean": 1.6,
+      "sample_sd": 1.0749676997731399
+    }
+  ],
+  "passed": true
+}

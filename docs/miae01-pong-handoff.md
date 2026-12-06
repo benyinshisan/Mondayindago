@@ -1,3 +1,14 @@
+# December 6 update
+
+署名：陈博文 2260031814。三個 5M 目標及學生 29102 已核驗。
+新的合法行為搜索／option selector 三臂研究已完成，結果與範圍見
+[方法](pong-behaviour-study.md)和[結果](pong-behaviour-results.md)。
+下文保留 December 3 的歷史交接；其「未開始」描述指當時的 BC failure-pool
+混訓方案。該舊方案未被執行；本輪採用明確記錄的 action-option 學習方案，
+兩者配置、假設及結果不可互換。
+
+---
+
 # MIAE01 Pong 实验交接
 
 更新日期：2026-12-03。来源：MIAE01E1-1 `main` 的
