@@ -8,6 +8,8 @@
 
 ---
 
+2026-12-06 方法说明核对：陈博文 2260031814。依据 `wrapper.py` 和 `search.py` 统一风险量、归档排斥及重启的定义，保留原实验数字与贡献归属。
+
 ## 一、实验全景与算力 / 存储开销
 
 ### 1.1 软硬件环境与外置大目录挂载
@@ -55,7 +57,7 @@ BiGym 2.0 公开榜单上的高频高分建立在**收窄的默认初始采样�
 
 ### 证据 S2：连续安全裕度多头代理（`SafetyMultiHeadMLP`）在分布外与黑盒场景下稳定击败二分类 MLP
 
-在早期训练日志中，任务绝大多数时间处于失败状态（`ReachTargetDual` 6,011 局中有 5,577 局失败；`filter=30%` 后 4,203 局中有 3,769 局失败），纯二分类（`0/1`）标签严重饱和。引入共同监督连续安全裕度 `risk_margin = min(margin_L, margin_R)`、任务失败头 `fail` 与失衡头 `fell` 的 **`SafetyMultiHeadMLP`** 后，代理模型在独立终端评测集上的风险排序能力大幅跃升：
+在早期训练日志中，任务绝大多数时间处于失败状态（`ReachTargetDual` 6,011 局中有 5,577 局失败；`filter=30%` 后 4,203 局中有 3,769 局失败），纯二分类（`0/1`）标签严重饱和。引入共同监督连续安全裕度 `risk_margin`（发生失衡时为 1；否则为 `clip(0.5 * clip(max_tilt_rad / 0.925, 0, 1) + 0.5 * task_error_norm, 0, 1)`；双臂触达的任务误差为双手距离均值除以 0.50 m 后裁剪，PickBox 的任务误差为成功 0、失败 1）、任务失败头 `fail` 与失衡头 `fell` 的 **`SafetyMultiHeadMLP`** 后，代理模型在独立终端评测集上的风险排序能力大幅跃升：
 
 - **Phase 2（`ReachTargetDualG1`，`filter=30%`，500-Oracle 终端集）**：
   - 原版二分类 `binary_f30`：ROC-AUC = `0.7726`，PR-AUC = `0.5045`，Top-10% 精确率 = `0.600`，Brier = `0.2204`。
@@ -69,7 +71,7 @@ BiGym 2.0 公开榜单上的高频高分建立在**收窄的默认初始采样�
 
 ### 证据 S3：代理引导局部搜索在具身红队中的核心不可替代价值是“抗模式坍缩（Diversity Preservation）”
 
-在 4 个场景中，`sampling`、`sampling_10k`、`ga_saliency_fail` 与 `hc_random_fail` 均可把失败率拉到 `96%–100%`，但几乎全都陷入了**严重模式坍缩**（将测试预算重复消耗在单一角落）；相比之下，`hc_saliency_fail` 与 `hc_safety_archive_fail`（基于输入+输出联合归档排斥）持续维持极高的输入空间覆盖率与 15 维人形轨迹多样性：
+在 4 个场景中，`sampling`、`sampling_10k`、`ga_saliency_fail` 与 `hc_random_fail` 均可把失败率拉到 `96%–100%`，但几乎全都陷入了**严重模式坍缩**（将测试预算重复消耗在单一角落）；相比之下，`hc_saliency_fail` 与 `hc_safety_archive_fail`（基于归一化输入空间 L2 归档排斥；输出轨迹用于事后评价）持续维持极高的输入空间覆盖率与 15 维人形轨迹多样性：
 
 | 场景 / 任务 | 代表“刷分坍缩”方法（Fail% / k=5 输入 Cov & Ent / 输出 Cov & Ent） | `hc_saliency_fail`（Fail% / 输入 / 输出） | `hc_safety_archive_fail`（Fail% / 输入 / 输出） |
 |---|---|---|---|
@@ -96,7 +98,7 @@ BiGym 2.0 公开榜单上的高频高分建立在**收窄的默认初始采样�
 ### 反例 C1：原版单维显著性变异（`mutate_saliency`）在 `ReachTargetDual` 上被无梯度 `hc_random_fail` 与 `sampling` 碾压
 
 - **实测数字**：在 Phase 2 Envelope 主表（200 配置）中，原版 `hc_saliency_fail` 仅发现 **`44.0%`（88/200）**失败（`hc_saliency_rnd` `49.5%`），不仅大幅低于 `sampling`（`96.0%`，Mann-Whitney $p = 3.39 \times 10^{-8}, A_{12}=0.000$），更显著输给**完全不用梯度的随机爬山 `hc_random_fail`（`100.0%`，200/200）**。且把评估预算从 `100` 扩大 25 倍到 `2500`，`hc_saliency_fail` 仍卡在 `47.0%`。
-- **机制根因诊断**：检查 [`src/indago_lite/search.py`](../src/indago_lite/search.py) 与预测均值发现，`mutate_saliency` 每步仅选取梯度绝对值最大 $\arg\max_j |\nabla_x \hat{p}|$ 的**单一坐标轴**，并按梯度符号向 `[x_j, high_j]` 或 `[low_j, x_j]` 区间重采样。当多维高危配置中某个坐标率先触及盒边界（`x_j == high_j`）而该维仍保持最大梯度幅值时，`uniform(high_j, high_j)` 退化为零步长，导致 Hill Climbing 彻底“钉死在次优表面”——其最终候选均值预测风险仅 `0.5834`（而 `hc_random_fail` 均值达 `0.9869`，GA 达 `0.9839`）。我们的 `ArchiveRepulsiveHC` 加入局部停滞重启与全维扰动才部分突破该瓶颈（`44% → 60%`，高预算 `81%`）。
+- **代码机制与实证对应**：检查 [`src/indago_lite/search.py`](../src/indago_lite/search.py) 与预测均值发现，`mutate_saliency` 每步仅选取梯度绝对值最大 $\arg\max_j |\nabla_x \hat{p}|$ 的**单一坐标轴**，并按梯度符号向 `[x_j, high_j]` 或 `[low_j, x_j]` 区间重采样。当多维高危配置中某个坐标率先触及盒边界（`x_j == high_j`）而该维仍保持最大梯度幅值时，`uniform(high_j, high_j)` 退化为零步长，构成单维变异的零步长情形——其最终候选均值预测风险仅 `0.5834`（而 `hc_random_fail` 均值达 `0.9869`，GA 达 `0.9839`）。`ArchiveRepulsiveHC` 实现归一化输入 L2 排斥（距离阈值 0.15、权重 0.25）及连续 8 步无提升后的重启（70% 取失败种子、30% 随机配置）。邻域仍采用单维显著性变异。组合方法观测值为 `44% → 60%`、高预算 `81%`；分别移除排斥、重启或更换变异算子的消融，可进一步区分各组件对差异的贡献。
 
 ### 反例 C2：向量化批量评估（`Sampling-10k`）在代理评估墙钟时间上碾压 HC / GA 两个数量级
 
@@ -140,7 +142,7 @@ BiGym 2.0 公开榜单上的高频高分建立在**收窄的默认初始采样�
    - 先交代已严格复现官方 Parking（HC+fail `20/100` vs sampling `18/100`，`k=5` 输入熵 `0.89 vs 0.00`）；随即抛出从复现阻断点挖掘出的两个科学问题：**（1）`filter=50%` 导致后期 ROC-AUC 跌至 `0.457` 的概念漂移问题**；**（2）`HC-saliency` 在高维/边界场景下的搜索受阻与 `GA` 模式坍缩问题**。
 2. **第二幕 · 迁移到 2026 人形具身底座 BiGym 2.0（Phase 2 白盒全闭环）**：
    - 展示在 Unitree G1（50 Hz GR00T-WBC）上从零训练 PPO（`1.81M` 步、修复 Reward Hacking、真实 6,011 局训练日志），用 500-Oracle（`22.8%` 失败）与对比表揭示**原版 `mutate_saliency` 的边界钉死反例（`44%` vs `hc_random 100%`）**以及 **`Sampling-10k` 的速度反驳（`1.69 ms` vs `105 ms`）**。
-   - **顺势推出我们的算法改进**：① 用连续 `risk_margin` 训练 `SafetyMultiHeadMLP`（500-Oracle AUC `0.773 → 0.823`，PR-AUC `0.504 → 0.632`）；② 用停滞重启 + 输入/15 维全身轨迹排斥 `ArchiveRepulsiveHC` 把 HC 失败率从 `44% → 60%`（高预算 **`81%`**）并在 `Level-ID` 极稀疏区实现失败发现翻倍（`2 → 4`）。
+   - **顺势推出我们的算法改进**：① 用连续 `risk_margin` 训练 `SafetyMultiHeadMLP`（500-Oracle AUC `0.773 → 0.823`，PR-AUC `0.504 → 0.632`）；② 用停滞重启 + 归一化输入空间 L2 排斥 `ArchiveRepulsiveHC`（15 维全身轨迹用于评价） 把 HC 失败率从 `44% → 60%`（高预算 **`81%`**）并在 `Level-ID` 极稀疏区实现失败发现翻倍（`2 → 4`）。
 3. **第三幕 · 黑盒家用操作红队压力测试与跨范式对照（Phase 3 + Cross-Paradigm）**：
    - 用 `PickBoxG1`（官方 85% `astra-s2` & **99% `opus-s2`**）与 `ReachTargetDualG1`（官方 93% `astra-s2`）展示：6 维家务位姿扰动下，99% 分数的顶流代码智能体真实成功率骤降至 `62%`（红队放大到 `100%` 失败，含 `Sev3` 摔倒与 `Sev2` 掉箱/撞桌），视觉伺服 `reach_target_dual/astra-s2` 甚至崩溃至 `68%` 随机失败（vs PPO `22.8%`）。
    - 同时高亮多样性反差：`sampling` 在 `ReachTargetDual/astra-s2` 上输入多样性坍缩至 `0.22 / 0.03`，而 `hc_safety_archive_fail` 与 `hc_saliency_fail` 保持 **`1.00 / 0.95`**。

@@ -135,3 +135,20 @@ uv run pytest -q      # 15 passed
 
 官方复现包：<https://github.com/matteobiagiola/drl-testing-experiments>
 预训练工件：<https://drive.switch.ch/index.php/s/pWku5M8uTCKwaZi>
+
+
+## 2026-12-06：Pong 方法與跨目標驗證
+
+署名：**陈博文 2260031814**。新增 [方法規格](docs/pong-behaviour-study.md)、
+[完整結果](docs/pong-behaviour-results.md)及[研究責任](docs/study-responsibilities.md)。
+三個凍結 DQN、三個方法種子，完成 4500 局學習策略評測和 600 局固定對照。
+Indago 輔助勝率為 90.7%、88.7%、97.7%；等成本對照未確立其整體效率優勢。
+Sampling 與 HC 在 574/576 次選擇中相同，指出小動作空間和搜索集中度的限制。
+原始資料由 MIAE01E1-1 保存，本倉庫同步摘要和逐文件哈希，兩門課引用同一實驗。
+
+`src/indago_lite/pong_behaviour.py` 是新的 Pong 方法模組；其餘早期 CartPole
+結果仍按上文標為歷史探索。Parking 原有六方法統計已完成算術核驗。
+週一最終 report 依使用者安排暫緩。
+
+展示材料：[14 頁主展示＋3 頁備用](slides/Monday-Indago-presentation.pptx)，
+[12 分鐘中文講稿與問答](slides/speaker-notes.md)。實際彩排在 #3 記錄。
