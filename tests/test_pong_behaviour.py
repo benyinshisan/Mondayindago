@@ -5,6 +5,9 @@ from indago_lite.pong_behaviour import PairedSurrogate, candidates, family_split
 
 
 def _expand_macro(macro):
+    """Mirror upstream MIAE01E1-1 miae01_dqn/pong_intervention.py Macro.action
+    at commit ab0e2259fab8fcbbcbf13a950d186ac43cf461a3.
+    """
     kind = macro['kind']
     duration = macro['duration']
     period = macro['period']
