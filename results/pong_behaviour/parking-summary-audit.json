@@ -1,7 +1,7 @@
 {
   "author": "陈博文 2260031814",
   "date": "2026-12-06",
-  "summary_sha256": "97d78acf325a9ee6cade2240aaeb1ea55a0f0e307d0501b0da0fccb1694b5795",
+  "summary_sha256": "6d74e0c23e45d3779d701b3f6b63481f6a7910250101b526e1553a9897c2e8b7",
   "scope": "Arithmetic audit of the archived per-seed aggregate. Original VM logs and clustering inputs were not available locally; this is not a fresh official-environment execution.",
   "rows": [
     {

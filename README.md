@@ -99,11 +99,11 @@ uv run python scripts/analyze_official_parking.py \
 uv run python scripts/plot_official_parking.py --dir results/official_parking
 ```
 
-早期 CartPole 代码的测试（仅用于保留代码健康度）：
+本地单元测试（不含需 `--extra bigym` 的 `tests/test_bigym_wrapper.py`）：
 
 ```bash
 uv sync --extra dev
-uv run pytest -q      # 15 passed
+uv run pytest -q --ignore=tests/test_bigym_wrapper.py      # 23 passed
 ```
 
 ---

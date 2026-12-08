@@ -11,3 +11,6 @@
 
 数值来自仓库已有 Parking/BiGym 归档及本轮 Pong 原始记录，来源逐页列出。
 演示图表与表格可直接编辑。实际试讲时长、三人分工和课堂设备检查在 #3 记录。
+
+构建说明：`Monday-Indago-presentation.pptx` 由 [scripts/build_course_slides.mjs](../scripts/build_course_slides.mjs)
+生成，运行需安装 Node.js 并将环境变量 `ARTIFACT_TOOL_ENTRY` 指向本地已安装的 `@oai/artifact-tool` 入口文件。

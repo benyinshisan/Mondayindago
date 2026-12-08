@@ -4,7 +4,7 @@
 [MIAE01E1-1 #57](https://github.com/benyinshisan/MIAE01E1-1/issues/57)。
 
 从主线 `acd2909` 建立 `feat/pong-behaviour-search-20261206`。
-实现 `src/indago_lite/pong_behaviour.py`：31 个合法动作宏、配对改善标签、
+实现 `src/indago_lite/pong_behaviour.py`：31 个参数化合法动作宏（27 个互异动作序列，含 `alternating` 与 `blocked` 的 4 对跨类重合）、配对改善标签、
 按开局家族划分的代理拟合、随机／代理排序／离散显著性搜索，以及查询成本记录。
 原始 Indago 的配置搜索与本次行为搜索的差异写入研究说明。
 

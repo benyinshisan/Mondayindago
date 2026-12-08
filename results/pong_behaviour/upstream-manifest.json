@@ -3,6 +3,7 @@
   "date": "2026-12-06",
   "upstream_repository": "https://github.com/benyinshisan/MIAE01E1-1",
   "upstream_branch": "feat/course-delivery-20261206",
+  "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3",
   "same_dataset_not_independent_replication": true,
   "files": {
     "docs/evidence/issue-57/formal/retrieval-audit.json": "f4b4dfa2ae52ff3fd888fac26f8729fc1eaa5ebbd996155c421f6a7d9a74646c",

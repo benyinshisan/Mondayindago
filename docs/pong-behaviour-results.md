@@ -4,7 +4,7 @@ Prepared by **陈博文 2260031814**. 2026-12-06.
 
 ### 6.1 Complete-match outcomes
 
-All 4,500 planned learned-policy games naturally completed. There were zero timeouts, zero ambiguous scoring events and zero left-side serve penalties. Each cell below aggregates three method seeds on the same 100 families; brackets are 95% crossed-bootstrap intervals. All nine main-arm win-rate lower bounds exceed 50%, meeting the predefined criterion for beating each fixed target.
+All 4,500 planned learned-policy games naturally completed. There were zero timeouts, zero ambiguous scoring events and zero left-side serve penalties. Right-side serve penalties (`serve_penalties_right`, incurred by the frozen right-side target policy `first_0`) vary by target: 151–248 per 300 games on target 1 (0.50–0.83/game), 1,892–2,169 on target 2 (6.31–7.23/game), and 1,620–1,762 on target 3 (5.40–5.87/game). Within each target these counts are broadly balanced across arms—and on target 2 the highest-win-rate `random` arm actually has the fewest right-side serve penalties (1,892 vs. 2,072–2,169)—so they do not confound the relative arm contrasts. Because 21-point match outcomes include points from serve penalties, absolute win rates on targets 2 and 3 should be interpreted alongside `mean_ordinary_point_difference`, which remains strongly positive across all 15 learned-policy cells (+6.81 to +9.00 ordinary points/game; unchanged student +6.71, +6.95 and +7.87); a per-game ordinary-point-only win-rate sensitivity check can be recomputed from upstream `evaluation-*.json` without rerunning simulations. Each cell below aggregates three method seeds on the same 100 families; brackets are 95% crossed-bootstrap intervals. All nine main-arm win-rate lower bounds exceed 50%, meeting the predefined criterion for beating each fixed target.
 
 | Training / comparison | Target 1 | Target 2 | Target 3 |
 |---|---:|---:|---:|
@@ -16,7 +16,7 @@ All 4,500 planned learned-policy games naturally completed. There were zero time
 
 The unchanged student wins 88/100 games against each target on these same families. The rule teacher wins 80/100, 94/100 and 91/100 against targets 1, 2 and 3 respectively. Thus a successful challenger already transfers across the targets before the new search or adaptation. For target 3, ordinary, random-assisted and Indago-assisted learning improve on the unchanged student's win rate by 8.7, 9.0 and 9.7 percentage points, with supplementary paired intervals [1.7, 16.0], [2.0, 16.3] and [3.0, 17.0]. This supports adaptation on that target, rather than an exclusive benefit of Indago.
 
-![Figure 4. Complete-match win rates across fixed targets. Error bars resample method seeds and common opening families. The dashed line marks the unchanged student's 88% rate.](https://github.com/benyinshisan/MIAE01E1-1/raw/refs/heads/feat/course-delivery-20261206/docs/report-figures/cross-target-wins.png)
+![Figure 4. Complete-match win rates across fixed targets. Error bars resample method seeds and common opening families. The dashed line marks the unchanged student's 88% rate.](https://github.com/benyinshisan/MIAE01E1-1/raw/ab0e2259fab8fcbbcbf13a950d186ac43cf461a3/docs/report-figures/cross-target-wins.png)
 
 ### 6.2 Equal-total-cost comparison
 
@@ -39,11 +39,11 @@ Each cell below includes 192 matched confirmations (three method seeds × 64 fam
 | 2 | 28 / 30 | 27 / 43 | 27 / 43 |
 | 3 | 33 / 22 | 30 / 28 | 30 / 28 |
 
-Sampling and HC select exactly the same macro in 574/576 paired candidate decisions, and their aggregate beneficial/harmful counts coincide. The space has only 31 legal macros, so Sampling evaluates the entire space. HC therefore has little opportunity to improve the surrogate optimum. Guided selections use only 1-5 distinct macros per run, compared with 25-28 for random selection. This concentration and the weak gain on targets 2 and 3 motivate diversity-aware or uncertainty-aware discovery in a larger action space. They do not establish that such an extension would improve performance.
+Sampling and HC select exactly the same macro in 574/576 paired candidate decisions, and their aggregate beneficial/harmful counts coincide. The space has only 31 parameterized legal macros (27 distinct action sequences, due to 4 cross-kind overlaps between `alternating` and `blocked`), so Sampling evaluates the entire space. HC therefore has little opportunity to improve the surrogate optimum. Guided selections use only 1-5 distinct macros per run, compared with 25-28 for random selection. This concentration and the weak gain on targets 2 and 3 motivate diversity-aware or uncertainty-aware discovery in a larger action space. They do not establish that such an extension would improve performance.
 
 At the common actual-frame cutoff within each run, beneficial discoveries total random/guided 37/48 for target 1, 28/26 for target 2, and 32/30 for target 3. Full per-run costs, query counts, Brier diagnostics, high-prediction errors and cumulative discovery curves are archived. The physical search costs 2,319,652 frames; actual training costs 29,013,570, learned-policy evaluation 47,390,644, reference-policy evaluation 6,397,233, and sealed-opening preparation 4,800. The formal study and reference evaluations together use 85,125,899 actual frames. The seed-1 pilot, causal study and legacy single-player study are separate budget lines.
 
-![Figure 5. Cumulative beneficial discoveries against actual standalone search cost. Each thin line is a method seed; shared cold-start and fork preparation are charged before confirmation.](https://github.com/benyinshisan/MIAE01E1-1/raw/refs/heads/feat/course-delivery-20261206/docs/report-figures/search-cost-curves.png)
+![Figure 5. Cumulative beneficial discoveries against actual standalone search cost. Each thin line is a method seed; shared cold-start and fork preparation are charged before confirmation.](https://github.com/benyinshisan/MIAE01E1-1/raw/ab0e2259fab8fcbbcbf13a950d186ac43cf461a3/docs/report-figures/search-cost-curves.png)
 
 The option learner's recorded training scores appear in the evidence figures. They sample every tenth training episode with exploration enabled, including a budget-ended episode when present; they are descriptive training records, not a checkpoint-selection criterion.
 
