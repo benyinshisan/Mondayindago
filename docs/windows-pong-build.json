@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-10",
+  "compiler": "w64devkit 2.12.0 GCC 16.2.0",
+  "zlib": "1.3.1 static",
+  "multi_agent_ale": "0.1.12 unmodified PyPI source",
+  "cmake": "3.31.10",
+  "hashes": {
+    "w64devkit.7z.exe": "1d4842404cc394b15e49978707e8995c8ba29da366bcd2c34561381ddd556d5e",
+    "zlib.tar.gz": "9a93b2b7dfdac77ceba5a558a580e74667dd6fede4585b91eefb60f03b72df23",
+    "multi_agent_ale_py-0.1.12.tar.gz": "4198102669333788cad3c749f208dd941d52b3a39e5c6e16caeec10b0c9c53aa",
+    "ale_c.dll": "9bd2f977442ee55c9068bee354fdddb4f51ba3b8dcdb1fdc6ce9f215ca6953c9"
+  },
+  "validation": "13 upstream real Pong arena and intervention tests passed; one temporary-directory permission error was rerun successfully with explicit basetemp"
+}

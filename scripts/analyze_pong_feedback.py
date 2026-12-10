@@ -1,0 +1,63 @@
+"""Recompute paired feedback-study summaries from raw games; 陈博文 2260031814."""
+import argparse,json,csv
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+ARMS=('ordinary','random','indago','net','feedback')
+def interval(matrix,seed=20261210):
+    rng=np.random.default_rng(seed);n,m=matrix.shape
+    values=np.array([matrix[np.ix_(rng.integers(n,size=n),rng.integers(m,size=m))].mean() for _ in range(5000)])
+    return [float(x) for x in np.quantile(values,[.025,.975])]
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--raw',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+    env=json.loads((a.raw/'environment.json').read_text(encoding='utf-8'));cfg=env['config']
+    a.out.mkdir(parents=True,exist_ok=True)
+    results=[];contrasts=[];search=[];raw_rows=[]
+    references=[json.loads((a.raw/f'reference-target-{t}.json').read_text(encoding='utf-8')) for t in cfg['targets']]
+    matrices={}
+    for target in cfg['targets']:
+        for arm in ARMS:
+            for budget in cfg['budgets']:
+                rows=[];costs=[];differences=[];timeouts=penalties=0
+                for seed in cfg['seeds']:
+                    root=a.raw/f'target-{target}'/f'seed-{seed}'/arm
+                    data=json.loads((root/f'evaluation-{budget}.json').read_text(encoding='utf-8'))
+                    training=json.loads((root/f'training-{budget}.json').read_text(encoding='utf-8'))
+                    games=sorted(data['games'],key=lambda g:g['seed'])
+                    rows.append([int(g['won']) for g in games]);costs.append(training['total_frames'])
+                    differences.extend(g['challenger_score']-g['target_score'] for g in games)
+                    timeouts+=sum(g['timeout'] for g in games);penalties+=sum(g['serve_penalties_right'] for g in games)
+                    for g in games:raw_rows.append({'target':target,'method_seed':seed,'arm':arm,'budget':budget,'opening_seed':g['seed'],'won':g['won'],'difference':g['challenger_score']-g['target_score'],'timeout':g['timeout'],'frames':g['frames']})
+                    if budget==cfg['budgets'][-1]:
+                        d=json.loads((root/'search.json').read_text(encoding='utf-8'))
+                        search.append({'target':target,'method_seed':seed,'arm':arm,'beneficial':sum(r['improved'] for r in d['rows']),'harmful':sum(r['degraded'] for r in d['rows']),'censored':sum(not r['eligible'] for r in d['rows']),'confirmations':len(d['rows']),'frames':d['search_frames'],'queries':sum(r['selection'].get('surrogate_queries',r['selection'].get('queries',0)) for r in d['rows'])})
+                matrix=np.asarray(rows,float);matrices[target,arm,budget]=matrix
+                results.append({'target':target,'arm':arm,'budget':budget,'wins':int(matrix.sum()),'games':int(matrix.size),'win_rate':float(matrix.mean()),'ci95':interval(matrix),'per_seed':matrix.mean(1).tolist(),'mean_score_difference':float(np.mean(differences)),'timeouts':timeouts,'right_serve_penalties':penalties,'actual_costs':costs})
+        for budget in cfg['budgets']:
+            for control in ARMS[:-1]:
+                delta=matrices[target,'feedback',budget]-matrices[target,control,budget]
+                contrasts.append({'target':target,'budget':budget,'comparison':'feedback-'+control,'difference':float(delta.mean()),'ci95':interval(delta)})
+    payload={'references':references,'results':results,'contrasts':contrasts,'search':search,'protocol':cfg,'bootstrap':'crossed resampling of method seeds and common opening families; 5000 draws; unadjusted exploratory intervals'}
+    (a.out/'analysis.json').write_text(json.dumps(payload,indent=2),encoding='utf-8')
+    for name,rows in [('games',raw_rows),('search',search),('results',results),('contrasts',contrasts)]:
+        with (a.out/f'{name}.csv').open('w',newline='',encoding='utf-8') as f:
+            w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(12,3.8),sharey=True,squeeze=False)
+    for ax,target in zip(axes[0],cfg['targets']):
+        for arm in ARMS:
+            points=[r for r in results if r['target']==target and r['arm']==arm]
+            zero=np.mean([g['won'] for r in references if r['target']==target for g in sorted(r['games'],key=lambda g:g['seed'])[:cfg['intermediate_games']]])*100
+            ax.plot([0]+[r['budget']/1000 for r in points],[zero]+[100*matrices[target,arm,r['budget']][:,:cfg['intermediate_games']].mean() for r in points],marker='o',label=arm)
+        ax.set_title(f'Frozen target {target}');ax.set_xlabel('Total simulator frames (thousands)');ax.grid(alpha=.2)
+    axes[0,0].set_ylabel('Win rate on common curve families (%)');axes[0,-1].legend(fontsize=8);fig.tight_layout();fig.savefig(a.out/'learning-curves.png',dpi=180);plt.close(fig)
+    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(12,3.8),sharey=True,squeeze=False)
+    for ax,target in zip(axes[0],cfg['targets']):
+        rs=[next(r for r in results if r['target']==target and r['arm']==arm and r['budget']==cfg['budgets'][-1]) for arm in ARMS]
+        means=np.array([r['win_rate'] for r in rs])*100
+        errors=np.array([[r['win_rate']-r['ci95'][0] for r in rs],[r['ci95'][1]-r['win_rate'] for r in rs]])*100
+        ax.bar(ARMS,means,yerr=errors,capsize=3);ax.set_title(f'Frozen target {target}');ax.tick_params(axis='x',rotation=30);ax.set_ylim(0,105)
+    axes[0,0].set_ylabel('Final held-out match wins (%)');fig.tight_layout();fig.savefig(a.out/'final-win-rates.png',dpi=180)
+    print(json.dumps({'cells':len(results),'games':len(raw_rows),'final_contrasts':[r for r in contrasts if r['budget']==cfg['budgets'][-1]]}))
+if __name__=='__main__':main()
