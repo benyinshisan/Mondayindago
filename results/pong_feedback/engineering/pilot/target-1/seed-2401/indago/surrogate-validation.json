@@ -1,0 +1,21 @@
+{
+  "brier": 0.3667879586861979,
+  "constant_prior_brier": 0.1875,
+  "epochs": 200,
+  "train_families": [
+    "fb-1-2401-12100000",
+    "fb-1-2401-12100002",
+    "fb-1-2401-12100003",
+    "fb-1-2401-12100005",
+    "fb-1-2401-12100006",
+    "fb-1-2401-12100007"
+  ],
+  "train_positives": 3,
+  "train_rows": 12,
+  "validation_families": [
+    "fb-1-2401-12100001",
+    "fb-1-2401-12100004"
+  ],
+  "validation_positives": 1,
+  "validation_rows": 4
+}

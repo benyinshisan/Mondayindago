@@ -7,6 +7,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ARMS=('ordinary','random','indago','net','feedback')
+plt.rcParams.update({'font.size':12,'axes.titlesize':14,'axes.labelsize':12,'xtick.labelsize':10.5,'ytick.labelsize':11})
 
 def selection_diversity(rows):
     """Count distinct executed sequences; abstention is reported separately."""
@@ -57,8 +58,11 @@ def main():
                         search.append({'target':target,'method_seed':seed,'arm':arm,'beneficial':good,'harmful':bad,
                             'unchanged':sum(r['eligible'] and not r['improved'] and not r['degraded'] for r in d['rows']),
                             'censored':sum(not r['eligible'] for r in d['rows']),'confirmations':len(d['rows']),
+                            'fork_attempts':cfg['confirmations'] if arm!='ordinary' else 0,
+                            'unreached_forks':cfg['confirmations']-len(d['rows']) if arm!='ordinary' else 0,
                             'frames':d['search_frames'],'net_per_100k_search_frames':100000*(good-bad)/d['search_frames'] if d['search_frames'] else 0.,
                             'queries':sum(r['selection'].get('surrogate_queries',r['selection'].get('queries',0)) for r in d['rows']),
+                            'gradient_queries':sum(r['selection'].get('gradient_queries',0) for r in d['rows']),
                             'fitting_seconds':training['fitting_seconds'],'query_seconds':training['query_seconds'],
                             **selection_diversity(d['rows'])})
                 matrix=np.asarray(rows,float);matrices[target,arm,budget]=matrix
@@ -72,20 +76,21 @@ def main():
     for name,rows in [('games',raw_rows),('search',search),('results',results),('contrasts',contrasts)]:
         with (a.out/f'{name}.csv').open('w',newline='',encoding='utf-8') as f:
             w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
-    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(12,3.8),sharey=True,squeeze=False)
+    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(9.4,3.9),sharey=True,squeeze=False)
     for ax,target in zip(axes[0],cfg['targets']):
-        for arm in ARMS:
+        for arm,marker in zip(ARMS,('o','s','^','D','v')):
             points=[r for r in results if r['target']==target and r['arm']==arm]
             zero=np.mean([g['won'] for r in references if r['target']==target for g in sorted(r['games'],key=lambda g:g['seed'])[:cfg['intermediate_games']]])*100
-            ax.plot([0]+[r['budget']/1000 for r in points],[zero]+[100*matrices[target,arm,r['budget']][:,:cfg['intermediate_games']].mean() for r in points],marker='o',label=arm)
-        ax.set_title(f'Frozen target {target}');ax.set_xlabel('Total simulator frames (thousands)');ax.grid(alpha=.2)
-    axes[0,0].set_ylabel('Win rate on common curve families (%)');axes[0,-1].legend(fontsize=8);fig.tight_layout();fig.savefig(a.out/'learning-curves.png',dpi=180);plt.close(fig)
-    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(12,3.8),sharey=True,squeeze=False)
+            ax.plot([0]+[r['budget']/1000 for r in points],[zero]+[100*matrices[target,arm,r['budget']][:,:cfg['intermediate_games']].mean() for r in points],marker=marker,markersize=5,linewidth=1.7,label=arm)
+        ax.set_title(f'Frozen target {target}');ax.set_xlabel('Total frames (thousands)');ax.set_ylim(0,105);ax.set_xticks([0]+[b/1000 for b in cfg['budgets']]);ax.grid(alpha=.2)
+    axes[0,0].set_ylabel('Common-family win rate (%)');fig.legend(*axes[0,-1].get_legend_handles_labels(),loc='lower center',ncol=5,frameon=False,fontsize=11)
+    fig.tight_layout(rect=(0,.12,1,1));fig.savefig(a.out/'learning-curves.png',dpi=220);fig.savefig(a.out/'learning-curves.pdf');plt.close(fig)
+    fig,axes=plt.subplots(1,len(cfg['targets']),figsize=(9.4,3.8),sharey=True,squeeze=False)
     for ax,target in zip(axes[0],cfg['targets']):
         rs=[next(r for r in results if r['target']==target and r['arm']==arm and r['budget']==cfg['budgets'][-1]) for arm in ARMS]
         means=np.array([r['win_rate'] for r in rs])*100
         errors=np.array([[r['win_rate']-r['ci95'][0] for r in rs],[r['ci95'][1]-r['win_rate'] for r in rs]])*100
-        ax.bar(ARMS,means,yerr=errors,capsize=3);ax.set_title(f'Frozen target {target}');ax.tick_params(axis='x',rotation=30);ax.set_ylim(0,105)
-    axes[0,0].set_ylabel('Final held-out match wins (%)');fig.tight_layout();fig.savefig(a.out/'final-win-rates.png',dpi=180)
+        ax.bar(ARMS,means,yerr=errors,capsize=3);ax.set_title(f'Frozen target {target}');ax.tick_params(axis='x',rotation=35);ax.set_ylim(0,105)
+    axes[0,0].set_ylabel('Final held-out match wins (%)');fig.tight_layout();fig.savefig(a.out/'final-win-rates.png',dpi=220);fig.savefig(a.out/'final-win-rates.pdf')
     print(json.dumps({'cells':len(results),'games':len(raw_rows),'final_contrasts':[r for r in contrasts if r['budget']==cfg['budgets'][-1]]}))
 if __name__=='__main__':main()

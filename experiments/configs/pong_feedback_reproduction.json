@@ -1,0 +1,16 @@
+{
+  "targets": [1, 2, 3],
+  "seeds": [2411, 2412, 2413],
+  "opening_start": 22000000,
+  "test_start": 28000000,
+  "cold_families": 24,
+  "cold_per_family": 3,
+  "confirmations": 24,
+  "per_round": 8,
+  "budgets": [150000, 275000, 400000],
+  "test_games": 50,
+  "intermediate_games": 20,
+  "pilot_evidence": "results/pong_feedback/engineering/pilot",
+  "source_commit": "ca88186",
+  "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3"
+}

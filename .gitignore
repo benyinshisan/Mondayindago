@@ -25,3 +25,7 @@ external/
 data/
 *.mp4
 *.viser
+
+# Small, versioned models produced by the feedback study.
+!results/pong_feedback/records/**/*.pt
+!results/pong_feedback/engineering/pilot/**/*.pt

@@ -1,0 +1,35 @@
+{
+  "config": {
+    "budgets": [
+      150000,
+      275000,
+      400000
+    ],
+    "cold_families": 24,
+    "cold_per_family": 3,
+    "confirmations": 24,
+    "intermediate_games": 20,
+    "opening_start": 22000000,
+    "out": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-cold-diagnostic",
+    "per_round": 8,
+    "pilot_evidence": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-pilot",
+    "seeds": [
+      2411,
+      2412,
+      2413
+    ],
+    "source_commit": "ca88186",
+    "targets": [
+      1,
+      2,
+      3
+    ],
+    "test_games": 50,
+    "test_start": 28000000,
+    "upstream": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\delivery-dqn",
+    "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3",
+    "weights": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\private-weights\\pong-5m"
+  },
+  "seed": 2411,
+  "target": 2
+}

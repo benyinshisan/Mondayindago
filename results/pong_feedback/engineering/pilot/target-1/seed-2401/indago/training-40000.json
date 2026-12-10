@@ -1,0 +1,36 @@
+{
+  "arm": "indago",
+  "budget": 40000,
+  "episodes": 3,
+  "fitting_seconds": 0.1892506000585854,
+  "history": [
+    {
+      "frames": 11527,
+      "score": [
+        16,
+        21
+      ],
+      "steps": 2870,
+      "updates": 29
+    },
+    {
+      "frames": 23222,
+      "score": [
+        15,
+        21
+      ],
+      "steps": 5782,
+      "updates": 75
+    }
+  ],
+  "phase_training_seconds": 21.65281130000949,
+  "query_seconds": 0.00851329998113215,
+  "search_frames": 12936,
+  "seed": 2401,
+  "sha256": "d78a26cd6dc33df6901f163ce801108d47ea32b2ea660ab84b8713c6bcc3f21a",
+  "steps": 6731,
+  "target": 1,
+  "total_frames": 40002,
+  "training_frames": 27066,
+  "updates": 90
+}

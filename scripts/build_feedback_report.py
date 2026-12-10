@@ -66,7 +66,9 @@ def main():
                 rows.append(lines[i].strip());i+=1
             values=[[x.strip() for x in row.strip('|').split('|')] for row in rows if not re.fullmatch(r'[| :\-]+',row)]
             n=len(values[0]); fractions=([.40,.25,.35] if n==3 else [.28]+[.72/(n-1)]*(n-1))
-            if n==2:fractions=[.32,.68]
+            if n==2:fractions=[.70,.30]
+            if n==5:fractions=[.08,.28,.22,.24,.18]
+            if n==6:fractions=[.08,.28,.16,.16,.16,.16]
             cells=[[Paragraph(('<b>'+rich(v)+'</b>') if index==0 else rich(v),styles['Cell']) for v in row] for index,row in enumerate(values)]
             table=Table(cells,colWidths=[width*f for f in fractions],repeatRows=1,hAlign='LEFT')
             table.setStyle(TableStyle([('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e7eef3')),
@@ -75,10 +77,11 @@ def main():
                 ('LEFTPADDING',(0,0),(-1,-1),6),('RIGHTPADDING',(0,0),(-1,-1),6),
                 ('TOPPADDING',(0,0),(-1,-1),6),('BOTTOMPADDING',(0,0),(-1,-1),6)]))
             story.extend([table,Spacer(1,10)])
-        elif line.startswith('**Table '):story.append(Paragraph(rich(line),styles['TableCaption']))
+        elif line.startswith('**Table ') or (re.match(r'^表\s*\d+',line) and len(line)<60 and not line.endswith('。')):story.append(Paragraph(rich(line),styles['TableCaption']))
         elif line.startswith('# '):story.append(Paragraph(rich(line[2:]),styles['Title']))
         elif line.startswith('## '):story.append(Paragraph(rich(line[3:]),styles['Heading1']))
         elif line.startswith('### '):story.append(Paragraph(rich(line[4:]),styles['Heading2']))
+        elif re.match(r'^\d+\.\s',line):story.append(Paragraph(rich(line),styles['ReportBody']))
         else:
             paragraph=[line]
             while i<len(lines) and lines[i].strip() and not lines[i].lstrip().startswith(('#','|','![','<!--')):

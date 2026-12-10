@@ -15,6 +15,8 @@
 
 加载器从上游验证清单读取预期哈希，再核验输入。ROM 不进入本仓库。
 
+四份输入模型已保存在 [关联 GitHub 附件](https://github.com/can-can-need-json/Mondayindago/releases/tag/pong-feedback-inputs-20261210)。下载后先按 [输入清单](../results/pong_feedback/input-manifest.json) 核对压缩包及逐文件哈希，再解压到独立权重目录。附件位于本次开发 fork，研究 PR 与本仓库文档使用同一固定链接。
+
 ## Windows 双人后端
 
 `scripts/build_pong_windows.ps1` 在指定临时目录下载并校验便携 GCC、zlib 与 Multi-Agent ALE 原源码，生成本地 DLL。构建过程中不安装系统服务、不启用 WSL、不修改全局 PATH。实际构建信息见 `docs/windows-pong-build.json`。编译工具和第三方依赖仍遵循各自许可证，构建脚本不改变模拟器游戏逻辑。
@@ -23,7 +25,7 @@
 
 ## 训练与分析
 
-使用 `scripts/run_feedback_windows.ps1` 传入 Python、上游、权重、依赖和输出目录。脚本调用冻结的 `experiments/configs/pong_feedback.json`。输出目录必须独立；未完成运行保留 started.json，脚本拒绝覆盖，需先检查原因。完成的独立目标/种子运行可识别 complete.json，避免重复执行。
+使用 `scripts/run_feedback_windows.ps1` 传入 Python、上游、权重、依赖和输出目录。脚本默认两个工作进程，并调用 `experiments/configs/pong_feedback_reproduction.json`。该配置保留冻结协议的全部实验参数，将工程试验排除来源指向仓库中的归档副本；原始参数文件 `pong_feedback.json` 保持冻结版本。输出目录必须独立；未完成运行保留 started.json，脚本拒绝覆盖，需先检查原因。完成的独立目标/种子运行可识别 complete.json，避免重复执行。
 
 `run_pong_feedback.py` 负责准备开局、零适应参考、配对搜索、在线学习与固定检查点评测。`analyze_pong_feedback.py --raw <输出目录> --out <分析目录>` 从逐次记录重新计算胜率、配对差、区间、搜索统计及图表。报告和展示读取同一 analysis.json。
 
@@ -44,8 +46,16 @@
 
 搜索标签仍基于固定学生续局；最终比赛由学习后的选择器执行。评测时不使用状态回滚、未来观测或封存结果反馈。原始预测不能替代真实配对标签，局部发现不能替代完整比赛结果。
 
+`results/pong_feedback/` 禁用 Git 换行转换，保留实际归档字节。`manifest.json` 的 SHA-256 用于检查下载文件与原始归档是否一致，避免 Windows 和 Linux 换行差异改变原始文件校验值。
+
 ## 预算与统计
 
 正式学习预算每臂每种子400k实际帧，包含搜索成本；评测帧及零适应参考另列。代理与模型运算消耗用耗时和设备记录描述。统计在共同开局上作配对差，再交叉重采样训练种子与开局家族；方法种子数为3，区间按探索性结果解释。
+
+## 报告和展示生成
+
+`assemble_feedback_report.py` 从正式摘要和审计结果填充报告源文件，再由 `build_feedback_report.py` 生成 PDF。`docs/references.bib` 对应正文参考文献。报告导出使用本机字体目录和 ReportLab，未包含字体源文件。
+
+`build_feedback_slides.mjs` 读取同一摘要与叙述生成可编辑 PPTX 和逐页讲稿，运行环境需提供 `ARTIFACT_TOOL_ENTRY`。正式 PPTX 还需核对17页、10张原生表、2张图表及嵌入数据。`export_feedback_slides.mjs` 从验证后的 PPTX 导出展示 PDF 与逐页预览，字体准备工具为 `prepare_feedback_fonts.py`，通过 `PDF_FONT_DIR` 指定本地字体副本。图表只在显示层保留六位小数，原始摘要保持完整数值。
 
 首次运行的 seed-1 工程试验与正式数据分开保存。复跑者可更换输出目录重新执行，但应保留固定参数和模型来源；更改超参数或训练预算时使用新的实验标识。

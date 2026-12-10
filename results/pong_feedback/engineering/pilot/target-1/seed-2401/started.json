@@ -1,0 +1,28 @@
+{
+  "config": {
+    "budgets": [
+      40000,
+      80000,
+      120000
+    ],
+    "cold_families": 8,
+    "cold_per_family": 2,
+    "confirmations": 6,
+    "intermediate_games": 2,
+    "opening_start": 12000000,
+    "out": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-pilot",
+    "per_round": 2,
+    "seeds": [
+      2401
+    ],
+    "targets": [
+      1
+    ],
+    "test_games": 4,
+    "test_start": 18000000,
+    "upstream": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\delivery-dqn",
+    "weights": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\private-weights\\pong-5m"
+  },
+  "seed": 2401,
+  "target": 1
+}

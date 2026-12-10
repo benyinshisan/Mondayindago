@@ -2,3 +2,4 @@
 *.pptx binary
 *.pdf binary
 *.png binary
+results/pong_feedback/** -text
