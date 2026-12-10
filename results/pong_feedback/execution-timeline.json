@@ -1,0 +1,88 @@
+{
+  "author": "陈博文 2260031814",
+  "jobs": [
+    {
+      "seconds": 6350.209206699859,
+      "seed": 2411,
+      "target": 1,
+      "started_file_mtime_utc": "2026-12-10T09:49:33.521036+00:00",
+      "complete_file_mtime_utc": "2026-12-10T11:35:50.289924+00:00",
+      "source": "target-1/seed-2411/complete.json"
+    },
+    {
+      "seconds": 6392.147891500033,
+      "seed": 2412,
+      "target": 1,
+      "started_file_mtime_utc": "2026-12-10T09:49:33.544037+00:00",
+      "complete_file_mtime_utc": "2026-12-10T11:36:32.505689+00:00",
+      "source": "target-1/seed-2412/complete.json"
+    },
+    {
+      "seconds": 5235.782057800097,
+      "seed": 2413,
+      "target": 1,
+      "started_file_mtime_utc": "2026-12-10T11:35:50.296020+00:00",
+      "complete_file_mtime_utc": "2026-12-10T13:03:29.933313+00:00",
+      "source": "target-1/seed-2413/complete.json"
+    },
+    {
+      "seconds": 5657.285795399919,
+      "seed": 2411,
+      "target": 2,
+      "started_file_mtime_utc": "2026-12-10T11:36:32.512697+00:00",
+      "complete_file_mtime_utc": "2026-12-10T13:11:13.499651+00:00",
+      "source": "target-2/seed-2411/complete.json"
+    },
+    {
+      "seconds": 5948.665198299801,
+      "seed": 2412,
+      "target": 2,
+      "started_file_mtime_utc": "2026-12-10T11:23:18.185303+00:00",
+      "complete_file_mtime_utc": "2026-12-10T13:02:48.817615+00:00",
+      "source": "target-2/seed-2412/complete.json"
+    },
+    {
+      "seconds": 5958.23172869999,
+      "seed": 2413,
+      "target": 2,
+      "started_file_mtime_utc": "2026-12-10T11:23:56.036135+00:00",
+      "complete_file_mtime_utc": "2026-12-10T13:03:38.221772+00:00",
+      "source": "target-2/seed-2413/complete.json"
+    },
+    {
+      "seconds": 6558.9099504998885,
+      "seed": 2411,
+      "target": 3,
+      "started_file_mtime_utc": "2026-12-10T10:14:46.223531+00:00",
+      "complete_file_mtime_utc": "2026-12-10T12:04:34.980526+00:00",
+      "source": "target-3/seed-2411/complete.json"
+    },
+    {
+      "seconds": 6606.968190599931,
+      "seed": 2412,
+      "target": 3,
+      "started_file_mtime_utc": "2026-12-10T10:11:20.996791+00:00",
+      "complete_file_mtime_utc": "2026-12-10T12:01:56.803337+00:00",
+      "source": "target-3/seed-2412/complete.json"
+    },
+    {
+      "seconds": 6558.354341899976,
+      "seed": 2413,
+      "target": 3,
+      "started_file_mtime_utc": "2026-12-10T10:06:56.105816+00:00",
+      "complete_file_mtime_utc": "2026-12-10T11:56:41.919588+00:00",
+      "source": "target-3/seed-2413/complete.json"
+    }
+  ],
+  "job_window_start_utc": "2026-12-10T09:49:33.521036+00:00",
+  "job_window_end_utc": "2026-12-10T13:11:13.499651+00:00",
+  "job_window_seconds": 12099.978615,
+  "timestamp_source": "Original local raw-file last-write times captured before archival; not Git checkout times",
+  "scope": "Job window excludes earlier sealed preparation and zero-adaptation references. Job seconds begin after search-opening preparation and include cold acquisition, all arms, and evaluations. Parallel durations must not be summed as elapsed time.",
+  "gpu_samples": 449,
+  "gpu_sampling_scope": "Monitoring includes engineering and formal phases; nominal interval 30 seconds",
+  "gpu_sample_mean_utilization_percent": 52.2739420935412,
+  "gpu_peak_memory_MiB": 3445.0,
+  "gpu_peak_power_W": 49.89,
+  "gpu_peak_temperature_C": 53.0
+}

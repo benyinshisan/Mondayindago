@@ -2,7 +2,8 @@
 *.pptx binary
 *.pdf binary
 *.png binary
-results/pong_feedback/** -text
+results/pong_feedback/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+results/pong_feedback/engineering/**/*.log -whitespace
 results/pong_feedback/records/** linguist-generated=true
 results/pong_feedback/engineering/pilot/** linguist-generated=true
 results/pong_feedback/engineering/cold-diagnostic/** linguist-generated=true

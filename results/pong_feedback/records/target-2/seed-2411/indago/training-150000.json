@@ -1,0 +1,72 @@
+{
+  "arm": "indago",
+  "budget": 150000,
+  "episodes": 7,
+  "fitting_seconds": 0.14563619997352362,
+  "history": [
+    {
+      "frames": 12035,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 2997,
+      "updates": 31
+    },
+    {
+      "frames": 25938,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 6461,
+      "updates": 85
+    },
+    {
+      "frames": 38610,
+      "score": [
+        15,
+        21
+      ],
+      "steps": 9617,
+      "updates": 135
+    },
+    {
+      "frames": 51673,
+      "score": [
+        21,
+        19
+      ],
+      "steps": 12871,
+      "updates": 186
+    },
+    {
+      "frames": 66324,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 16522,
+      "updates": 243
+    },
+    {
+      "frames": 77701,
+      "score": [
+        8,
+        21
+      ],
+      "steps": 19355,
+      "updates": 287
+    }
+  ],
+  "phase_training_seconds": 70.39293899992481,
+  "query_seconds": 0.03334990004077554,
+  "search_frames": 57680,
+  "seed": 2411,
+  "sha256": "53cf24ca47d56c5bc542b6624592e72a6bcc1c3456f083f1dc0f9a66b7caf90a",
+  "steps": 22997,
+  "target": 2,
+  "total_frames": 149997,
+  "training_frames": 92317,
+  "updates": 344
+}

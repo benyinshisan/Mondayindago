@@ -1,0 +1,1494 @@
+{
+  "cold_frames": 38200,
+  "rows": [
+    {
+      "base": {
+        "end_obs_sha256": "356c2ba8db246697ad5b67be993d082a3f0dea7e0aa8c0ce924697e7517b5450",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.920634925365448,
+        0.7792392373085022,
+        0.601547122001648,
+        1.0,
+        0.02380952425301075,
+        0.0476190485060215
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302024",
+      "fork_fingerprint": "14dac6c19134ff19d5081c773ec69d0776eb7c44714164b75a6dda0c27b5382d",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "230d005e27c23878580a98a1aa0b7b1b7dde47865bfaaed2ab6499ac296a84b7",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.015417085029184818,
+        "net_gain": 0.015417085029184818,
+        "predicted_benefit": 0.025175804272294044,
+        "predicted_harm": 0.009758719243109226,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03201689571142197
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "034cfe56356a6f26e88fe38953477ceab304459622e01ae430a1f960b492881c",
+        "frames": 124,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.8888888955116272,
+        0.7792392373085022,
+        0.3665739893913269,
+        1.0,
+        0.0535714291036129,
+        0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302025",
+      "fork_fingerprint": "9b6b1fe0598bc18c457fc9a0aefb56ce6896b46f04cca09d6329bc86a79669e1",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "0af4c321a782fb53103371d5a0518356842871c9ba0ef92493ea9766a916b82c",
+        "frames": 124,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.017304427921772003,
+        "net_gain": 0.017304427921772003,
+        "predicted_benefit": 0.02893511764705181,
+        "predicted_harm": 0.011630691587924957,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03629647195339203
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "a8a9c23d245f481f179a357aebe701c2152e4904ca2b47c1e4ea74d1909dd47b",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.761904776096344,
+        0.8427312970161438,
+        0.22709472477436066,
+        1.0,
+        0.0476190485060215,
+        0.0
+      ],
+      "degraded": true,
+      "eligible": true,
+      "family": "fb-3-2413-22302026",
+      "fork_fingerprint": "e2f9d0009bb1356c4915dd0a7f6e4581f2dcbee77bb8812cf429f243d108c18f",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "c7487c310629b8dd006f1f5124f1c6c3b7d49741390fa6a16938b6e3dc40cb83",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 8,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.01957148313522339,
+        "net_gain": 0.01957148313522339,
+        "predicted_benefit": 0.10678680986166,
+        "predicted_harm": 0.08721532672643661,
+        "surrogate_queries": 81,
+        "uncertainty": 0.1135852187871933
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "2c59dc85203ef339660f2c34a2851e3d2dd52eab19d9aea5f6235b7dc2f4d4ed",
+        "frames": 368,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.7936508059501648,
+        0.8556814193725586,
+        0.4935581386089325,
+        1.0,
+        0.02380952425301075,
+        -0.007936508394777775
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302027",
+      "fork_fingerprint": "952d51a0132bde40fac484d529d3ab7143001a8b1689c818440aefc25ab54064",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "21f695692d5d29d0f145d50345d201a519b765f54ce37d814de45e4998d6face",
+        "frames": 192,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.023529693484306335,
+        "net_gain": 0.023529693484306335,
+        "predicted_benefit": 0.09581417590379715,
+        "predicted_harm": 0.07228447496891022,
+        "surrogate_queries": 81,
+        "uncertainty": 0.10994305461645126
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3cf5c9ddafd30aead401f5e5088a35eea4021e3b911273fc42cf38ad28aaacf6",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.0634920671582222,
+        0.2207607626914978,
+        0.16360695660114288,
+        1.0,
+        0.0476190485060215,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302028",
+      "fork_fingerprint": "50aa8ebe5fd00aa06f95cf4d89e0a722bd0579dbf6bb0ebd5fc18249f7b7da82",
+      "improved": true,
+      "intervention": {
+        "end_obs_sha256": "66b81722301242d25fb531d67863e6ae97540b9aa753cb21256c20e0a5c4ecc3",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          4
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.0005569178611040115,
+        "net_gain": 0.0005569178611040115,
+        "predicted_benefit": 0.008816228248178959,
+        "predicted_harm": 0.008259310387074947,
+        "surrogate_queries": 81,
+        "uncertainty": 0.011147218756377697
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3c8a7e08f9dec28aeaa0a4944536d393df158d5bbc47ffa42d72e09dd6d7e77e",
+        "frames": 484,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1587301641702652,
+        0.8783068656921387,
+        0.9615489840507507,
+        0.29053768515586853,
+        1.0,
+        0.02777777798473835,
+        -0.050264548510313034
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302029",
+      "fork_fingerprint": "ee292999a2438fd42bf9b9a9a9e2b4a3756fa62837548ba00cf43e56c68e4639",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "a121c7e3942dbeeba5a444a7b3bee2acf800a1e80ebee30e49f207f31a35e8a5",
+        "frames": 312,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.030167847871780396,
+        "net_gain": 0.030167847871780396,
+        "predicted_benefit": 0.11201824992895126,
+        "predicted_harm": 0.08185038715600967,
+        "surrogate_queries": 81,
+        "uncertainty": 0.126595601439476
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "48f1f69340ee6b8e8d6ff124a80547a33cd43a23fa8d77bbefad2e22526c008c",
+        "frames": 248,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.0793650820851326,
+        0.030445853248238564,
+        0.25223836302757263,
+        1.0,
+        0.02777777798473835,
+        -0.026455026119947433
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302030",
+      "fork_fingerprint": "9f36db24f8014d419138178bd4a855d7dcce63457bd53815cc030ecb58be96de",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "48f1f69340ee6b8e8d6ff124a80547a33cd43a23fa8d77bbefad2e22526c008c",
+        "frames": 248,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 8,
+        "kind": "base",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": true,
+        "acquisition": -0.0011599598219618201,
+        "net_gain": -0.0011599598219618201,
+        "predicted_benefit": 0.005962847266346216,
+        "predicted_harm": 0.007122807204723358,
+        "surrogate_queries": 81,
+        "uncertainty": 0.00807329174131155
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3a00431d7fa96f48bbe6f13c39c94b0ff1e8cd08b6948bd97e8e4a13972b759a",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.0476190485060215,
+        0.030445853248238564,
+        0.7285312414169312,
+        1.0,
+        0.0535714291036129,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302031",
+      "fork_fingerprint": "a2610c428af3fed6bbebb1d8b273e2599cfc4464699a31e9bc3cefc2aba05450",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "3a00431d7fa96f48bbe6f13c39c94b0ff1e8cd08b6948bd97e8e4a13972b759a",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 8,
+        "kind": "base",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "abstained": true,
+        "acquisition": -0.0008824115502648056,
+        "net_gain": -0.0008824115502648056,
+        "predicted_benefit": 0.0042174337431788445,
+        "predicted_harm": 0.005099845584481955,
+        "surrogate_queries": 81,
+        "uncertainty": 0.006092452444136143
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "d40ae4f95b9e0689d495c1ec2139d0b32b39436b893b57626c88fde391b88267",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.0714285746216774,
+        0.0059928735718131065,
+        0.5634920597076416,
+        1.0,
+        0.02976190485060215,
+        0.02380952425301075
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302032",
+      "fork_fingerprint": "de989b37626756391759a0ea3dc7b118b3b4a9b21aa77527ab941accbe04b5aa",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "d40ae4f95b9e0689d495c1ec2139d0b32b39436b893b57626c88fde391b88267",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 8,
+        "kind": "base",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": true,
+        "acquisition": -0.001354409963823855,
+        "net_gain": -0.001354409963823855,
+        "predicted_benefit": 0.004037442151457071,
+        "predicted_harm": 0.005391852464526892,
+        "surrogate_queries": 81,
+        "uncertainty": 0.005913292523473501
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "7c71bb61ce4bd35168a2f8d46480f104480a95891a1d2a3484a0d38859760aba",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.8809523582458496,
+        0.8686314821243286,
+        0.8363930583000183,
+        1.0,
+        0.02380952425301075,
+        -0.0476190485060215
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302033",
+      "fork_fingerprint": "885b7f00b44980bdcd1da5a3abc665d62a71c1c27d6608bfdb3da2a1ad19f644",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "00cc4a7d6e0ebddd44033e76cd9439ede8f410a1e750c6fe9bbbc58f6bbae985",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.0198280718177557,
+        "net_gain": 0.0198280718177557,
+        "predicted_benefit": 0.07777479290962219,
+        "predicted_harm": 0.05794672295451164,
+        "surrogate_queries": 81,
+        "uncertainty": 0.09380481392145157
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "88bda1552d14aa3723520bcb9198722af86383e9f250152cd26415b88428c534",
+        "frames": 188,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1666666716337204,
+        0.841269850730896,
+        0.8932732343673706,
+        0.033577535301446915,
+        1.0,
+        0.0476190485060215,
+        0.01587301678955555
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302034",
+      "fork_fingerprint": "5b4739534cc8e055a8ba31406b9fc6318934ec4d394f039fc44a2a7fa9417df5",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "0c7210c3b734c690c738371a4e4099d24fa19cd3c752426440b47402c64bd079",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.022334545850753784,
+        "net_gain": 0.022334545850753784,
+        "predicted_benefit": 0.037413544952869415,
+        "predicted_harm": 0.015078999102115631,
+        "surrogate_queries": 81,
+        "uncertainty": 0.045938413590192795
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "1fb96cbaf9bac907c2a3b252b1dd8a9532eddc8cf962c02f1a98e53ad0c8a690",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1587301641702652,
+        0.08994708955287933,
+        0.043234683573246,
+        0.5189327597618103,
+        1.0,
+        0.02777777798473835,
+        0.026455026119947433
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302035",
+      "fork_fingerprint": "86f11687128269acc0af8f2e8d1f60e3ac386b61cc73958b252b3d1c2890eb91",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "1fb96cbaf9bac907c2a3b252b1dd8a9532eddc8cf962c02f1a98e53ad0c8a690",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 8,
+        "kind": "base",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": true,
+        "acquisition": -0.0011791670694947243,
+        "net_gain": -0.0011791670694947243,
+        "predicted_benefit": 0.00448578828945756,
+        "predicted_harm": 0.005664955358952284,
+        "surrogate_queries": 81,
+        "uncertainty": 0.006424183491617441
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "949279927f0e233bd08452d45397d1a6310c8ee872ebd9fe8fa9643eeb6bf64c",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.8253968358039856,
+        0.8427312970161438,
+        0.4810672700405121,
+        1.0,
+        0.0535714291036129,
+        0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302036",
+      "fork_fingerprint": "9c431ae196f20099bf1d12f324cf715c14f32e1e2c474b9013f7cca6d940ca44",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "bb8606593accc8ff2fd127ac37a28db2f34263bdb5dd4130870589592c46e9e2",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.0168752521276474,
+        "net_gain": 0.0168752521276474,
+        "predicted_benefit": 0.08546817302703857,
+        "predicted_harm": 0.06859291344881058,
+        "surrogate_queries": 81,
+        "uncertainty": 0.09828011691570282
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "2732e9631bd518b9553dec951d7bc5f5f60c63e371ff9a2ceea884a57c8d19e0",
+        "frames": 312,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8015872836112976,
+        0.7662891149520874,
+        0.30331718921661377,
+        1.0,
+        0.02976190485060215,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302037",
+      "fork_fingerprint": "2659732d9469e66cfa5eca3f96d081bb9b4ef9757fdc1b0372484ca0cb49ddb5",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "f0990afcb661ec3b59646a0908f4deb3e1173564438a4928a667bdc857b4c3c2",
+        "frames": 372,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.020061204209923744,
+        "net_gain": 0.020061204209923744,
+        "predicted_benefit": 0.09964752197265625,
+        "predicted_harm": 0.07958632707595825,
+        "surrogate_queries": 81,
+        "uncertainty": 0.11044210940599442
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "4b7b49bdbaec4f6c0d6ad33f23e7a55792cb2be0090408d9179d9f65fb5261e9",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1488095223903656,
+        0.738095223903656,
+        0.8427312970161438,
+        0.7664640545845032,
+        1.0,
+        0.0416666679084301,
+        -0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302038",
+      "fork_fingerprint": "99e29eef4d70c9f4174feec4b3bfb8c407fa67ae81fa54e862611292187fc5ae",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "86a00ff201ef17b40fa321065a6617daaa319540f880879912f5870ad09a6ec6",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.016314858570694923,
+        "net_gain": 0.016314858570694923,
+        "predicted_benefit": 0.025226855650544167,
+        "predicted_harm": 0.008911997079849243,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03202744945883751
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "9b52a4323418c2fb6e986ebc09aec31ae809210a70383f1e43933eb63ac69d4b",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.920634925365448,
+        0.7792392373085022,
+        0.601547122001648,
+        1.0,
+        0.0535714291036129,
+        0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302039",
+      "fork_fingerprint": "12c0cbb25d9c0af010645e11f3470a366bdead05a8725ecf325810235df3d94d",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "a5be5e78ddaaf443d649ce9784b8445102c1b3225365c49b64eb48b588561f0d",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.014996953308582306,
+        "net_gain": 0.014996953308582306,
+        "predicted_benefit": 0.02464633621275425,
+        "predicted_harm": 0.009649383835494518,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03132953494787216
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "2239382c390620d7ffd5ebb16b3292952ec721f1ad315a791ba0004e618b741b",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1726190447807312,
+        0.6984127163887024,
+        0.7416473627090454,
+        0.7667221426963806,
+        1.0,
+        0.0595238097012043,
+        0.0317460335791111
+      ],
+      "degraded": true,
+      "eligible": true,
+      "family": "fb-3-2413-22302040",
+      "fork_fingerprint": "c8ae027d173157ed61a222e3cef53177f7c9e573fab31a11fdb8e4f5dbf92282",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "fb2f7ef5e8c46e7e0d3623fabfccd3e005c2ea5b269e9709d9a8f2f846645c70",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.01088003534823656,
+        "net_gain": 0.01088003534823656,
+        "predicted_benefit": 0.01879170536994934,
+        "predicted_harm": 0.007911670953035355,
+        "surrogate_queries": 81,
+        "uncertainty": 0.023951340466737747
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "b97e2eb882b10f0f4951cbb0e476fee56c133abca3c42ef997e5d0cb2723bd94",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.841269850730896,
+        0.8932732343673706,
+        0.5189369916915894,
+        1.0,
+        0.02777777798473835,
+        0.026455026119947433
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302041",
+      "fork_fingerprint": "5728deea8025c3803bb7b15febb11ad1eef1fa809529ad8adb1aeb687489431c",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "6a2cedbe900be8f857a1673b421a6f6b5622bcd92451ab95d738b25a77791322",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.024220971390604973,
+        "net_gain": 0.024220971390604973,
+        "predicted_benefit": 0.09518315643072128,
+        "predicted_harm": 0.07096218317747116,
+        "surrogate_queries": 81,
+        "uncertainty": 0.11026123911142349
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "29accd2198178a88edaa18e1c177f5b9e49323eba0d31528cdafad516e6c368c",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.3571428656578064,
+        0.3982868492603302,
+        0.5572854280471802,
+        1.0,
+        0.02777777798473835,
+        0.050264548510313034
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302042",
+      "fork_fingerprint": "341d889b61e53d448b9397b72fe263de8493589f00f0188a8e83971908bfecf5",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "20422ec8593506c7b44545680535f3188b785156fb9e2ed654f9c0677bc4c70b",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.002449663355946541,
+        "net_gain": 0.002449663355946541,
+        "predicted_benefit": 0.009381829760968685,
+        "predicted_harm": 0.006932166870683432,
+        "surrogate_queries": 81,
+        "uncertainty": 0.012190587818622589
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "356c2ba8db246697ad5b67be993d082a3f0dea7e0aa8c0ce924697e7517b5450",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.920634925365448,
+        0.7792392373085022,
+        0.601547122001648,
+        1.0,
+        0.02380952425301075,
+        0.0476190485060215
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302043",
+      "fork_fingerprint": "5a520d11bfeb6a7d63b5882bcac77a239e83e3aa6ffe1ab3f602476602cdfbc8",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "230d005e27c23878580a98a1aa0b7b1b7dde47865bfaaed2ab6499ac296a84b7",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.015417085029184818,
+        "net_gain": 0.015417085029184818,
+        "predicted_benefit": 0.025175804272294044,
+        "predicted_harm": 0.009758719243109226,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03201689571142197
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "02e98698aab061a4315e490aa4dbe3d3d7bf07302e03be4ea72308dfd8c1cc80",
+        "frames": 192,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          3
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.4444444477558136,
+        0.5887630581855774,
+        0.7349821329116821,
+        1.0,
+        0.0357142873108387,
+        -0.02380952425301075
+      ],
+      "degraded": true,
+      "eligible": true,
+      "family": "fb-3-2413-22302044",
+      "fork_fingerprint": "017997747fbcff79625c430a2fe94535a560a3b8a5495a513b42dae3c4ec42a6",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "1c2773ac7072f2be4efad3ffa8b16e32502f424d180e414bbe7406c5ddc69535",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.006793381180614233,
+        "net_gain": 0.006793381180614233,
+        "predicted_benefit": 0.014067226089537144,
+        "predicted_harm": 0.007273845374584198,
+        "surrogate_queries": 81,
+        "uncertainty": 0.01790904626250267
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "59bc75d2cfd90b77885912ec9b33e23f3be282001c8d4ddc44b2c008b22dc694",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1666666716337204,
+        0.7539682388305664,
+        0.8427312970161438,
+        0.3982445001602173,
+        1.0,
+        0.0476190485060215,
+        0.0
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302045",
+      "fork_fingerprint": "2de3c13ef5da633fc6314952a25b1459a3ebea91256fe4f3897f53350ee23bb0",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "3b789d63c7bebe3d082380e0f9f04e95c208e0e86bd26a3625208c1eed8ae10c",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.020275285467505455,
+        "net_gain": 0.020275285467505455,
+        "predicted_benefit": 0.0946708619594574,
+        "predicted_harm": 0.0743955746293068,
+        "surrogate_queries": 81,
+        "uncertainty": 0.10685398429632187
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "949279927f0e233bd08452d45397d1a6310c8ee872ebd9fe8fa9643eeb6bf64c",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.8253968358039856,
+        0.8427312970161438,
+        0.4810672700405121,
+        1.0,
+        0.0535714291036129,
+        0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302046",
+      "fork_fingerprint": "303abcbb3b53131be61e610b7d1d4a571e39b02d5486d03ce3d6b6a0cdee9994",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "bb8606593accc8ff2fd127ac37a28db2f34263bdb5dd4130870589592c46e9e2",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.0168752521276474,
+        "net_gain": 0.0168752521276474,
+        "predicted_benefit": 0.08546817302703857,
+        "predicted_harm": 0.06859291344881058,
+        "surrogate_queries": 81,
+        "uncertainty": 0.09828011691570282
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "4ff51d7a44eff7afdbfd2613d96d2ad953e447ccff8a6becbb32eb01614c0bf3",
+        "frames": 376,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1587301641702652,
+        0.9470899701118469,
+        0.7792392373085022,
+        0.6396247148513794,
+        1.0,
+        0.02777777798473835,
+        0.050264548510313034
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-3-2413-22302047",
+      "fork_fingerprint": "84367e2d57b0ec9f259ebcea10453700e17131a93a7436fa953304b25166c8ed",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "4ff51d7a44eff7afdbfd2613d96d2ad953e447ccff8a6becbb32eb01614c0bf3",
+        "frames": 376,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "abstained": false,
+        "acquisition": 0.015307431109249592,
+        "net_gain": 0.015307431109249592,
+        "predicted_benefit": 0.02483905665576458,
+        "predicted_harm": 0.00953162182122469,
+        "surrogate_queries": 81,
+        "uncertainty": 0.03166354075074196
+      }
+    }
+  ],
+  "search_frames": 60836
+}

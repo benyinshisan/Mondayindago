@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "learned_policy_games": 4050,
+  "reference_games": 150,
+  "paired_records": 1512,
+  "online_training_examples": 28666,
+  "selector_checkpoints": 135,
+  "sum_standalone_training_search_frames": 17999938,
+  "physical_training_search_frames": 16815982,
+  "shared_cold_frame_deduction": 1183956,
+  "learned_evaluation_frames": 43724891,
+  "reference_frames": 1630473,
+  "sealed_preparation_frames": 2400,
+  "checks": [
+    "budget remainder <=47 frames",
+    "model hashes",
+    "sealed family order",
+    "no seal/search observation overlap",
+    "normal scores equal scoreboard",
+    "no ambiguous events",
+    "matched base branches across search arms",
+    "paired outcome label semantics and finite features",
+    "online option action/reward bounds and monotonic counters"
+  ]
+}

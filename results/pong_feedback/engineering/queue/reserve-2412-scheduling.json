@@ -1,0 +1,15 @@
+{
+  "target": 2,
+  "seed": 2412,
+  "started_utc": "2026-12-10T11:23:14.505290+00:00",
+  "formal_root": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-formal-20261210",
+  "private_root": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-reserve-target2-seed2412",
+  "status": "completed and atomically adopted by formal queue",
+  "publication_rule": "Atomic directory rename only if the main queue has not created the destination; no existing directory is overwritten",
+  "completed_utc": "2026-12-10T13:02:48.827547+00:00",
+  "result": {
+    "target": 2,
+    "seed": 2412,
+    "seconds": 5948.665198299801
+  }
+}

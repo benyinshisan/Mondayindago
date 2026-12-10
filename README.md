@@ -7,6 +7,28 @@
 >
 > 目标论文：**Testing of Deep Reinforcement Learning Agents with Surrogate Models**（Biagiola & Tonella, TOSEM 2024）
 
+## 2026-12-10：反馈方法实验与课程交付
+
+署名：**陈博文 2260031814**。本机 RTX 3080 完成三个冻结目标、三个方法种子、五组对照：45次方法训练，4,050局学习策略评测及150局零适应参考。每臂最终400k实际模拟器帧，搜索与学习共同计入预算。
+
+| 方法 | 目标 1 | 目标 2 | 目标 3 |
+|---|---:|---:|---:|
+| 普通学习 | 80.0% | 84.0% | 96.0% |
+| 随机辅助 | 79.3% | 85.3% | 96.7% |
+| 现有 Indago | 84.0% | 74.0% | 96.7% |
+| 静态净收益 | 86.0% | 77.3% | 96.7% |
+| 反馈净收益 | 83.3% | 82.7% | 93.3% |
+
+每格合计三个方法种子、150局。反馈方法减少了候选集中；相对现有Indago的胜率差依次为−0.7、+8.7、−3.3个百分点，三个配对区间均覆盖零。当前实验未确立额外学习效率优势，完整区间、负向结果与下一步设计见报告。
+
+- [11页课程报告 PDF](docs/deliverables/indago-reproduction-paper.pdf)、[可编辑源](docs/course-report.md)、[参考文献](docs/references.bib)、[一页提交检查表](docs/deliverables/indago-reproduction-checklist.pdf)。
+- [17页可编辑 PPTX](slides/Monday-Indago-feedback-presentation.pptx)、[展示 PDF](slides/Monday-Indago-feedback-presentation.pdf)、[11分钟讲解安排与六项问答](slides/feedback-speaker-notes.md)。
+- [逐次数据、训练样本、模型与图表](results/pong_feedback/README.md)、[冻结协议](docs/pong-feedback-protocol.md)、[复跑说明](docs/pong-feedback-reproduction.md)。
+- [有益干预回放](results/pong_feedback/demonstrations/beneficial.gif)、[有害干预回放](results/pong_feedback/demonstrations/harmful.gif)：同状态双分支逐项匹配原记录。
+- [课程十项任务对应](docs/course-delivery-map.md)。团队尚需完成实际彩排、分工、课堂设备检查与课程平台提交。
+
+本轮核验团队既有Parking逐种子摘要，新增本机实验为Pong。此交付替代此前“Monday报告暂缓”的状态；下文保留原复现与历史项目记录。
+
 ---
 
 ## 1. 正式复现结果（Parking）

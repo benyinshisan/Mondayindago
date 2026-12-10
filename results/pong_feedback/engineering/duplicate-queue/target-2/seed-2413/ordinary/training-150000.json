@@ -1,0 +1,135 @@
+{
+  "arm": "ordinary",
+  "budget": 150000,
+  "episodes": 14,
+  "fitting_seconds": 0.0,
+  "history": [
+    {
+      "frames": 9747,
+      "score": [
+        10,
+        21
+      ],
+      "steps": 2425,
+      "updates": 22
+    },
+    {
+      "frames": 20770,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 5169,
+      "updates": 65
+    },
+    {
+      "frames": 31907,
+      "score": [
+        15,
+        21
+      ],
+      "steps": 7942,
+      "updates": 109
+    },
+    {
+      "frames": 43834,
+      "score": [
+        16,
+        21
+      ],
+      "steps": 10912,
+      "updates": 155
+    },
+    {
+      "frames": 57345,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 14278,
+      "updates": 208
+    },
+    {
+      "frames": 70680,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 17600,
+      "updates": 260
+    },
+    {
+      "frames": 84475,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 21037,
+      "updates": 313
+    },
+    {
+      "frames": 94358,
+      "score": [
+        10,
+        21
+      ],
+      "steps": 23496,
+      "updates": 352
+    },
+    {
+      "frames": 104855,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 26109,
+      "updates": 392
+    },
+    {
+      "frames": 112552,
+      "score": [
+        3,
+        21
+      ],
+      "steps": 28022,
+      "updates": 422
+    },
+    {
+      "frames": 124889,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 31095,
+      "updates": 470
+    },
+    {
+      "frames": 137349,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 34198,
+      "updates": 519
+    },
+    {
+      "frames": 148048,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 36861,
+      "updates": 560
+    }
+  ],
+  "phase_training_seconds": 96.21842819987796,
+  "query_seconds": 0.0,
+  "search_frames": 0,
+  "seed": 2413,
+  "sha256": "5f1d684f7e0cbbdf000d3868c2768293c4520686547cc79a80606740f2e27357",
+  "steps": 37337,
+  "target": 2,
+  "total_frames": 150000,
+  "training_frames": 150000,
+  "updates": 568
+}

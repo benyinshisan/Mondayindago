@@ -1,0 +1,25 @@
+{
+  "author": "陈博文 2260031814",
+  "target": 2,
+  "seed": 2413,
+  "time_utc": "2026-12-10T13:12:34.1616153Z",
+  "reason": "All nine independent experiments complete; preserve unfinished duplicate queue and adopt completed reserved job",
+  "selection_rule": "Completion and configuration identity only, independent of observed scores",
+  "stopped_pids": [
+    69456,
+    68940,
+    69044
+  ],
+  "recovery": "Initial Move-Item partially moved files while a terminating worker still held an open file. After all workers exited, remaining files were moved with SHA256 verification; no file overwritten.",
+  "remaining_files_archived": [
+    "ordinary\\online-options.jsonl",
+    "ordinary\\progress.json",
+    "ordinary\\search.json",
+    "ordinary\\selector-150000.pt",
+    "ordinary\\selector-275000.pt",
+    "ordinary\\training-150000.json",
+    "ordinary\\training-275000.json"
+  ],
+  "completed_source": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-reserve-target2-seed2413\\target-2\\seed-2413",
+  "formal_destination": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-formal-20261210\\target-2\\seed-2413"
+}
