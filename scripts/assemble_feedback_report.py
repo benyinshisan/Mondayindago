@@ -29,7 +29,16 @@ def main():
    rs=[r for r in d['search'] if r['target']==t and r['arm']==m]
    good=sum(r['beneficial'] for r in rs);bad=sum(r['harmful'] for r in rs);censored=sum(r['censored'] for r in rs)
    lines.append(f'| {t} | {names[m]} | {good} | {bad} | {good-bad:+d} | {censored} |')
- lines+=['','表 5 仅计后续真实确认，不将冷启动发现重复作为新增收益。净有益数是有益减有害；截断单列。各方法独立运行成本和代理查询见 search.csv。','','表 6 后续确认阶段的实际动作多样性','','| 目标 | 方法 | 独特动作序列均值 | 最大序列占比均值 | 不干预次数 |','|---|---|---:|---:|---:|']
+ lines+=['','表 5 仅计后续真实确认，不将冷启动发现重复作为新增收益。净有益数是有益减有害；截断单列。各方法独立运行成本和代理查询见 search.csv。']
+ replay_path=result/'demonstrations/replay-summary.json'
+ if replay_path.exists():
+  replay=json.loads(replay_path.read_text(encoding='utf-8'))
+  lines+=['','为解释局部效果，按目标、方法种子和家族编号排序，分别重放反馈臂首条有益及首条有害确认。示例选择用于展示两类结果，不用于估计发生比例。']
+  for example in replay['cases']:
+   macro=example['macro'];label='有益' if example['outcome']=='beneficial' else '有害';change='基础分支由右侧得分，干预分支由左侧得分' if example['outcome']=='beneficial' else '基础分支由左侧得分，干预分支由右侧得分'
+   lines+=['',f"{label}示例为目标{example['target']}、方法种子{example['method_seed']}的家族{example['family']}。短动作为{macro['kind']}，长度{macro['duration']}、周期{macro['period']}、初始动作{macro['direction']}；{change}。"]
+  lines+=['',f"说明性回放额外执行{replay['extra_simulator_frames']:,}个模拟器帧，逐项匹配原记录的分叉指纹、下一普通分、记分、处罚、帧数与末观测哈希。逐步动作、目标Q值与双分支动画保存在results/pong_feedback/demonstrations。新增跟踪不进入训练、模型选择或封存比赛统计。"]
+ lines+=['','表 6 后续确认阶段的实际动作多样性','','| 目标 | 方法 | 独特动作序列均值 | 最大序列占比均值 | 不干预次数 |','|---|---|---:|---:|---:|']
  for t in (1,2,3):
   for m in ('random','indago','net','feedback'):
    rs=[r for r in d['search'] if r['target']==t and r['arm']==m]

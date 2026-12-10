@@ -14,6 +14,7 @@
 | `search.csv` | 有益、有害、无变化、截断、动作集中度及搜索成本 |
 | `results.csv` / `contrasts.csv` | 胜率、区间、成本和反馈相对各对照的配对差 |
 | `audit.json` | 预算、哈希、开局隔离和计分契约检查 |
+| `source-verification.json` | 实际源码与冻结 Git 版本的哈希对应，区分源码换行与原始记录字节 |
 | `manifest.json` | 正式原始文件的字节数与 SHA-256 |
 | `gpu-monitor.jsonl` | 每30秒的GPU采样；字段顺序为使用率%、显存MiB、功耗W、温度℃ |
 | `engineering/` | 工程试验、首次中断尝试及其独立说明 |

@@ -18,7 +18,7 @@
 | ④ 对照“Indago 多约 50% 失败” | ✅ | HC+failure 20 vs sampling 18（**1.11×**，p=0.875）；GA+failure 16（0.89×）。Parking 单案例**不支持 50%**，与论文 Parking 表 13 vs 13 的“持平”方向一致；GA 的 27 未复现。 |
 | 产出：对比表 + 跑不通的地方 | ✅ | 本文第 3 节表格 + 第 5 节 11 条 blocker。 |
 
-> 结论：**方法链路已跑通，合规性满足**。最重要的结果是：failure seeds 是 Indago 有效的关键（HC 1→20、GA 5→16），HC+failure 的失败更多样；但 Parking 单案例只比 sampling 多 11%，不是 50%。论文的 50% 是跨三案例的总体结论，不能要求在 Parking 上复刻。
+> 结论：**方法链路已跑通，合规性满足**。最重要的结果是：failure seeds 改善了本次HC与GA结果（HC 1→20、GA 5→16），HC+failure 的失败更多样；但 Parking 单案例只比 sampling 多 11%，不是 50%。论文的 50% 是跨三案例的总体结论，不能要求在 Parking 上复刻。
 
 ---
 
@@ -42,9 +42,15 @@
 | Indago-HC | `--avf-test-policy hc_saliency_rnd --budget 3` | 爬山 + saliency 变异，随机种子 |
 | Indago-GA | `--avf-test-policy ga_saliency_rnd --budget 3` | 遗传算法 + saliency 变异，随机种子 |
 
-- 每个方法：**10 seeds × 10 episodes = 100 个环境配置**（对应论文 T=100）。
+- 每个方法：**10 seeds × 10 episodes = 100 个环境配置**。原论文每次运行T=100，独立重复10次；本次缩减为每种子10个配置，搜索预算亦由5秒缩为3秒。
 - 失败判定：Parking episode 未成功停入目标车位（`is_success=0`）。
 - 多样性：对所有方法找到的失败配置/轨迹做全局 k-means（silhouette 选 k，新 k 需提升 20%），计算每个方法的 coverage/entropy；聚类重复 10 次取平均。
+
+### 2.3 过滤设置勘正（2026-12-10）
+
+陈博文 2260031814 据原论文第5.2.1节核对：Parking最佳分类器为四层、filter 50%；用于搜索初始化的失败配置则另按30%过滤。两者是不同设置。团队历史运行记录将 `FILTER_FAILURE_BASED_APPROACHES` 从30改为50，涉及失败种子的筛选来源。不能据此把filter-50代理本身说成偏离论文，也不能把重训filter-30代理视为必要补救。后续对照应分离代理加载设置与失败种子筛选，检验30%和50%种子筛选的影响。
+
+本条替代旧文中“filter-50代理替换论文filter-30代理”的解释，保留原实验统计和历史补丁事实。来源：[原论文](../papers/2305.12751.pdf)第17–18页；[官方代码中的配置预处理与代理加载](https://github.com/matteobiagiola/drl-testing-experiments/blob/ts/indago/avf/avf.py#L875-L943)分别读取筛选常量与代理训练过滤参数。
 
 ---
 
@@ -94,11 +100,11 @@
 2. **failure seeds 是关键**：HC 从 1（rnd）→ 20（fail），GA 从 5（rnd）→ 16（fail）；没有失败种子，Indago 反而不如 sampling。
 3. **HC+failure 只比 sampling 多 11%，不是 50%**，且差异不显著（p=0.875）。
 4. **HC+failure 的失败更多样**：固定 k=5 时输入 coverage/entropy 1.00/0.89，sampling 0.20/0.00；输出 0.60/0.67 vs 0.40/0.22。
-5. **GA+failure 在 Parking 上不如 sampling**（16 vs 18），与论文 Parking 的 27 vs 13 方向相反；可能与 filter 50 替换、GA 种群修复、工件版本/种子有关，需在报告中列为差异。
+5. **GA+failure 在 Parking 上不如 sampling**（16 vs 18），与论文 Parking 的 27 vs 13 方向相反；可能与失败种子筛选由30%改为50%、GA种群修复、预算及版本/种子有关，需在报告中列为差异。
 
 ### 3.4 与论文 Parking 数值对照
 
-| 方法 | 论文 Table 2（Parking） | 本复现 | 说明 |
+| 方法 | 论文每次100配置的均值（10次） | 本复现总100配置 | 说明 |
 |---|---:|---:|---|
 | random | 1 | 4 | 同一量级 |
 | sampling | 13 | 18 | 本复现略高 |
@@ -106,8 +112,8 @@
 | gasal+fail | 27 | 16 | 本复现 0.89× sampling；论文为 2.08× |
 
 - 论文的“50% more”是**跨三个案例**的总体结论（RQ2），不是 Parking 单案例的硬指标。论文自己的 Parking 表里，`hcsal+fail` 与 sampling 同为 13（1.00×）；我们的 1.11× 与该 Parking 结论方向一致。
-- 我们的 GA 结果与论文 Parking 的 27 差距较大，是本次复现最明显的偏差，需在论文中讨论（filter 50、GA 种群修复、种子数、预算、代码版本）。
-- 因此，正确的结论是：**Parking 单案例不支持“Indago 比 sampling 多 50%”；支持“failure seeds 必要、HC 失败更多样”；GA 的失败数优势未复现。**
+- 我们的 GA 结果与论文 Parking 的 27 差距较大，是本次复现最明显的偏差，需在论文中讨论（失败种子筛选、GA种群修复、种子数、预算、代码版本）。
+- 因此，正确的结论是：**Parking 单案例不支持“Indago 比 sampling 多 50%”；观察到“failure seeds 改善本次HC/GA结果、HC失败更多样”；GA 的失败数优势未复现。**
 
 ---
 
@@ -190,7 +196,7 @@ uv run python scripts/analyze_official_parking.py \
 | 7 | 训练日志缺字段 | `ParkingTrainingLogs` 缺 `fitness_values` | 默认 `None`；分类器只用 `is_success` |
 | 8 | 100 episodes 单进程卡住 | 56 次搜索后无 episode 日志/JSON，疑似某个配置导致 episode 不终止 | 拆成 10 seeds × 10 episodes；每个进程 `timeout 300`；记录为已知问题 |
 | 9 | 预训练权重链接 | README 的 Dropbox 链接显示 “File Deleted” | 用 README 的 Switch Drive 链接（780 MB） |
-| 10 | failure seeds 的 filter 不匹配 | 官方包只有 `best-avf-mlp-50-...`，failure-based 设置默认找 filter-30 模型 | 将 `FILTER_FAILURE_BASED_APPROACHES` 改为 50，复用同一个 24 维模型；在报告中明确这是与论文 filter-30 的偏差 |
+| 10 | failure seeds 的过滤设置调整 | 历史记录报告加载工件时遇到过滤设置不匹配 | 当时将 `FILTER_FAILURE_BASED_APPROACHES` 改为50；其含义是失败种子筛选偏离论文的30%，不能等同于Parking代理模型应为filter-30，详见2.3节 |
 | 11 | GA failure 初始种群断言 | `Initial population must be of size 50. Found: 132` | 把 `while len(ga.population) < len(self.failed_data_items)` 改为 `< min(population_size, len(...))` |
 | 12 | 磁盘紧张 | 下载/解压/旧环境占满 | 清理 uv/pip cache 与无关 tarball；只保留 Parking |
 
@@ -207,7 +213,7 @@ uv run python scripts/analyze_official_parking.py \
   - HC+failure 的失败更多样（固定 k=5：输入 coverage/entropy 1.00/0.89，sampling 0.20/0.00；输出 0.60/0.67 vs 0.40/0.22）。
 - 报告里应把“工程坑”单独列一节：这本身就是复现研究的重要产出。
 - 下一步：
-  1. 重训/补一个真正的 filter-30 surrogate，去掉 filter-50 复用偏差；
+  1. 保持论文对应的filter-50代理，分离代理加载与失败种子筛选，比较失败种子30%和50%两组；
   2. 增加 seeds/trials（如 20 seeds × 10），复核 GA 的 27 是否只是方差；
   3. 对失败配置做定性分析（哪些参数导致失败）；
   4. 把 CartPole 早期探索移到 `archive/`，避免混淆；

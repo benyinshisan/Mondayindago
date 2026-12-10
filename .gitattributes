@@ -3,3 +3,6 @@
 *.pdf binary
 *.png binary
 results/pong_feedback/** -text
+results/pong_feedback/records/** linguist-generated=true
+results/pong_feedback/engineering/pilot/** linguist-generated=true
+results/pong_feedback/engineering/cold-diagnostic/** linguist-generated=true

@@ -27,7 +27,7 @@
 1. **failure seeds 是 Indago 有效的关键**：HC 从 1（rnd）→ 20（fail），GA 从 5（rnd）→ 16（fail）。
 2. **Parking 单案例没有“多 50%”**：HC+failure 20 vs sampling 18，仅 **1.11×**，Mann–Whitney p=0.875；论文自己的 Parking 表也是 sampling 13 vs hcsal+fail 13（持平）。50% 是跨三案例的总体结论。
 3. **HC+failure 的失败更多样**：固定 k=5 时输入 coverage/entropy 1.00/0.89，sampling 只有 0.20/0.00；输出 0.60/0.67 vs 0.40/0.22。
-4. **GA+failure 未复现论文的 27**：本复现 16（0.89× sampling），是最明显的偏差；可能与 filter-50 替换、GA 种群修复、工件版本/种子有关，需在论文中讨论。
+4. **GA+failure 未复现论文的 27**：本复现 16（0.89× sampling），是最明显的偏差；可能与失败种子筛选由30%改为50%、GA种群修复、预算及版本/种子有关，需在论文中讨论。
 
 图：
 
@@ -110,7 +110,7 @@ uv run pytest -q --ignore=tests/test_bigym_wrapper.py      # 23 passed
 
 ## 6. 下一步
 
-1. 重训/补一个真正的 **filter-30** surrogate，去掉 filter-50 复用偏差，复核 GA 的 27 是否能出现。
+1. 保留论文对应的 **filter-50代理**，分离代理加载与失败种子筛选，比较失败种子30%和50%的影响；详见 [过滤设置勘正](docs/official-repro.md#23-过滤设置勘正2026-12-10)。
 2. 增加 seeds/trials（20×10）与统计检验，确认 HC 的 1.11× 是否稳定。
 3. 失败配置定性分析：哪些参数（goal_lane、heading、parked vehicles）导致失败。
 4. 把 CartPole 早期探索移到 `archive/`，让仓库主线干净。

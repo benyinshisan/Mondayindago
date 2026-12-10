@@ -1,5 +1,5 @@
 """Validate raw experiment contracts before reporting or publication."""
-import argparse,json,hashlib
+import argparse,json,hashlib,math
 from pathlib import Path
 
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
@@ -11,6 +11,18 @@ def check_games(games):
   assert g['raw_rewards']['left']==delta-g['serve_penalties_left']
   assert g['raw_rewards']['right']==-delta-g['serve_penalties_right']
   assert g['won']==(g['status']=='win')
+
+def check_pair(row):
+ a=row['base']['next_point'];b=row['intervention']['next_point']
+ assert a in (None,'left','right') and b in (None,'left','right')
+ eligible=a is not None and b is not None
+ assert row['eligible']==eligible
+ assert row['improved']==(eligible and a=='right' and b=='left')
+ assert row['degraded']==(eligible and a=='left' and b=='right')
+ assert len(row['context'])==7 and all(math.isfinite(v) for v in row['context'])
+ assert all(0<row[name]['frames']<=2400 for name in ('base','intervention'))
+ for value in row.get('selection',{}).values():
+  if isinstance(value,(int,float)):assert math.isfinite(value)
 def main():
  p=argparse.ArgumentParser();p.add_argument('raw',type=Path);a=p.parse_args();root=a.raw
  cfg=read(root/'environment.json')['config'];sealed=read(root/'sealed.json')['cases'];ids=[r['id'] for r in sealed]
@@ -22,6 +34,7 @@ def main():
    run=root/f'target-{target}'/f'seed-{seed}';assert (run/'complete.json').is_file()
    opens=read(run/'search-openings.json')['cases'];assert not seal_hashes & {c['obs_sha256'] for c in opens}
    cold=read(run/'cold.json');shared+=3*cold['frames']
+   for row in cold['rows']:check_pair(row)
    baselines={}
    for arm in ('ordinary','random','indago','net','feedback'):
     d=run/arm
@@ -37,6 +50,7 @@ def main():
      count+=len(games);eval_frames+=sum(g['frames'] for g in games)
      if budget==cfg['budgets'][-1]:actual_total+=training['total_frames']
     for row in read(d/'search.json')['rows']:
+     check_pair(row)
      key=row['family'];v=(row['fork_fingerprint'],row['base']['next_point'],row['base']['end_obs_sha256'])
      if key in baselines:assert baselines[key]==v,(target,seed,arm,key,'Unmatched base branch')
      baselines[key]=v
