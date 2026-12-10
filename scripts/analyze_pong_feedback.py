@@ -34,7 +34,7 @@ def main():
                         d=json.loads((root/'search.json').read_text(encoding='utf-8'))
                         search.append({'target':target,'method_seed':seed,'arm':arm,'beneficial':sum(r['improved'] for r in d['rows']),'harmful':sum(r['degraded'] for r in d['rows']),'censored':sum(not r['eligible'] for r in d['rows']),'confirmations':len(d['rows']),'frames':d['search_frames'],'queries':sum(r['selection'].get('surrogate_queries',r['selection'].get('queries',0)) for r in d['rows'])})
                 matrix=np.asarray(rows,float);matrices[target,arm,budget]=matrix
-                results.append({'target':target,'arm':arm,'budget':budget,'wins':int(matrix.sum()),'games':int(matrix.size),'win_rate':float(matrix.mean()),'ci95':interval(matrix),'per_seed':matrix.mean(1).tolist(),'mean_score_difference':float(np.mean(differences)),'timeouts':timeouts,'right_serve_penalties':penalties,'actual_costs':costs})
+                results.append({'target':target,'arm':arm,'budget':budget,'wins':int(matrix.sum()),'games':int(matrix.size),'win_rate':float(matrix.mean()),'curve_win_rate':float(matrix[:,:cfg['intermediate_games']].mean()),'ci95':interval(matrix),'per_seed':matrix.mean(1).tolist(),'mean_score_difference':float(np.mean(differences)),'timeouts':timeouts,'right_serve_penalties':penalties,'actual_costs':costs})
         for budget in cfg['budgets']:
             for control in ARMS[:-1]:
                 delta=matrices[target,'feedback',budget]-matrices[target,control,budget]
