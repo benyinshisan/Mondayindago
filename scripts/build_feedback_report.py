@@ -20,7 +20,7 @@ from reportlab.lib.pagesizes import A4
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source',type=Path,default=Path('docs/course-report.md'))
-    parser.add_argument('--out',type=Path,default=Path('docs/deliverables/Monday-Indago-feedback-report.pdf'))
+    parser.add_argument('--out',type=Path,default=Path('docs/deliverables/indago-reproduction-paper.pdf'))
     parser.add_argument('--font-dir',type=Path,required=True,help='Directory containing arial.ttf, arialbd.ttf and simsun.ttc')
     args=parser.parse_args()
     raw=args.source.read_text(encoding='utf-8')

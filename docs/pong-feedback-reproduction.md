@@ -29,6 +29,8 @@
 
 `run_pong_feedback.py` 负责准备开局、零适应参考、配对搜索、在线学习与固定检查点评测。`analyze_pong_feedback.py --raw <输出目录> --out <分析目录>` 从逐次记录重新计算胜率、配对差、区间、搜索统计及图表。报告和展示读取同一 analysis.json。
 
+若只核验保存的策略，使用同一环境与PYTHONPATH调用 `scripts/evaluate_feedback_checkpoint.py`，指定原始记录目录、目标、方法种子、方法名、预算、输入权重和新的输出文件。默认重放该检查点全部封存对局，`--limit` 可限定为前几局检查；程序核验模型哈希、加载参数并逐项比较归档对局。本机已对目标1、方法种子2411、反馈臂400k模型重放前三局，所有记录字段一致，额外29,459帧作为工程验证归档，不增加正式评测样本数。
+
 ## 输出说明
 
 | 文件 | 含义 |
@@ -48,6 +50,8 @@
 
 `results/pong_feedback/` 禁用 Git 换行转换，保留实际归档字节。`manifest.json` 的 SHA-256 用于检查下载文件与原始归档是否一致，避免 Windows 和 Linux 换行差异改变原始文件校验值。
 
+下载后可运行 `scripts/verify_feedback_manifest.py --results results/pong_feedback` 核对全部正式原始文件。添加 `--git-ref HEAD` 会同时检查 Git 提交中保存的字节，适用于交付前核验。
+
 ## 预算与统计
 
 正式学习预算每臂每种子400k实际帧，包含搜索成本；评测帧及零适应参考另列。代理与模型运算消耗用耗时和设备记录描述。统计在共同开局上作配对差，再交叉重采样训练种子与开局家族；方法种子数为3，区间按探索性结果解释。
@@ -55,6 +59,8 @@
 ## 报告和展示生成
 
 `assemble_feedback_report.py` 从正式摘要和审计结果填充报告源文件，再由 `build_feedback_report.py` 生成 PDF。`docs/references.bib` 对应正文参考文献。报告导出使用本机字体目录和 ReportLab，未包含字体源文件。
+
+课程提交文件名为 `docs/deliverables/indago-reproduction-paper.pdf`，对应可编辑源 `docs/course-report.md`。
 
 `build_feedback_slides.mjs` 读取同一摘要与叙述生成可编辑 PPTX 和逐页讲稿，运行环境需提供 `ARTIFACT_TOOL_ENTRY`。正式 PPTX 还需核对17页、10张原生表、2张图表及嵌入数据。`export_feedback_slides.mjs` 从验证后的 PPTX 导出展示 PDF 与逐页预览，字体准备工具为 `prepare_feedback_fonts.py`，通过 `PDF_FONT_DIR` 指定本地字体副本。图表只在显示层保留六位小数，原始摘要保持完整数值。
 

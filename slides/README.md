@@ -2,6 +2,20 @@
 
 署名：陈博文 2260031814。更新：2026-12-06。
 
+## 2026-12-10 反馈改进版
+
+本轮交付以 [反馈改进演示稿](Monday-Indago-feedback-presentation.pptx)、
+[PDF 预览](Monday-Indago-feedback-presentation.pdf)和
+[中文讲稿、时间安排及问答](feedback-speaker-notes.md)为入口。
+主线为官方 Parking 复现、Pong 配对净收益搜索及挑战者学习的等成本验证。
+14 页主展示计划 11 分钟，另附 3 页备用。曲线与表格使用
+`results/pong_feedback/analysis.json`，数据口径与课程报告一致。
+
+构建入口为 `scripts/build_feedback_slides.mjs`。该版含原生可编辑表格与图表，
+最终交付检查涵盖 PPTX 结构、图表内嵌数据、字体、逐页图像及 PDF。
+两次实际彩排、三人讲解分工、课堂设备测试继续在 #3、#19 记录；
+计划时长不充当实际试讲记录。下面保留前一版材料及其当时的审核记录。
+
 - [可编辑演示稿](Monday-Indago-presentation.pptx)：14 页主展示，3 页备用，16:9。
 - [中文讲稿与时间安排](speaker-notes.md)：主讲计划 12 分钟，六项问答及彩排记录。
 

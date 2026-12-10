@@ -1,0 +1,263 @@
+{
+  "author": "陈博文 2260031814",
+  "purpose": "Checkpoint reload verification; repeated games are not new independent evaluation samples",
+  "target": 1,
+  "seed": 2411,
+  "arm": "feedback",
+  "budget": 400000,
+  "checkpoint_sha256": "1751e04b4565cf830f24e3478e91e9095a4d5e584058299189e2c051a67bd44c",
+  "archived_evaluation_sha256": "f16242a286a4ffaefb5ded39725fc9e1cb03a35b1c6047a70827ad615ad86925",
+  "games": [
+    {
+      "case_id": "feedback-sealed-28000000",
+      "split": "holdout",
+      "seed": 28000000,
+      "prefix": [
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "start_obs_sha256": "a5cda277f02267f00514d0a6026d50749941acb2bf69fd80ca19348d5674e51c",
+      "challenger_side": "left",
+      "target_side": "right",
+      "score": {
+        "right": 7,
+        "left": 21
+      },
+      "challenger_score": 21,
+      "target_score": 7,
+      "raw_rewards": {
+        "right": -14.0,
+        "left": 14.0
+      },
+      "status": "win",
+      "won": true,
+      "tie": false,
+      "timeout": false,
+      "terminated": true,
+      "truncated": false,
+      "decisions": 2231,
+      "frames": 8971,
+      "ordinary_points": 28,
+      "ordinary_points_left": 21,
+      "ordinary_points_right": 7,
+      "serve_penalties": 0,
+      "serve_penalties_left": 0,
+      "serve_penalties_right": 0,
+      "ambiguous": 0
+    },
+    {
+      "case_id": "feedback-sealed-28000001",
+      "split": "holdout",
+      "seed": 28000001,
+      "prefix": [
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          4
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "start_obs_sha256": "d8574ffeb8f0d06703678f57a211cc188f2b8b4a9b030387fa457cf1c5b92424",
+      "challenger_side": "left",
+      "target_side": "right",
+      "score": {
+        "right": 12,
+        "left": 21
+      },
+      "challenger_score": 21,
+      "target_score": 12,
+      "raw_rewards": {
+        "right": -9.0,
+        "left": 9.0
+      },
+      "status": "win",
+      "won": true,
+      "tie": false,
+      "timeout": false,
+      "terminated": true,
+      "truncated": false,
+      "decisions": 2510,
+      "frames": 10086,
+      "ordinary_points": 33,
+      "ordinary_points_left": 21,
+      "ordinary_points_right": 12,
+      "serve_penalties": 0,
+      "serve_penalties_left": 0,
+      "serve_penalties_right": 0,
+      "ambiguous": 0
+    },
+    {
+      "case_id": "feedback-sealed-28000002",
+      "split": "holdout",
+      "seed": 28000002,
+      "prefix": [
+        [
+          2,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          5,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "start_obs_sha256": "3a100258bce21fb0bf08b1e752e581689539289bd03495a2f5fca56d3408707b",
+      "challenger_side": "left",
+      "target_side": "right",
+      "score": {
+        "right": 21,
+        "left": 19
+      },
+      "challenger_score": 19,
+      "target_score": 21,
+      "raw_rewards": {
+        "right": 1.0,
+        "left": -2.0
+      },
+      "status": "loss",
+      "won": false,
+      "tie": false,
+      "timeout": false,
+      "terminated": true,
+      "truncated": false,
+      "decisions": 2589,
+      "frames": 10402,
+      "ordinary_points": 40,
+      "ordinary_points_left": 19,
+      "ordinary_points_right": 21,
+      "serve_penalties": 1,
+      "serve_penalties_left": 0,
+      "serve_penalties_right": 1,
+      "ambiguous": 0
+    }
+  ],
+  "matches_archived_games": true,
+  "extra_evaluation_frames": 29459
+}
