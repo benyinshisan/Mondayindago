@@ -3,6 +3,14 @@ import argparse,json,hashlib
 from pathlib import Path
 
 def read(p):return json.loads(p.read_text(encoding='utf-8-sig'))
+def check_games(games):
+ assert all(g['frames']<=18000 and g['ambiguous']==0 for g in games)
+ for g in games:
+  assert g['challenger_score']==g['ordinary_points_left'] and g['target_score']==g['ordinary_points_right']
+  delta=g['challenger_score']-g['target_score']
+  assert g['raw_rewards']['left']==delta-g['serve_penalties_left']
+  assert g['raw_rewards']['right']==-delta-g['serve_penalties_right']
+  assert g['won']==(g['status']=='win')
 def main():
  p=argparse.ArgumentParser();p.add_argument('raw',type=Path);a=p.parse_args();root=a.raw
  cfg=read(root/'environment.json')['config'];sealed=read(root/'sealed.json')['cases'];ids=[r['id'] for r in sealed]
@@ -25,8 +33,7 @@ def main():
      evaluation=read(d/f'evaluation-{budget}.json');assert evaluation['sha256']==training['sha256']
      games=evaluation['games'];n=cfg['test_games'] if budget==cfg['budgets'][-1] else cfg['intermediate_games']
      assert [g['case_id'] for g in games]==ids[:n]
-     assert all(g['frames']<=18000 and g['ambiguous']==0 for g in games)
-     assert all(g['challenger_score']==g['ordinary_points_left'] and g['target_score']==g['ordinary_points_right'] for g in games)
+     check_games(games)
      count+=len(games);eval_frames+=sum(g['frames'] for g in games)
      if budget==cfg['budgets'][-1]:actual_total+=training['total_frames']
     for row in read(d/'search.json')['rows']:
@@ -37,7 +44,7 @@ def main():
      if row['improved'] or row['degraded']:assert row['eligible']
     assert (d/'online-options.jsonl').is_file()
  for target in cfg['targets']:
-  ref=read(root/f'reference-target-{target}.json');assert [g['case_id'] for g in ref['games']]==ids
+  ref=read(root/f'reference-target-{target}.json');assert [g['case_id'] for g in ref['games']]==ids;check_games(ref['games'])
  ref_frames=sum(g['frames'] for t in cfg['targets'] for g in read(root/f'reference-target-{t}.json')['games'])
  expected=len(cfg['targets'])*len(cfg['seeds'])*5*(cfg['intermediate_games']*(len(cfg['budgets'])-1)+cfg['test_games'])
  assert count==expected

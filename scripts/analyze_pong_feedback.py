@@ -1,11 +1,32 @@
 """Recompute paired feedback-study summaries from raw games; 陈博文 2260031814."""
 import argparse,json,csv
+from collections import Counter
 from pathlib import Path
 import numpy as np
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 ARMS=('ordinary','random','indago','net','feedback')
+
+def selection_diversity(rows):
+    """Count distinct executed sequences; abstention is reported separately."""
+    counts=Counter();abstentions=0
+    for row in rows:
+        macro=row['macro'];kind=macro['kind'];n=macro['duration'];direction=macro['direction']
+        if kind=='base':
+            abstentions+=1;continue
+        if kind=='hold':sequence=(0,)*n
+        elif kind=='constant':sequence=(direction,)*n
+        else:
+            if kind not in ('alternating','blocked'):raise ValueError(kind)
+            period=macro['period'] if kind=='alternating' else n//2
+            sequence=tuple(direction if (i//period)%2==0 else 5-direction for i in range(n))
+        counts[sequence]+=1
+    total=sum(counts.values())
+    probs=np.asarray(list(counts.values()),float)/total if total else np.asarray([])
+    return {'distinct_sequences':len(counts),'interventions':total,'abstentions':abstentions,
+            'largest_sequence_fraction':float(probs.max()) if total else 0.,
+            'sequence_entropy_bits':float(-(probs*np.log2(probs)).sum()) if total else 0.}
 def interval(matrix,seed=20261210):
     rng=np.random.default_rng(seed);n,m=matrix.shape
     values=np.array([matrix[np.ix_(rng.integers(n,size=n),rng.integers(m,size=m))].mean() for _ in range(5000)])
@@ -32,7 +53,14 @@ def main():
                     for g in games:raw_rows.append({'target':target,'method_seed':seed,'arm':arm,'budget':budget,'opening_seed':g['seed'],'won':g['won'],'difference':g['challenger_score']-g['target_score'],'timeout':g['timeout'],'frames':g['frames']})
                     if budget==cfg['budgets'][-1]:
                         d=json.loads((root/'search.json').read_text(encoding='utf-8'))
-                        search.append({'target':target,'method_seed':seed,'arm':arm,'beneficial':sum(r['improved'] for r in d['rows']),'harmful':sum(r['degraded'] for r in d['rows']),'censored':sum(not r['eligible'] for r in d['rows']),'confirmations':len(d['rows']),'frames':d['search_frames'],'queries':sum(r['selection'].get('surrogate_queries',r['selection'].get('queries',0)) for r in d['rows'])})
+                        good=sum(r['improved'] for r in d['rows']);bad=sum(r['degraded'] for r in d['rows'])
+                        search.append({'target':target,'method_seed':seed,'arm':arm,'beneficial':good,'harmful':bad,
+                            'unchanged':sum(r['eligible'] and not r['improved'] and not r['degraded'] for r in d['rows']),
+                            'censored':sum(not r['eligible'] for r in d['rows']),'confirmations':len(d['rows']),
+                            'frames':d['search_frames'],'net_per_100k_search_frames':100000*(good-bad)/d['search_frames'] if d['search_frames'] else 0.,
+                            'queries':sum(r['selection'].get('surrogate_queries',r['selection'].get('queries',0)) for r in d['rows']),
+                            'fitting_seconds':training['fitting_seconds'],'query_seconds':training['query_seconds'],
+                            **selection_diversity(d['rows'])})
                 matrix=np.asarray(rows,float);matrices[target,arm,budget]=matrix
                 results.append({'target':target,'arm':arm,'budget':budget,'wins':int(matrix.sum()),'games':int(matrix.size),'win_rate':float(matrix.mean()),'curve_win_rate':float(matrix[:,:cfg['intermediate_games']].mean()),'ci95':interval(matrix),'per_seed':matrix.mean(1).tolist(),'mean_score_difference':float(np.mean(differences)),'timeouts':timeouts,'right_serve_penalties':penalties,'actual_costs':costs})
         for budget in cfg['budgets']:

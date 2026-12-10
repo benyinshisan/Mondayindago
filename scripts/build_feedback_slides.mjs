@@ -9,11 +9,12 @@ const out=path.resolve(process.argv[3]||'../local-validation/monday-slides');
 await fs.mkdir(out,{recursive:true});
 const parking=JSON.parse(await fs.readFile(root+'/results/official_parking/summary.json','utf8'));
 const p=Presentation.create({slideSize:{width:1280,height:720}});
+p.theme.defaultFont='Microsoft YaHei';
 const notes=[],tables=[],charts=[];
 const ink='#142c3d',blue='#176d9b',muted='#536674';
 function txt(s,t,x,y,w,h,size=23,bold=false,color=ink){
  const z=s.shapes.add({geometry:'textbox',position:{left:x,top:y,width:w,height:h},fill:'none',line:{fill:'none',width:0}});
- z.text=t;z.text.insets=0;z.text.style={fontFamily:'Microsoft YaHei',fontSize:`${size}pt`,bold,color};return z;
+ z.text=t;z.text.insets=0;z.text.style={typeface:'Microsoft YaHei',fontSize:`${size}pt`,bold,color};return z;
 }
 function slide(title,seconds,narration,source){
  const s=p.slides.add();s.background.fill='#fbfcfd';txt(s,title,64,42,1150,100,31,true);
@@ -24,7 +25,7 @@ function slide(title,seconds,narration,source){
 }
 function table(s,values,y=180,h=330,size=22,widths){
  const t=s.tables.add({rows:values.length,columns:values[0].length,left:72,top:y,width:1136,height:h,values,...(widths?{columnWidths:widths}:{})});
- for(let r=0;r<values.length;r++)for(let c=0;c<values[r].length;c++){const cell=t.getCell(r,c);cell.text.style={fontFamily:'Microsoft YaHei',fontSize:`${size}pt`,bold:r===0,color:ink};cell.fill=r===0?'#e1ebf1':r%2?'#f5f8fa':'#fff';}
+ for(let r=0;r<values.length;r++)for(let c=0;c<values[r].length;c++){const cell=t.getCell(r,c);cell.text.style={typeface:'Microsoft YaHei',fontSize:`${size}pt`,bold:r===0,color:ink};cell.fill=r===0?'#e1ebf1':r%2?'#f5f8fa':'#fff';}
  tables.push(p.slides.items.length);
 }
 function box(s,t,x,y,w=260){s.shapes.add({geometry:'rect',position:{left:x,top:y,width:w,height:108},fill:'#e5eff5',line:{fill:blue,width:1}});txt(s,t,x+16,y+18,w-32,80,22,true);}
@@ -45,7 +46,7 @@ s=slide('研究问题：测试能否帮助学会获胜',40,'失效预测、真�
 txt(s,'同样的交互预算，能否更快找到有效打法？',72,195,1120,100,32,true,blue);
 table(s,[['层次','要验证的证据'],['测试','候选是否真实改变下一普通分'],['改进','减少有害动作与重复搜索'],['学习','完整比赛是否优于等成本对照']],330,260,24,[230,906]);
 s=slide('官方 Parking 复现提供方法基线',45,'每种方法一百个配置。HC失败初始化找到二十次失败，Sampling为十八次。数量差异未形成明确优势，失败初始化和多样性是更值得解释的观察。原论文跨案例的百分之五十不能直接套到单个Parking案例。','results/official_parking/summary.json; docs/official-repro.md');
-s.charts.add('bar',{position:{left:80,top:175,width:1110,height:360},categories:['Random','Sampling','HC-rnd','HC-fail','GA-rnd','GA-fail'],series:[{name:'Failures / 100',values:parking.methods.map(m=>m.failures)}],hasLegend:false,barOptions:{direction:'column',grouping:'clustered'},xAxis:{textStyle:{typeface:'Arial',fontSize:19}},yAxis:{minimumScale:0,maximumScale:25,majorUnit:5,textStyle:{typeface:'Arial',fontSize:19}},chartFill:'#fbfcfd',plotAreaFill:'#fbfcfd'});charts.push(p.slides.items.length);
+s.charts.add('bar',{position:{left:80,top:175,width:1110,height:360},categories:['Random','Sampling','HC-rnd','HC-fail','GA-rnd','GA-fail'],series:[{name:'Failures / 100',values:parking.methods.map(m=>m.failures)}],hasLegend:false,barOptions:{direction:'column',grouping:'clustered'},xAxis:{textStyle:{typeface:'Arial',fontSize:19}},yAxis:{min:0,max:25,majorUnit:5,textStyle:{typeface:'Arial',fontSize:19}},chartFill:'#fbfcfd',plotAreaFill:'#fbfcfd'});charts.push(p.slides.items.length);
 txt(s,'HC-fail / Sampling = 1.11；p = 0.875。输入多样性另作分析。',72,565,1120,65,24,true,blue);
 s=slide('已有 Pong 结果暴露三个改进点',50,'原学生已经能在三个目标上获得高胜率。原Indago辅助的最终表现不能全部归功于搜索。局部搜索在目标二有二十七次有益和四十三次有害改变，说明只预测改善事件不足以控制风险。','docs/pong-behaviour-results.md');
 table(s,[['观测','改进动机'],['574/576 次 HC 与 Sampling 同选','避免候选集中'],['目标 2：27 次有益，43 次有害','显式建模伤害'],['等成本差值区间均包含零','以学习效率检验搜索价值']],190,330,25,[590,546]);
@@ -66,7 +67,10 @@ txt(s,'本机 RTX 3080；模型与测试开局冻结；中间结果不用于调�
 s=slide('搜索结果：同时核算有益与有害',50,narrative.search,source);
 const sr=[['目标','原 Indago 有益/有害','净收益 有益/有害','反馈 有益/有害']];
 for(const t of [1,2,3])sr.push([String(t),...['indago','net','feedback'].map(m=>{const z=a.search.filter(r=>r.target===t&&r.arm===m);return z.reduce((n,r)=>n+r.beneficial,0)+' / '+z.reduce((n,r)=>n+r.harmful,0);})]);
-table(s,sr,190,300,23,[150,330,330,326]);txt(s,'每个目标合并 3 个方法种子；截断与实际成本保留在逐次记录。',72,550,1120,75,23,false,muted);
+table(s,sr,175,280,23,[150,330,330,326]);
+const diversity=[1,2,3].map(t=>{const mean=m=>{const z=a.search.filter(r=>r.target===t&&r.arm===m);return (z.reduce((v,r)=>v+r.distinct_sequences,0)/z.length).toFixed(1);};return `目标 ${t}：${mean('indago')} → ${mean('feedback')}`;}).join('；');
+txt(s,'独特动作序列均值（原 Indago → 反馈）\n'+diversity,72,480,1120,85,22,true,blue);
+txt(s,'每个目标合并 3 个方法种子；截断与实际成本保留在逐次记录。',72,580,1120,45,21,false,muted);
 s=slide('完整对局：固定总预算后的胜率',55,narrative.final,source);
 const wr=[['方法','目标 1','目标 2','目标 3']];
 wr.push(['原学生，零适应',...[1,2,3].map(t=>{const g=a.references.find(r=>r.target===t).games;return fmt(g.filter(x=>x.won).length/g.length);})]);
@@ -78,7 +82,8 @@ for(const m of ['ordinary','random','indago','net'])cr.push([names[m],...[1,2,3]
 table(s,cr,180,340,20,[300,278,278,280]);txt(s,'单位：百分点。方法种子与共同家族交叉 bootstrap，95% 区间。',72,565,1120,65,22,false,muted);
 s=slide('学习曲线以共同开局和实际成本比较',50,narrative.curves,source);
 const budgets=[0,...a.protocol.budgets];
-s.charts.add('line',{position:{left:80,top:180,width:1110,height:365},categories:budgets.map(x=>String(x/1000)),series:arms.map(m=>({name:names[m],values:budgets.map(b=>b===0?100*a.references.reduce((v,r)=>v+r.games.slice(0,20).filter(g=>g.won).length/20,0)/3:100*a.results.filter(r=>r.arm===m&&r.budget===b).reduce((v,r)=>v+r.curve_win_rate,0)/3)})),hasLegend:true,xAxis:{textStyle:{typeface:'Microsoft YaHei',fontSize:17}},yAxis:{minimumScale:0,maximumScale:100,textStyle:{typeface:'Arial',fontSize:17}},chartFill:'#fbfcfd',plotAreaFill:'#fbfcfd'});charts.push(p.slides.items.length);
+const curveRate=(m,b)=>Number((b===0?100*a.references.reduce((v,r)=>v+r.games.slice(0,20).filter(g=>g.won).length/20,0)/3:100*a.results.filter(r=>r.arm===m&&r.budget===b).reduce((v,r)=>v+r.curve_win_rate,0)/3).toFixed(6));
+s.charts.add('scatter',{position:{left:80,top:180,width:1110,height:365},series:arms.map(m=>({name:names[m],xValues:budgets.map(b=>b/1000),values:budgets.map(b=>curveRate(m,b)),marker:{symbol:'circle',size:7}})),scatterOptions:{style:'lineWithMarkers'},hasLegend:true,legend:{position:'bottom',textStyle:{typeface:'Microsoft YaHei',fontSize:21}},xAxis:{min:0,max:400,majorUnit:100,textStyle:{typeface:'Microsoft YaHei',fontSize:19}},yAxis:{min:0,max:100,majorUnit:20,textStyle:{typeface:'Arial',fontSize:19}},chartFill:'#fbfcfd',plotAreaFill:'#fbfcfd'});charts.push(p.slides.items.length);
 txt(s,'三目标平均，共同20家族；横轴为千帧。逐目标曲线见报告。',72,570,1120,65,21,false,muted);
 s=slide('证据范围与研究责任',45,'局部一分改善和完整比赛胜率分别解释。我们公开模拟测试数据和方法，不部署到实体机器人。原论文、工件、许可证、模型哈希、共享数据和AI协助均说明来源。三个目标与三个方法种子的结果不作为任意模型保证。','docs/study-responsibilities.md; docs/course-report.md');
 table(s,[['研究诚信','保留正向、负向、截断及未达标结果'],['来源与法律','引用论文和代码；ROM 不随仓库分发'],['社会与安全','仅模拟器测试，失效结果不等于现实伤害'],['复现与贡献','原始记录、源码、环境、模型哈希与署名']],180,340,24,[300,836]);

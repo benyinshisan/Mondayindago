@@ -29,7 +29,12 @@ def main():
    rs=[r for r in d['search'] if r['target']==t and r['arm']==m]
    good=sum(r['beneficial'] for r in rs);bad=sum(r['harmful'] for r in rs);censored=sum(r['censored'] for r in rs)
    lines.append(f'| {t} | {names[m]} | {good} | {bad} | {good-bad:+d} | {censored} |')
- lines+=['','表中仅计后续真实确认，不将冷启动发现重复作为新增收益。净有益数是有益减有害；截断单列。各方法独立运行成本和代理查询见 search.csv。','','### 6.4 学习过程与计算成本','','![图 2 在共同20个封存家族上的固定检查点学习曲线](../results/pong_feedback/learning-curves.png)','','曲线中的零点为原学生。三个非零点对应预先规定的预算，不用于挑选检查点。该曲线按实际已测检查点描述学习过程，不把点间插值当作首次达到某胜率的实测成本。']
+ lines+=['','表中仅计后续真实确认，不将冷启动发现重复作为新增收益。净有益数是有益减有害；截断单列。各方法独立运行成本和代理查询见 search.csv。','','| 目标 | 方法 | 独特动作序列均值 | 最大序列占比均值 | 不干预次数 |','|---|---|---:|---:|---:|']
+ for t in (1,2,3):
+  for m in ('random','indago','net','feedback'):
+   rs=[r for r in d['search'] if r['target']==t and r['arm']==m]
+   lines.append(f'| {t} | {names[m]} | {sum(r["distinct_sequences"] for r in rs)/len(rs):.1f} | {100*sum(r["largest_sequence_fraction"] for r in rs)/len(rs):.1f}% | {sum(r["abstentions"] for r in rs)} |')
+ lines+=['','多样性按实际执行的有界动作序列去重，均值以三个方法种子为单位。最大序列占比的分母仅包括干预选择，不干预单列；多样性增加本身不代表获胜能力提高。','','### 6.4 学习过程与计算成本','','![图 2 在共同20个封存家族上的固定检查点学习曲线](../results/pong_feedback/learning-curves.png)','','曲线中的零点为原学生。三个非零点对应预先规定的预算，不用于挑选检查点。该曲线按实际已测检查点描述学习过程，不把点间插值当作首次达到某胜率的实测成本。']
  timeouts=sum(r['timeouts'] for r in final)
  lines+=['',f'最终学习策略评测共{sum(r["games"] for r in final)}局，记录{timeouts}局超时。普通分、发球处罚和歧义事件均保存在逐局记录。预算检查采用每次运行的实际累计帧数，未使用额度与额外评测成本另列。']
  audit=json.loads((result/'audit.json').read_text(encoding='utf-8'))
@@ -39,6 +44,7 @@ def main():
   f"| 学习策略评测 | {audit['learned_evaluation_frames']:,} |",
   f"| 原学生参考评测 | {audit['reference_frames']:,} |",
   f"| 封存开局准备 | {audit['sealed_preparation_frames']:,} |"]
+ lines+=['','该成本表覆盖完成的正式矩阵。工程试验和首次四进程中断尝试另行保留日志；中断尝试未产生完整逐次成本，未并入此表。恢复后的主队列采用两个工作进程，矩阵末尾的任务另以独立进程并行执行，完成后由主队列识别并跳过。实验参数、输入模型和封存开局保持不变。']
  discussion='净收益目标将有害变化显式纳入代理训练，使候选选择能够直接对应配对得分差。反馈方法在此基础上增加新候选的真实标签，测试代理更新与探索的组合效果。'+assessment+'完整胜率与局部净发现分别观察：一个动作在下一分上有益，不保证其训练样本能在全部开局中产生同等提升。原学生的零预算表现提供解释学习收益的必要参照。\n\n新方法与原方法之间同时改变代理目标、集成和候选去重，本文将其作为方法扩展的整体结果。静态净收益与反馈的差异收敛到反馈及探索组合。后续若要分离不确定性和新颖性的独立作用，应增加预先冻结的单组件消融，而不是从当前组合结果逆推各组件贡献。'
  conclusion='本研究完成官方 Parking 的限定范围复现，并实现了针对 Pong 合法对手动作的配对净收益与反馈搜索。'+assessment+'实验将候选预测、真实配对、在线学习和完整对局放在统一成本记录下，使方法价值能够由可重算数据检验。后续研究可围绕更丰富的合法行为、不同冻结目标以及反馈组件的独立贡献展开。'
  text=a.template.read_text(encoding='utf-8-sig')
