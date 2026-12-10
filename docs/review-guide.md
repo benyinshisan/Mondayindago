@@ -8,7 +8,7 @@
 
 ## 零、预扫发现的 2 处「文档 vs 代码」真实偏差（Review 必查）
 
-在人工对照源码与 [`docs/bigym2-empirical-findings.md`](bigym2-empirical-findings.md) 时，已提前发现以下两处关键不一致，**必须在 CP2 / CP3 亲自核对并在写 PPT / 论文前修正**：
+在人工对照源码与 [`docs/bigym2-empirical-findings.md`](bigym2-empirical-findings.md) 时曾发现以下两处不一致；**经 2026-12-10 复核，PR #18 已在 `docs/bigym2-empirical-findings.md`（L60、L74、L101）完成修正**，与当前源码一致（CP2 / CP3 答辩时仍建议重点留意）：
 
 1. **`risk_margin` 公式偏差**
    - 文档 [`docs/bigym2-empirical-findings.md` L56](bigym2-empirical-findings.md#L56) 写的是 `risk_margin = min(margin_L, margin_R)`；
@@ -29,11 +29,11 @@
 
 | 检查点 | 主题 | 对应 Pre 板块 | 核心文件 | 状态 |
 |---|---|---|---|---|
-| **CP1** | Parking 合规基线与 `filter=30/50` 审计 | 前半场 Slide 4–6（4.5 min） | `analyze_official_parking.py`、`audit_parking_filter30.py` | [ ] 待 Review |
-| **CP2** | BiGym 2.0 物理封装、6D 配置注入与三级安全定义 | 转场 Slide 7 | `spaces.py`、`wrapper.py` | [ ] 待 Review |
-| **CP3** | 核心算法：Saliency 钉死根因 + 两处改进实现 | 方法亮点 Slide 8 | `search.py`、`surrogate.py` | [ ] 待 Review |
-| **CP4** | Phase 2 白盒 PPO 训练与数据真实性抽查 | 实验结果 Slide 9–10 | `rl_env.py`、`table_main.md` | [ ] 待 Review |
-| **CP5** | Phase 3 黑盒红队、图表与分屏翻车视频验收 | 高潮演示 Slide 11–12 | `run_phase3_pick_box.py`、`table_phase3.md` | [ ] 待 Review |
+| **CP1** | Parking 合规基线与 `filter=30/50` 审计 | 前半场 Slide 4–6（4.5 min） | `analyze_official_parking.py`、`audit_parking_filter30.py` | [x] 数字/代码已核对（2026-12-10）；口头演练待确认 |
+| **CP2** | BiGym 2.0 物理封装、6D 配置注入与三级安全定义 | 转场 Slide 7 | `spaces.py`、`wrapper.py` | [x] 数字/代码已核对（2026-12-10）；口头演练待确认 |
+| **CP3** | 核心算法：Saliency 钉死根因 + 两处改进实现 | 方法亮点 Slide 8 | `search.py`、`surrogate.py` | [x] 数字/代码已核对（2026-12-10）；口头演练待确认 |
+| **CP4** | Phase 2 白盒 PPO 训练与数据真实性抽查 | 实验结果 Slide 9–10 | `rl_env.py`、`table_main.md` | [x] 数字/代码已核对（2026-12-10）；口头演练待确认 |
+| **CP5** | Phase 3 黑盒红队、图表与分屏翻车视频验收 | 高潮演示 Slide 11–12 | `run_phase3_pick_box.py`、`table_phase3.md` | [x] 数字/代码已核对（2026-12-10）；口头演练待确认 |
 
 ---
 
