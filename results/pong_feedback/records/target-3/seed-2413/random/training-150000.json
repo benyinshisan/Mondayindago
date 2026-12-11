@@ -1,0 +1,99 @@
+{
+  "arm": "random",
+  "budget": 150000,
+  "episodes": 10,
+  "fitting_seconds": 0.0,
+  "history": [
+    {
+      "frames": 9928,
+      "score": [
+        9,
+        21
+      ],
+      "steps": 2470,
+      "updates": 23
+    },
+    {
+      "frames": 20790,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 5174,
+      "updates": 65
+    },
+    {
+      "frames": 35696,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 8889,
+      "updates": 123
+    },
+    {
+      "frames": 45051,
+      "score": [
+        8,
+        21
+      ],
+      "steps": 11216,
+      "updates": 160
+    },
+    {
+      "frames": 57457,
+      "score": [
+        16,
+        21
+      ],
+      "steps": 14306,
+      "updates": 208
+    },
+    {
+      "frames": 68561,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 17070,
+      "updates": 251
+    },
+    {
+      "frames": 77980,
+      "score": [
+        9,
+        21
+      ],
+      "steps": 19413,
+      "updates": 288
+    },
+    {
+      "frames": 89399,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 22256,
+      "updates": 332
+    },
+    {
+      "frames": 98057,
+      "score": [
+        8,
+        21
+      ],
+      "steps": 24409,
+      "updates": 366
+    }
+  ],
+  "phase_training_seconds": 110.06484379991889,
+  "query_seconds": 0.0005187999922782183,
+  "search_frames": 46180,
+  "seed": 2413,
+  "sha256": "35ed8cc93ffc40d19af2a86e816249aa785d086eb0c67da02397472b1dd4a86d",
+  "steps": 25837,
+  "target": 3,
+  "total_frames": 149997,
+  "training_frames": 103817,
+  "updates": 388
+}

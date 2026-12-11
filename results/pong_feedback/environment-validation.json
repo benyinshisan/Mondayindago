@@ -1,0 +1,18 @@
+{
+  "python": "3.12.16 | packaged by conda-forge | (main, Oct 26 2026, 11:29:01) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "torch": "2.4.1+cu121",
+  "cuda_runtime": "12.1",
+  "cudnn": 90100,
+  "numpy": "2.5.4",
+  "gymnasium": "1.0.0",
+  "ale_py": "0.10.1",
+  "pettingzoo": "1.28.0",
+  "opencv": "5.0.0",
+  "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "driver": "596.21",
+  "training_source_sha256": "5aecd3966345777e62c70f4d51e0028e022722bc57811535d166389547f54e2a",
+  "method_source_sha256": "bdcf82279d16ff2eef73313b6e6401f8dc37f0f7c088e6b82a4ea548c5bf5e26",
+  "frozen_commit": "ca88186",
+  "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3"
+}

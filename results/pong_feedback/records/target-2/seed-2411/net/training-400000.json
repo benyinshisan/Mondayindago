@@ -1,0 +1,252 @@
+{
+  "arm": "net",
+  "budget": 400000,
+  "episodes": 27,
+  "fitting_seconds": 0.929453199962154,
+  "history": [
+    {
+      "frames": 12035,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 2997,
+      "updates": 31
+    },
+    {
+      "frames": 25678,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 6396,
+      "updates": 84
+    },
+    {
+      "frames": 36344,
+      "score": [
+        10,
+        21
+      ],
+      "steps": 9051,
+      "updates": 126
+    },
+    {
+      "frames": 47963,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 11944,
+      "updates": 171
+    },
+    {
+      "frames": 61230,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 15249,
+      "updates": 223
+    },
+    {
+      "frames": 74413,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 18533,
+      "updates": 274
+    },
+    {
+      "frames": 88383,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 22014,
+      "updates": 328
+    },
+    {
+      "frames": 101728,
+      "score": [
+        21,
+        20
+      ],
+      "steps": 25339,
+      "updates": 380
+    },
+    {
+      "frames": 110767,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 27587,
+      "updates": 416
+    },
+    {
+      "frames": 123286,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 30705,
+      "updates": 464
+    },
+    {
+      "frames": 135375,
+      "score": [
+        16,
+        21
+      ],
+      "steps": 33716,
+      "updates": 511
+    },
+    {
+      "frames": 145892,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 36334,
+      "updates": 552
+    },
+    {
+      "frames": 157182,
+      "score": [
+        14,
+        21
+      ],
+      "steps": 39145,
+      "updates": 596
+    },
+    {
+      "frames": 172920,
+      "score": [
+        21,
+        16
+      ],
+      "steps": 43068,
+      "updates": 657
+    },
+    {
+      "frames": 185194,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 46125,
+      "updates": 705
+    },
+    {
+      "frames": 196752,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 49003,
+      "updates": 750
+    },
+    {
+      "frames": 210134,
+      "score": [
+        21,
+        16
+      ],
+      "steps": 52337,
+      "updates": 802
+    },
+    {
+      "frames": 223372,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 55635,
+      "updates": 854
+    },
+    {
+      "frames": 234647,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 58442,
+      "updates": 898
+    },
+    {
+      "frames": 244268,
+      "score": [
+        10,
+        21
+      ],
+      "steps": 60836,
+      "updates": 935
+    },
+    {
+      "frames": 253231,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 63065,
+      "updates": 970
+    },
+    {
+      "frames": 267003,
+      "score": [
+        21,
+        19
+      ],
+      "steps": 66496,
+      "updates": 1024
+    },
+    {
+      "frames": 279874,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 69702,
+      "updates": 1074
+    },
+    {
+      "frames": 290268,
+      "score": [
+        21,
+        9
+      ],
+      "steps": 72289,
+      "updates": 1114
+    },
+    {
+      "frames": 302043,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 75221,
+      "updates": 1160
+    },
+    {
+      "frames": 314861,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 78414,
+      "updates": 1210
+    }
+  ],
+  "phase_training_seconds": 90.73672809987329,
+  "query_seconds": 0.04736979934386909,
+  "search_frames": 74104,
+  "seed": 2411,
+  "sha256": "2fe021e64bdf2dbc5ef8b8e25afb40927916a369478d165333d9e92c83b02cb0",
+  "steps": 81160,
+  "target": 2,
+  "total_frames": 399997,
+  "training_frames": 325893,
+  "updates": 1253
+}

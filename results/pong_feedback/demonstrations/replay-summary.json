@@ -1,0 +1,41 @@
+{
+  "author": "陈博文 2260031814",
+  "selection": "First feedback confirmation for each observed outcome, lexicographic target / method seed / family order",
+  "scope": "Post-study illustrations only; no training, model selection, or new held-out games",
+  "cases": [
+    {
+      "outcome": "harmful",
+      "target": 1,
+      "method_seed": 2411,
+      "family": "fb-1-2411-22100024",
+      "macro": {
+        "direction": 2,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 2
+      },
+      "source_record": "target-1/seed-2411/feedback/search.json",
+      "source_sha256": "3b64e505381e09ce38179bd5da46ba50bac73e690f6c2a984a5c41223cc6df9b",
+      "extra_illustration_frames": 720,
+      "matched_original_fields": true
+    },
+    {
+      "outcome": "beneficial",
+      "target": 1,
+      "method_seed": 2411,
+      "family": "fb-1-2411-22100025",
+      "macro": {
+        "direction": 2,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 1
+      },
+      "source_record": "target-1/seed-2411/feedback/search.json",
+      "source_sha256": "3b64e505381e09ce38179bd5da46ba50bac73e690f6c2a984a5c41223cc6df9b",
+      "extra_illustration_frames": 824,
+      "matched_original_fields": true
+    }
+  ],
+  "missing_outcomes": [],
+  "extra_simulator_frames": 1544
+}

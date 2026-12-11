@@ -1,0 +1,7 @@
+2026-12-10 21:11:15 All nine logical jobs have completed records; applying guarded duplicate-queue adoption.
+2026-12-10 21:11:17 
+2026-12-10 21:11:17 Move-Item: C:\Users\22261\Documents\ChatGPT\MIAE01\tmp\adopt_completed_feedback_jobs.ps1:50
+Line |
+  50 |          Move-Item -LiteralPath $Item.destination -Destination $Saved
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | The process cannot access the file because it is being used by another process.

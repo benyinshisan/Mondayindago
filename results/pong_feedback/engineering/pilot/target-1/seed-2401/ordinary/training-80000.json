@@ -1,0 +1,81 @@
+{
+  "arm": "ordinary",
+  "budget": 80000,
+  "episodes": 8,
+  "fitting_seconds": 0.0,
+  "history": [
+    {
+      "frames": 10377,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 2583,
+      "updates": 25
+    },
+    {
+      "frames": 22354,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 5566,
+      "updates": 71
+    },
+    {
+      "frames": 33380,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 8311,
+      "updates": 114
+    },
+    {
+      "frames": 45726,
+      "score": [
+        21,
+        20
+      ],
+      "steps": 11386,
+      "updates": 162
+    },
+    {
+      "frames": 52286,
+      "score": [
+        5,
+        21
+      ],
+      "steps": 13014,
+      "updates": 188
+    },
+    {
+      "frames": 61512,
+      "score": [
+        7,
+        21
+      ],
+      "steps": 15309,
+      "updates": 224
+    },
+    {
+      "frames": 73566,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 18311,
+      "updates": 271
+    }
+  ],
+  "phase_training_seconds": 32.0429817000404,
+  "query_seconds": 0.0,
+  "search_frames": 0,
+  "seed": 2401,
+  "sha256": "73fb4f83814575b33591e2c46ae7dab4ce379993ab1557853a6c778f441a65a0",
+  "steps": 19908,
+  "target": 1,
+  "total_frames": 80002,
+  "training_frames": 80002,
+  "updates": 296
+}

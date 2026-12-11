@@ -1,0 +1,33 @@
+{
+  "author": "陈博文 2260031814",
+  "scope": "Incidental queue repetition, stopped only after all nine unique jobs completed; no additional independent study samples",
+  "target": 2,
+  "method_seed": 2413,
+  "checkpoints": [
+    {
+      "checkpoint": "selector-150000.pt",
+      "same_sha256": true,
+      "same_options_and_steps": true,
+      "all_network_tensors_equal": true
+    },
+    {
+      "checkpoint": "selector-275000.pt",
+      "same_sha256": true,
+      "same_options_and_steps": true,
+      "all_network_tensors_equal": true
+    }
+  ],
+  "evaluations": [
+    {
+      "checkpoint": "evaluation-150000.json",
+      "games": 20,
+      "matches_complete_record": true,
+      "frames": 226945
+    }
+  ],
+  "cold_rows_and_frames_match": true,
+  "online_rows": 490,
+  "online_prefix_matches": true,
+  "known_minimum_simulator_frames": 547448,
+  "cost_scope": "Lower bound from saved cold, training, and completed evaluations. In-flight evaluation at cancellation is not fully recorded."
+}

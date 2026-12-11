@@ -1,0 +1,44 @@
+{
+  "config": {
+    "budgets": [
+      150000,
+      275000,
+      400000
+    ],
+    "cold_families": 24,
+    "cold_per_family": 3,
+    "confirmations": 24,
+    "intermediate_games": 20,
+    "opening_start": 22000000,
+    "out": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-formal-20261210",
+    "per_round": 8,
+    "pilot_evidence": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\local-validation\\feedback-pilot",
+    "seeds": [
+      2411,
+      2412,
+      2413
+    ],
+    "source_commit": "ca88186",
+    "targets": [
+      1,
+      2,
+      3
+    ],
+    "test_games": 50,
+    "test_start": 28000000,
+    "upstream": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\delivery-dqn",
+    "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3",
+    "weights": "C:\\Users\\22261\\Documents\\ChatGPT\\MIAE01\\private-weights\\pong-5m"
+  },
+  "cuda": "12.1",
+  "gpu": "NVIDIA GeForce RTX 3080 Laptop GPU",
+  "platform": "Windows-11-10.0.22631-SP0",
+  "python": "3.12.16",
+  "torch": "2.4.1+cu121",
+  "weights": {
+    "agent-29102.pt": "3ca8af80f325e03b9d688014cc95ae246cb1e317f5a67a7a94c61bef254666e0",
+    "agent-pong-5m-seed1.pt": "924f554ab4a130a80496926ac95e5e8750649df1be01ab3e2c701cb962d76bf2",
+    "agent-pong-5m-seed2.pt": "b0f661acce47cb89d1a77097d4de2d81f7878df209bf5f7f043475789dbeeae1",
+    "agent-pong-5m-seed3.pt": "e5a2825ce2455328e6c37c434a15ed34dc4921bbe8cdfd536c50e0a6ba887632"
+  }
+}

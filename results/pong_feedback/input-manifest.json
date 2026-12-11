@@ -1,0 +1,35 @@
+{
+  "author": "陈博文 2260031814",
+  "source": "小组提供的周六权重文件归档；原文件保持字节不变",
+  "upstream_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3",
+  "files": [
+    {
+      "name": "agent-29102.pt",
+      "bytes": 27346,
+      "sha256": "3ca8af80f325e03b9d688014cc95ae246cb1e317f5a67a7a94c61bef254666e0"
+    },
+    {
+      "name": "agent-pong-5m-seed1.pt",
+      "bytes": 27006150,
+      "sha256": "924f554ab4a130a80496926ac95e5e8750649df1be01ab3e2c701cb962d76bf2"
+    },
+    {
+      "name": "agent-pong-5m-seed2.pt",
+      "bytes": 27006150,
+      "sha256": "b0f661acce47cb89d1a77097d4de2d81f7878df209bf5f7f043475789dbeeae1"
+    },
+    {
+      "name": "agent-pong-5m-seed3.pt",
+      "bytes": 27006150,
+      "sha256": "e5a2825ce2455328e6c37c434a15ed34dc4921bbe8cdfd536c50e0a6ba887632"
+    }
+  ],
+  "contains_rom": false,
+  "archive": "pong-feedback-inputs-20261210.zip",
+  "archive_bytes": 74986512,
+  "archive_sha256": "0eb1902bf8f015a2a32293715951a2f3c9766b80ee9208024ffa18752351b664",
+  "release_url": "https://github.com/can-can-need-json/Mondayindago/releases/tag/pong-feedback-inputs-20261210",
+  "download_url": "https://github.com/can-can-need-json/Mondayindago/releases/download/pong-feedback-inputs-20261210/pong-feedback-inputs-20261210.zip",
+  "github_asset_id": 859916263,
+  "upload_verification": "GitHub asset SHA-256 matches local archive"
+}

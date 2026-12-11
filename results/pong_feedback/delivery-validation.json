@@ -1,0 +1,77 @@
+{
+  "author": "陈博文 2260031814",
+  "date": "2026-12-10",
+  "status": "passed",
+  "formal_raw_files": 646,
+  "formal_raw_bytes": 21263322,
+  "report_pages": 11,
+  "checklist_pages": 1,
+  "presentation_slides": 17,
+  "main_slides": 14,
+  "speaker_plan_seconds": 660,
+  "native_tables": 10,
+  "native_charts": 2,
+  "chart_values_and_win_table_match_source": true,
+  "visual_review": "All 11 report pages, the 1-page checklist, and all 17 rendered slides inspected. Four slides revised; the other 13 rendered files remained byte-identical.",
+  "scope": "Portable package/font/layout/native-chart validation and rendered visual review; classroom PowerPoint opening and projector testing remain team tasks.",
+  "checks": [
+    "raw records SHA256 and sizes",
+    "135 selector model hashes",
+    "1512 paired-label contracts",
+    "28666 online action/reward/counter contracts",
+    "4050 learned and 150 reference game contracts",
+    "PPTX chart caches and embedded workbooks",
+    "chart values and final-win table against source summary",
+    "PDF counts and author",
+    "all-page visual review"
+  ],
+  "manual_remaining": [
+    "two timed rehearsals",
+    "three-member presentation and Q&A roles",
+    "classroom device and projector check",
+    "24-hour submission freeze and full team read-through",
+    "actual course-platform submission"
+  ],
+  "files": [
+    {
+      "path": "docs/course-report.md",
+      "bytes": 31059,
+      "sha256": "371a1424196e323a51e3af561e8028e84db149c7f76764104ff43e966184588a"
+    },
+    {
+      "path": "docs/deliverables/indago-reproduction-paper.pdf",
+      "bytes": 568680,
+      "sha256": "40e607c4f58c007f14299370b459ee1afee884cff78397d974a2fa2ae001c972"
+    },
+    {
+      "path": "docs/course-report-checklist.md",
+      "bytes": 1395,
+      "sha256": "610c41690eb066c2e6723724315b10264d2768c170b53fc762f6fc047d7c41fd"
+    },
+    {
+      "path": "docs/deliverables/indago-reproduction-checklist.pdf",
+      "bytes": 102705,
+      "sha256": "a673979072e04479d5f9b272f3dac68fabeaecda2178b1e5a1ed6ad53558acf5"
+    },
+    {
+      "path": "docs/references.bib",
+      "bytes": 1743,
+      "sha256": "abfeec994ee70c594d8d0aef8aa95f85c58ddba91d4aba7c0017fff54b2af41b"
+    },
+    {
+      "path": "slides/Monday-Indago-feedback-presentation.pptx",
+      "bytes": 85239,
+      "sha256": "5cf49a1b700e180e677646bb45bd69ebf57f4a832120be57b1786625597ffac3"
+    },
+    {
+      "path": "slides/Monday-Indago-feedback-presentation.pdf",
+      "bytes": 279532,
+      "sha256": "484067f394fe5856b7130b69abb9ddd47cb53227f3a6b827563d0c47f18a579f"
+    },
+    {
+      "path": "slides/feedback-speaker-notes.md",
+      "bytes": 9279,
+      "sha256": "337ddd5e13128f977c6b7bf62eb8c367b6a4b7ac1c4470681c0a7417dc21e623"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+Beginning isolated cold phase target=1 seed=2413
+{"target": 1, "seed": 2413, "status": "cold phase completed", "frames": 45448, "rows": 72, "wall_seconds": 80.240133699961}
+Beginning isolated cold phase target=2 seed=2411
+{"target": 2, "seed": 2411, "status": "cold phase completed", "frames": 48220, "rows": 72, "wall_seconds": 83.21247639996}

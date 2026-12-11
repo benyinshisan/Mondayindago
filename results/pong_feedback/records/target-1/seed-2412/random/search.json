@@ -1,0 +1,1542 @@
+{
+  "cold_frames": 45328,
+  "rows": [
+    {
+      "base": {
+        "end_obs_sha256": "cacd45383536ece930ecc5c04b4a06cb5b581f9a3e2a9b107295e8bba191ac83",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8015872836112976,
+        0.7286972999572754,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101024",
+      "fork_fingerprint": "1d195958625540bbee621786399ade9bde94cbcf0625a0c8c6398ad22fa150ef",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "b0098a6a7eb551e84b36844100f869c7f786a681d18d59debfe5d57105ac9d90",
+        "frames": 424,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "2de81a360604eb7463bc990c941e3852311cc0d98790c0dfb5bfd68c95f5ca43",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.8333333134651184,
+        0.8686314821243286,
+        0.46194490790367126,
+        1.0,
+        0.02380952425301075,
+        -0.0793650820851326
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101025",
+      "fork_fingerprint": "4c34dea8a0768bded7e8435c8702cf245dab81eb0abdaf9e47d8a6bf1f272648",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "2de81a360604eb7463bc990c941e3852311cc0d98790c0dfb5bfd68c95f5ca43",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 4
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3117374a99899d3a5d4cf079af2c45007695ffe36900203c01cc4a734ecda0ad",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.920634925365448,
+        0.9682539701461792,
+        0.41757091879844666,
+        1.0,
+        0.0357142873108387,
+        -0.007936508394777775
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101026",
+      "fork_fingerprint": "3985d77aa77731048a7f9e7c1d8c6951a1e41e13a568595a82bb868f8e51e3b8",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "bd3654ca97ade7c4e3c33a5f2879adbc24280d0028848fd53c60f94789378aa6",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3cfe61269a012861b50ca9ac7a4464a3efe9a7bc934cd854543c28d5fc08c614",
+        "frames": 372,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8571428656578064,
+        0.7662891149520874,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        -0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101027",
+      "fork_fingerprint": "c6d3af932490ec166c305ee538f663f3361191820426950389211ace5ffec3e6",
+      "improved": true,
+      "intervention": {
+        "end_obs_sha256": "4df5cdf782a37e6a5cbe58c62e959c210b3b500a8c9d2d3438a23c71d505c054",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "hold",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "hold",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "922802de83e8d04e3c9131234fa05f00a1d773e7aa27287d4cadf036a95dfb6d",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.89682537317276,
+        0.9615489840507507,
+        0.46194490790367126,
+        1.0,
+        0.02380952425301075,
+        -0.0476190485060215
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101028",
+      "fork_fingerprint": "7848ee857b87a395ad550ea7c45af7357ef958ed6a4f8110c8b268b99ecdea96",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "922802de83e8d04e3c9131234fa05f00a1d773e7aa27287d4cadf036a95dfb6d",
+        "frames": 308,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "blocked",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3cfe61269a012861b50ca9ac7a4464a3efe9a7bc934cd854543c28d5fc08c614",
+        "frames": 372,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8571428656578064,
+        0.7662891149520874,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        -0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101029",
+      "fork_fingerprint": "64f97759fba7b2489b1da3dfefb30b277517968c9c0740714b06502aad3ec203",
+      "improved": true,
+      "intervention": {
+        "end_obs_sha256": "bbf1c1453724b65632db0b01ebdc848d438c0649aa1844e4607d83286f39f1e6",
+        "frames": 372,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "constant",
+        "period": 1
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "constant",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "6f385354c7c6ab1c91263b71ccb4f2f35fe6042403c8dc6c0d6e342ac8418bb8",
+        "frames": 248,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.8730158805847168,
+        0.8932732343673706,
+        0.9841269850730896,
+        1.0,
+        0.02777777798473835,
+        0.05820105969905853
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101030",
+      "fork_fingerprint": "2604da58e92b366d9c2dfea8948202389ce2dba03f7c04d83b431db904acf822",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "41fb1e59995a52e03b3bd4f934f5ebe4e697dda33d85ce4d6e7ea26e45f02479",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 4,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "3b07f9e80ead1580d2acdf86be0e590a8cbe484cc36de1620c88d700964c9921",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          5,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1587301641702652,
+        0.08994708955287933,
+        0.043234683573246,
+        0.6080471277236938,
+        1.0,
+        0.02777777798473835,
+        0.026455026119947433
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101031",
+      "fork_fingerprint": "17e165b0d752ce91e3d631bd40937ed389518f430c5cf5c64f7ca6b950fc6bc5",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "a781c7bacb1d764420698753514bfa0fac50762acc6ea3af65ee3498d8d05a5d",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          5,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 0,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 4
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "b904edf63eb596d6dea921288ed9cf543962135e43512f9d6fd63bfd76189c4d",
+        "frames": 136,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.8809523582458496,
+        0.7662891149520874,
+        0.576245903968811,
+        1.0,
+        0.02380952425301075,
+        0.0
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101032",
+      "fork_fingerprint": "e9998e80911dd6eb951aa347749d0ee0fcf1ad60b8cb6a6210d2874af2c876b9",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "d1541a2c2a49d769cdfbc26f8dc75aaa9e5e3a61b70d3fb40ad11f4b73ac97c8",
+        "frames": 252,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 4
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "ec16a40df1856890b1ca2cebeb5a1728c954b6117080703dbd447f2aaf70cf77",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.976190447807312,
+        0.9682539701461792,
+        0.5824781656265259,
+        1.0,
+        0.02976190485060215,
+        0.0555555559694767
+      ],
+      "degraded": true,
+      "eligible": true,
+      "family": "fb-1-2412-22101033",
+      "fork_fingerprint": "fbeee30cd0fddcaf8eda0c6ee23cc407c7754fcb47cb363d7cdc6924e7443b1f",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "2cdf741cf655fcbfa2b820702d7994bba82346a00020ac74654128fac0fbde55",
+        "frames": 192,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 4
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 4
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "601f6f1bb4709ea9cea1b399d3fc9dfe48bfc71a1d121f89409d2922ecfd0859",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.920634925365448,
+        0.9682539701461792,
+        0.3794577419757843,
+        1.0,
+        0.0357142873108387,
+        -0.007936508394777775
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101034",
+      "fork_fingerprint": "7f251b7408a20b6cad8a73d7ad13db0d01a7759a81716fb13551d36c8f7b6d30",
+      "improved": true,
+      "intervention": {
+        "end_obs_sha256": "84e2216f94009d310201be7b7c8892df76c986ade384031c0100d537da3b7b35",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 4,
+          "kind": "alternating",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "01cd7ad0d4a3d09b21908bc847774343f3a1ca9f85d0e9e804485bccef36b87f",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1488095223903656,
+        0.841269850730896,
+        0.7286972999572754,
+        0.5952380895614624,
+        1.0,
+        0.0416666679084301,
+        0.0
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101035",
+      "fork_fingerprint": "5cc8eb7c695e90b9641d3052ebbf952916e95b1b5e8f46a569491916ff64208d",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "3c868faa80ea43d53fa6b4abf2e48d866305b0654534d576b139bcf5e21443c3",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "constant",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "constant",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "049500db51185eda24d6ac001afc368e5140795f8949af1d70bbc760a7796c57",
+        "frames": 348,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.9841269850730896,
+        0.9795127511024475,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        0.0
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101036",
+      "fork_fingerprint": "ec405e51fc3c088810d1f89b81f58838f6efe75ac777c15a8b582ee12be45c57",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "049500db51185eda24d6ac001afc368e5140795f8949af1d70bbc760a7796c57",
+        "frames": 348,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 1
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 4,
+          "kind": "alternating",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "14c7443a7cd81ab98d8a3b1ec88a65fb6c0e82708ab96b28be7a647b306ef4a5",
+        "frames": 364,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.89682537317276,
+        0.9615489840507507,
+        0.9841269850730896,
+        1.0,
+        0.02380952425301075,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101037",
+      "fork_fingerprint": "57fcbb7c50a66530a6ddfcb048340f45c544bb4140ecc5dac1cbac68202eef9b",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "a4ee48a6032052cafb711dba3594c37e3f8f339cb0228d48cfe0ae89ee95e34f",
+        "frames": 180,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 8,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 8,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "628091a3d18fd74f7d2dc38fbec95fb67eade5ffac0d909f27af587254a05d98",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.8015872836112976,
+        0.7286972999572754,
+        0.9841269850730896,
+        1.0,
+        0.02777777798473835,
+        -0.050264548510313034
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101038",
+      "fork_fingerprint": "487837e590860c9708702817b237d6b5a1dd45aaf6040b7b622e0fb3fc09896c",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "23d6f05d60a7f9ddda0eb486d05f1d817a784221ff24509ee3ce1fda42ec807e",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "cacd45383536ece930ecc5c04b4a06cb5b581f9a3e2a9b107295e8bba191ac83",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8015872836112976,
+        0.7286972999572754,
+        0.4365079402923584,
+        1.0,
+        0.02976190485060215,
+        -0.0555555559694767
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101039",
+      "fork_fingerprint": "da643cb416efc747b92cde73bb19857dfcefae3cb4ccddabf6e145114a4e762d",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "528e3478c08832271d9272f7d4657215db0ad7033375fd09272a666df05b61cc",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 1,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "6dc5fa298689134fbc401d9468ca0e20ff5aee462d2d00487a4ea523d3f561c7",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8730158805847168,
+        0.6652052402496338,
+        0.1760978102684021,
+        1.0,
+        0.02976190485060215,
+        0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101040",
+      "fork_fingerprint": "ebb31a1cb402fb7b5d88e1ec8ec4c7b0ee9b5fb9e010c2221b230551263bb5b6",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "33e7f1716a494e5ced9ea567c61a25473c32ae99b4d3e657883004dec01f8d5c",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "blocked",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "b074ae4e1c294bc52d9a5baead3d417ddecb97fbb10fae80e48a045aa1cbf32a",
+        "frames": 376,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.8253968358039856,
+        0.7662891149520874,
+        0.741214394569397,
+        1.0,
+        0.02380952425301075,
+        -0.0396825410425663
+      ],
+      "degraded": true,
+      "eligible": true,
+      "family": "fb-1-2412-22101041",
+      "fork_fingerprint": "c4e504fc99643750095ce9e0db05db8bc5da2d9eee343aa4cca8a037e1248e0f",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "d59accc77a4710b65d75fe8de4c5d50d0e38bb9c396372afd523def6cf7affae",
+        "frames": 256,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 4,
+        "kind": "constant",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 4,
+          "kind": "constant",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "feb7f19c806f38854e2538193030b2ae5e90de8b814c65e245efab904a0fc8fc",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8571428656578064,
+        0.7662891149520874,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        -0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101042",
+      "fork_fingerprint": "cf64f5c6113ac4920b225edebde8e2ca72ad6f1ac1b6b8e01b819d67c66efbd3",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "feb7f19c806f38854e2538193030b2ae5e90de8b814c65e245efab904a0fc8fc",
+        "frames": 252,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          2,
+          0
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 4,
+        "kind": "alternating",
+        "period": 2
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 4,
+          "kind": "alternating",
+          "period": 2
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "9ee966c05acd3dc579cf8f3e3c0b7e3ccdfced0a0e2bb1853438f8b463b4fbd3",
+        "frames": 128,
+        "next_point": "right",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.920634925365448,
+        0.9682539701461792,
+        0.3794577419757843,
+        1.0,
+        0.0357142873108387,
+        -0.007936508394777775
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101043",
+      "fork_fingerprint": "2b28b4d21f098ef1083aae9376ee5ac1278efdc141755c397251fb84742fe846",
+      "improved": true,
+      "intervention": {
+        "end_obs_sha256": "2e9bac067663b945f9df5aaa6a2714b28afdbf6b525fa7044452b6854d3e620d",
+        "frames": 68,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "blocked",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "blocked",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "88d8c87fe7ced8a9e1c58aa4e786f5ae91e5189c94b56d566e6f7487a9a318d4",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.190476194024086,
+        0.817460298538208,
+        0.6652052402496338,
+        0.9841269850730896,
+        1.0,
+        0.0535714291036129,
+        0.0
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101044",
+      "fork_fingerprint": "ace9600ba64057fe818f2362ed1e00786fe0c52da374a7328f24c027606867dd",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "6027c2e972a57f29bb1c93d4c32c82dff49626e82c5eb15fc33df75ab96ff1b8",
+        "frames": 64,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "hold",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "hold",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "5a72f1a963b943a1b613a747971a79fa5dbd118a52825d8775e00028a18d02dc",
+        "frames": 376,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1428571492433548,
+        0.8253968358039856,
+        0.7662891149520874,
+        0.576245903968811,
+        1.0,
+        0.02380952425301075,
+        -0.0396825410425663
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101045",
+      "fork_fingerprint": "a661856f457f90e9ce7eb9a8a5985a93f7b7df251573c0bfb5d6d5be56f3e59d",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "e47aca651e32c3207c54450195aef785b450a99b3b1b7f03fa7c889c861ae0df",
+        "frames": 376,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          1
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 2,
+        "duration": 16,
+        "kind": "hold",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 2,
+          "duration": 16,
+          "kind": "hold",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "f16866255823eb06a7f3e45d4d3b7ed00d4ac8fc6ce4e5b8c9f7bbcfbf6701d9",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1607142835855484,
+        0.8571428656578064,
+        0.7662891149520874,
+        0.9761248826980591,
+        1.0,
+        0.02976190485060215,
+        -0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101046",
+      "fork_fingerprint": "a440875020ee4e1b06b01c8f6f2172e6d4d002e0ba2bebbc5df4399c8155a39f",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "ae53f4155404a5a055f9048f9e0355f00efd7fb018ec683b635c5efba43f62d9",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          1,
+          2
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 16,
+        "kind": "constant",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 16,
+          "kind": "constant",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    },
+    {
+      "base": {
+        "end_obs_sha256": "db33891ee14354adb3c75f8f5102a2abcf6b245d0cdc2170f158a858b97dfdd7",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          4
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "context": [
+        0.1547619104385376,
+        0.8253968358039856,
+        0.8556814193725586,
+        0.9841269850730896,
+        1.0,
+        0.02976190485060215,
+        0.0317460335791111
+      ],
+      "degraded": false,
+      "eligible": true,
+      "family": "fb-1-2412-22101047",
+      "fork_fingerprint": "c6083b8a3d67712e09ba6cf5bbd7f16ecac5b3be64eec89ecd6e708e00b0fdd5",
+      "improved": false,
+      "intervention": {
+        "end_obs_sha256": "64bf9f82dcf03662c6339a6096ef46a90a3191bfa610a68e53b6376979e8343f",
+        "frames": 132,
+        "next_point": "left",
+        "penalties_right_left": [
+          0,
+          0
+        ],
+        "score": [
+          0,
+          4
+        ],
+        "status": "normal_point",
+        "trace": []
+      },
+      "macro": {
+        "direction": 3,
+        "duration": 8,
+        "kind": "alternating",
+        "period": 1
+      },
+      "phase": 2,
+      "selection": {
+        "gradient_queries": 0,
+        "macro": {
+          "direction": 3,
+          "duration": 8,
+          "kind": "alternating",
+          "period": 1
+        },
+        "predicted_improvement": null,
+        "queries": 0
+      }
+    }
+  ],
+  "search_frames": 68156
+}

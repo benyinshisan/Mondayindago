@@ -1,0 +1,36 @@
+{
+  "arm": "feedback",
+  "budget": 40000,
+  "episodes": 3,
+  "fitting_seconds": 1.0744496000697836,
+  "history": [
+    {
+      "frames": 11527,
+      "score": [
+        16,
+        21
+      ],
+      "steps": 2870,
+      "updates": 29
+    },
+    {
+      "frames": 23675,
+      "score": [
+        21,
+        20
+      ],
+      "steps": 5895,
+      "updates": 77
+    }
+  ],
+  "phase_training_seconds": 21.562409000005573,
+  "query_seconds": 0.0033460999839007854,
+  "search_frames": 12708,
+  "seed": 2401,
+  "sha256": "8a911a1e5a22715981b1e17687cc20e7430447e5f4b4c7974c5e70feb1e5e57b",
+  "steps": 6788,
+  "target": 1,
+  "total_frames": 40003,
+  "training_frames": 27295,
+  "updates": 91
+}

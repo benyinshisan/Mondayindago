@@ -1,0 +1,15 @@
+target=1 seed=2401 arm=ordinary budget=40000 wins=2/2
+target=1 seed=2401 arm=ordinary budget=80000 wins=1/2
+target=1 seed=2401 arm=ordinary budget=120000 wins=3/4
+target=1 seed=2401 arm=random budget=40000 wins=2/2
+target=1 seed=2401 arm=random budget=80000 wins=1/2
+target=1 seed=2401 arm=random budget=120000 wins=3/4
+target=1 seed=2401 arm=indago budget=40000 wins=1/2
+target=1 seed=2401 arm=indago budget=80000 wins=2/2
+target=1 seed=2401 arm=indago budget=120000 wins=3/4
+target=1 seed=2401 arm=net budget=40000 wins=2/2
+target=1 seed=2401 arm=net budget=80000 wins=2/2
+target=1 seed=2401 arm=net budget=120000 wins=3/4
+target=1 seed=2401 arm=feedback budget=40000 wins=2/2
+target=1 seed=2401 arm=feedback budget=80000 wins=1/2
+target=1 seed=2401 arm=feedback budget=120000 wins=2/4

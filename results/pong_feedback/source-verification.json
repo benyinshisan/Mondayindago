@@ -1,0 +1,37 @@
+{
+  "author": "陈博文 2260031814",
+  "frozen_training_commit": "ca8818698941becb6b5c6c9b7f95f639300566ad",
+  "files": [
+    {
+      "path": "scripts/run_pong_feedback.py",
+      "local_sha256": "5aecd3966345777e62c70f4d51e0028e022722bc57811535d166389547f54e2a",
+      "git_blob_sha256": "e0a736ccd6351e5c5cf28658824eea90df5a23f597382941d48ee35889c4cb53",
+      "normalized_sha256": "e0a736ccd6351e5c5cf28658824eea90df5a23f597382941d48ee35889c4cb53",
+      "matches_frozen_commit_after_CRLF_normalization": true
+    },
+    {
+      "path": "src/indago_lite/pong_feedback.py",
+      "local_sha256": "bdcf82279d16ff2eef73313b6e6401f8dc37f0f7c088e6b82a4ea548c5bf5e26",
+      "git_blob_sha256": "a6e272145f20559019b5bf6c31ca241f13d81b7eab19a4f8e9ad3b6e732360ce",
+      "normalized_sha256": "a6e272145f20559019b5bf6c31ca241f13d81b7eab19a4f8e9ad3b6e732360ce",
+      "matches_frozen_commit_after_CRLF_normalization": true
+    },
+    {
+      "path": "src/indago_lite/pong_behaviour.py",
+      "local_sha256": "746f8cd1dc92e391df2232fa9520ac27c3389a76deb14b252dc8f6f3893049dd",
+      "git_blob_sha256": "746f8cd1dc92e391df2232fa9520ac27c3389a76deb14b252dc8f6f3893049dd",
+      "normalized_sha256": "746f8cd1dc92e391df2232fa9520ac27c3389a76deb14b252dc8f6f3893049dd",
+      "matches_frozen_commit_after_CRLF_normalization": true
+    },
+    {
+      "path": "experiments/configs/pong_feedback.json",
+      "local_sha256": "81c3764687a06484494824d48140f108d9a3f5a4d8b1c0b03a9cbaf841e1db17",
+      "git_blob_sha256": "6bfb5d029d30e75779ce82bc48a1b3664237c7e13a2026f4a70820993eff39a8",
+      "normalized_sha256": "6bfb5d029d30e75779ce82bc48a1b3664237c7e13a2026f4a70820993eff39a8",
+      "matches_frozen_commit_after_CRLF_normalization": true
+    }
+  ],
+  "adapter_commit": "ab0e2259fab8fcbbcbf13a950d186ac43cf461a3",
+  "adapter_worktree_clean": true,
+  "hash_scope": "Local SHA-256 records executed source bytes. Git uses LF for source code; normalized hashes remove only CRLF-to-LF differences. Raw archived experiment records disable Git newline conversion."
+}

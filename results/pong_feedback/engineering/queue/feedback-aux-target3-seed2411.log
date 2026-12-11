@@ -1,0 +1,16 @@
+target=3 seed=2411 arm=ordinary budget=150000 wins=14/20
+target=3 seed=2411 arm=ordinary budget=275000 wins=18/20
+target=3 seed=2411 arm=ordinary budget=400000 wins=48/50
+target=3 seed=2411 arm=random budget=150000 wins=17/20
+target=3 seed=2411 arm=random budget=275000 wins=20/20
+target=3 seed=2411 arm=random budget=400000 wins=50/50
+target=3 seed=2411 arm=indago budget=150000 wins=19/20
+target=3 seed=2411 arm=indago budget=275000 wins=20/20
+target=3 seed=2411 arm=indago budget=400000 wins=45/50
+target=3 seed=2411 arm=net budget=150000 wins=19/20
+target=3 seed=2411 arm=net budget=275000 wins=17/20
+target=3 seed=2411 arm=net budget=400000 wins=49/50
+target=3 seed=2411 arm=feedback budget=150000 wins=20/20
+target=3 seed=2411 arm=feedback budget=275000 wins=19/20
+target=3 seed=2411 arm=feedback budget=400000 wins=47/50
+{"target": 3, "seed": 2411, "seconds": 6558.9099504998885}

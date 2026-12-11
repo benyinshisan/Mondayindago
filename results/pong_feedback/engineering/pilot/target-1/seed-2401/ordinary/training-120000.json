@@ -1,0 +1,117 @@
+{
+  "arm": "ordinary",
+  "budget": 120000,
+  "episodes": 12,
+  "fitting_seconds": 0.0,
+  "history": [
+    {
+      "frames": 10377,
+      "score": [
+        12,
+        21
+      ],
+      "steps": 2583,
+      "updates": 25
+    },
+    {
+      "frames": 22354,
+      "score": [
+        20,
+        21
+      ],
+      "steps": 5566,
+      "updates": 71
+    },
+    {
+      "frames": 33380,
+      "score": [
+        13,
+        21
+      ],
+      "steps": 8311,
+      "updates": 114
+    },
+    {
+      "frames": 45726,
+      "score": [
+        21,
+        20
+      ],
+      "steps": 11386,
+      "updates": 162
+    },
+    {
+      "frames": 52286,
+      "score": [
+        5,
+        21
+      ],
+      "steps": 13014,
+      "updates": 188
+    },
+    {
+      "frames": 61512,
+      "score": [
+        7,
+        21
+      ],
+      "steps": 15309,
+      "updates": 224
+    },
+    {
+      "frames": 73566,
+      "score": [
+        18,
+        21
+      ],
+      "steps": 18311,
+      "updates": 271
+    },
+    {
+      "frames": 83236,
+      "score": [
+        10,
+        21
+      ],
+      "steps": 20717,
+      "updates": 308
+    },
+    {
+      "frames": 93336,
+      "score": [
+        11,
+        21
+      ],
+      "steps": 23230,
+      "updates": 347
+    },
+    {
+      "frames": 106375,
+      "score": [
+        19,
+        21
+      ],
+      "steps": 26478,
+      "updates": 398
+    },
+    {
+      "frames": 115319,
+      "score": [
+        7,
+        21
+      ],
+      "steps": 28702,
+      "updates": 433
+    }
+  ],
+  "phase_training_seconds": 31.54201960004866,
+  "query_seconds": 0.0,
+  "search_frames": 0,
+  "seed": 2401,
+  "sha256": "2ea9ee572a0a1fb0023f7f88c1016678fb2574f549ece84ce5a20bfff73ee028",
+  "steps": 29861,
+  "target": 1,
+  "total_frames": 120003,
+  "training_frames": 120003,
+  "updates": 451
+}
