@@ -1,0 +1,8 @@
+{
+  "results/bigym2/pick_box/severity_replay/trials.csv": "0fa201fb9d1d7c5181e7dd2a09863d6d6acf97b21d2222de208828c4b7fb3dac",
+  "src/indago_lite/pickbox_priority.py": "3e570bbc0f0ae0746c075730a12cc46c59da3a8509f25ef0fa66303ad9de09dd",
+  "scripts/evaluate_pickbox_priority.py": "9dadf2bd532bb803d7dc7ef7c38b7fbf60cc34b343b1d1b38b06b36550005356",
+  "docs/indago-priority-protocol.md": "bd0df8a9dd0bf077a451dd1db434215c0bfe9968a6cb2ffdc6f0b1a063f9de7e",
+  "results/bigym2/pick_box/pick_box_astra_s2_raw_trials.json": "93d108856e5c44ec96be2eaab8d61fde91f5e827310d88cf23609c6a27e36aa5",
+  "results/bigym2/pick_box/pick_box_opus_s2_raw_trials.json": "dd6045a8004910bf986d514e5b2b98eab2133cdbf65448cdeae9906f0a88f9b2"
+}

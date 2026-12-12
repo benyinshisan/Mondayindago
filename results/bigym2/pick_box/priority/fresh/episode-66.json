@@ -1,0 +1,12 @@
+{
+  "index": 66,
+  "seed": 937166,
+  "episode_length": 4400,
+  "failure": 1,
+  "severity": 1,
+  "failure_mode": "timeout_or_miss",
+  "fell": false,
+  "protocol_success": false,
+  "reward": 0.0,
+  "wall_s": 73.346
+}

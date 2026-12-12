@@ -1,0 +1,10 @@
+policy,method,budget,random_expected,first,score,reverse,static,feedback,warm_hits,shuffle_mean_delta,shuffle_wins_of_200,shuffle_losses_of_200
+astra,sampling,60,50.0,50,50,50,51,51,15,1.82,177,3
+astra,sampling_10k,60,53.0,54,52,54,53,54,18,2.405,197,1
+astra,hc_saliency_rnd,60,44.0,40,45,43,45,44,17,-1.855,27,143
+astra,hc_saliency_fail,60,38.5,38,41,36,41,41,14,0.675,98,58
+astra,ga_saliency_fail,60,9.0,9,11,7,16,17,1,4.355,200,0
+astra,hc_safety_archive_fail,60,39.5,35,44,35,45,47,15,2.17,171,4
+opus,sampling,60,17.0,18,14,20,22,24,3,8.45,200,0
+opus,hc_saliency_fail,60,13.0,11,12,14,16,17,4,4.79,198,0
+opus,hc_safety_archive_fail,60,4.5,5,5,4,6,6,2,0.425,74,0

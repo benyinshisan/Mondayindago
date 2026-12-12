@@ -1,0 +1,15 @@
+rule,paid,hits,regions_5,regions_10,regions_20
+uniform,60,14.5,2.888889,5.888889,6.638889
+first,60,14,2,5,6
+score,60,16,3,5,6
+reverse,60,13,2,6,7
+farthest,60,13,3,5,6
+centroid,60,19,2,5,6
+static,60,19,2,5,6
+feedback,60,19,2,5,6
+diverse_static,60,20,3,6,7
+diverse_feedback,60,20,3,5,6
+weighted_static,60,20,3,6,7
+weighted_feedback,60,22,3,6,7
+weighted_diverse_static,60,20,3,6,7
+weighted_diverse_feedback,60,19,3,5,6
