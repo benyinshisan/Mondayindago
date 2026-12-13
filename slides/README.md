@@ -13,7 +13,7 @@
   - **第 14 页**：真实 Atari Pong 双分支对比录像（`pong_real_replays.mp4`，由 `results/pong_feedback/demonstrations/beneficial.gif` 与 `harmful.gif` 裁剪拼接转码，去除中文覆层；翻页自动循环播放）
   - **第 21 页**：BiGym 2.0 `PickBoxG1` 官方策略 `astra-s2` 实拍分屏对比视频（`pick_box_astra_compare.mp4`，种子 620000；翻页自动播放、结束后停留在终态对比帧）
 - **内容覆盖**：开篇补齐 Indago 背景回顾与三大测试环境（Parking、新增 Pong、新增 BiGym 2.0）介绍，完整串联官方 Parking 复现（含 `0.457` 过滤漂移审计）、Pong 40 万帧等预算反馈实验（`1.4 → 9.9` 与 `574/576` 小空间诊断）、BiGym 2.0 PPO 奖励刷分与 6D 脆性、Issue #29 边界卡死诊断与最小轴回退验证（`54 → 100`、`5/5 → 3/5`）、多头安全代理与档案排斥、PickBox 严重度排序（`85 vs 17`、`16 → 20` 及事后 `22` 边界），以及 50 组同场景双策略先导发现（`2/30` 双成功隐性撞柜）。
-- **视觉与兼容性**：内含 6 张统一风格定制等距科研插画（AI 辅助生成已于第 23 页披露）、2 段 Manim CE 重绘动画、2 段实拍对比视频与原创矢量 SVG 机理/研究线图；全稿 803 处主题色引用已固化为显式 RGB（`schemeClr = 0`），避免在 PowerPoint / WPS / 深色模式下出现文字与色块融合；PDF 由 Microsoft PowerPoint 直接导出并逐页目视核验。
+- **视觉与兼容性**：复用第一次 Pre 的官方 TOSEM 论文流程图（第 2 页）、Parking 论文原图 Fig. 1A（第 5 页）与第 8 页引导路径机理图视觉呼应（第 18 页边界卡死与轴回退修复），并搭配 5 张统一风格定制等距科研插画（AI 辅助生成已于第 23 页披露）、2 段 Manim CE 重绘动画、2 段实拍对比视频与原创矢量 SVG 机理/研究线图；全稿 796 处主题色引用已固化为显式 RGB（`schemeClr = 0`），避免在 PowerPoint / WPS / 深色模式下出现文字与色块融合；PDF 由 Microsoft PowerPoint 直接导出并逐页目视核验。
 
 ## 2026-12-10 反馈改进版
 
