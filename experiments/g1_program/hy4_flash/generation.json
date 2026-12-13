@@ -1,0 +1,16 @@
+{
+  "requested_model": "opencode/hy4-flash-free",
+  "usage": [
+    {
+      "input": 7625,
+      "output": 1317,
+      "reasoning": 14392,
+      "cache": {
+        "read": 512,
+        "write": 0
+      }
+    }
+  ],
+  "prompt_sha256": "6bf81c9025049a2a0b883649f9169dde96cf8287ea38feedb2c6874a58c5c6ad",
+  "policy_sha256": "18fd9e442bf2a2e99c973d1938460f1e415df5018dfc025e3dee967087def49c"
+}

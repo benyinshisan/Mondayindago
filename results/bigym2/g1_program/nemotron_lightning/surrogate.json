@@ -1,0 +1,13 @@
+{
+  "seconds": 1.171156999997038,
+  "meta": {
+    "skipped": "Need at least 20 valid pilots and 3 examples of each class",
+    "pilot": {
+      "n": 64,
+      "invalid": 0,
+      "success": 2,
+      "failure": 62,
+      "fall": 0
+    }
+  }
+}

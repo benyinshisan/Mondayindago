@@ -1,0 +1,16 @@
+{
+  "requested_model": "opencode/nemotron-3.5-super-vl-free",
+  "usage": [
+    {
+      "input": 8956,
+      "output": 931,
+      "reasoning": 5236,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    }
+  ],
+  "prompt_sha256": "6bf81c9025049a2a0b883649f9169dde96cf8287ea38feedb2c6874a58c5c6ad",
+  "policy_sha256": "1e47c8c1f83b7cf41d47ae83ef050030c2ae73168bd2390cf1957423c3c0167d"
+}

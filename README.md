@@ -7,6 +7,12 @@
 >
 > 目标论文：**Testing of Deep Reinforcement Learning Agents with Surrogate Models**（Biagiola & Tonella, TOSEM 2024）
 
+## 2026-12-13　用 Indago 测试 DeepSeek 编写的 G1 双臂程序
+
+新增[多模型实测和反例迁移](experiments/g1_program/comparison.md)，在相同的 24 个随机目标配置上对照程序表现，并按程序单独统计 Indago 检出增量。
+
+在 BiGym 2.0 中，DeepSeek V4.1 Flash（max）生成一次策略代码，随后冻结程序。给定双手目标坐标，Indago Sampling 在 24 局中检出 24 次超时，随机组检出 17 次。其中 12 个 Indago 反例能由另一份 PPO 策略完成。详见[生成、配对测试与反例回放](experiments/g1_program/README.md)。
+
 ## 2026-12-10：反馈方法实验与课程交付
 
 署名：**陈博文 2260031814**。本机 RTX 3080 完成三个冻结目标、三个方法种子、五组对照：45次方法训练，4,050局学习策略评测及150局零适应参考。每臂最终400k实际模拟器帧，搜索与学习共同计入预算。

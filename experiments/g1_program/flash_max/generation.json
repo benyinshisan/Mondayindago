@@ -1,0 +1,7 @@
+{
+  "requested_model": "opencode/deepseek-v4.1-flash-free#max",
+  "opencode_version": "2.5.1",
+  "usage": [{"input": 7608, "output": 624, "reasoning": 19757, "cache": {"read": 768, "write": 0}}],
+  "prompt_sha256": "6bf81c9025049a2a0b883649f9169dde96cf8287ea38feedb2c6874a58c5c6ad",
+  "policy_sha256": "a98da1230f3a9229c24c87ffda5a1b9ef876d19c88684a25fd8c48375bffaa70"
+}

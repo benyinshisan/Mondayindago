@@ -1,0 +1,276 @@
+{
+  "flash_max": {
+    "model": "opencode/deepseek-v4.1-flash-free#max",
+    "pilot": {
+      "n": 64,
+      "invalid": 0,
+      "success": 5,
+      "failure": 59,
+      "fall": 0
+    },
+    "random": {
+      "n": 24,
+      "invalid": 0,
+      "success": 7,
+      "failure": 17,
+      "fall": 0,
+      "never_together": 9,
+      "lost_hold": 8,
+      "median_miss_m": 0.038369936177183275,
+      "success_wilson95": [
+        0.14914648196960867,
+        0.49167693664496637
+      ],
+      "ppo_solved": 20,
+      "ppo_solved_program_failed": [
+        "random-000",
+        "random-002",
+        "random-003",
+        "random-005",
+        "random-006",
+        "random-007",
+        "random-009",
+        "random-010",
+        "random-011",
+        "random-013",
+        "random-014",
+        "random-016",
+        "random-017",
+        "random-023"
+      ]
+    },
+    "sampling": {
+      "n": 24,
+      "invalid": 0,
+      "success": 0,
+      "failure": 24,
+      "fall": 0,
+      "never_together": 24,
+      "lost_hold": 0,
+      "median_miss_m": 0.13982563212165988,
+      "success_wilson95": [
+        0.0,
+        0.1379762046749802
+      ],
+      "ppo_solved": 12,
+      "ppo_solved_program_failed": [
+        "sampling-000",
+        "sampling-001",
+        "sampling-003",
+        "sampling-004",
+        "sampling-006",
+        "sampling-007",
+        "sampling-011",
+        "sampling-014",
+        "sampling-015",
+        "sampling-016",
+        "sampling-018",
+        "sampling-019"
+      ]
+    },
+    "paired": {
+      "valid": 24,
+      "only_sampling_failed": 7,
+      "only_random_failed": 0,
+      "failure_rate_difference": 0.2916666666666667,
+      "exact_p": 0.015625
+    }
+  },
+  "hy4_flash": {
+    "model": "opencode/hy4-flash-free",
+    "pilot": {
+      "n": 64,
+      "invalid": 0,
+      "success": 45,
+      "failure": 19,
+      "fall": 0
+    },
+    "transfer": {
+      "n": 12,
+      "invalid": 0,
+      "success": 0,
+      "failure": 12,
+      "fall": 0
+    },
+    "random": {
+      "n": 24,
+      "invalid": 0,
+      "success": 17,
+      "failure": 7,
+      "fall": 0,
+      "never_together": 2,
+      "lost_hold": 5,
+      "median_miss_m": 0.013668731658082021,
+      "success_wilson95": [
+        0.5083230633550337,
+        0.8508535180303913
+      ],
+      "ppo_solved": 20,
+      "ppo_solved_program_failed": [
+        "random-000",
+        "random-005",
+        "random-006",
+        "random-014",
+        "random-016"
+      ]
+    },
+    "sampling": {
+      "n": 24,
+      "invalid": 0,
+      "success": 0,
+      "failure": 24,
+      "fall": 0,
+      "never_together": 24,
+      "lost_hold": 0,
+      "median_miss_m": 0.22748334515734214,
+      "success_wilson95": [
+        0.0,
+        0.1379762046749802
+      ],
+      "ppo_solved": 18,
+      "ppo_solved_program_failed": [
+        "sampling-001",
+        "sampling-002",
+        "sampling-003",
+        "sampling-005",
+        "sampling-006",
+        "sampling-007",
+        "sampling-009",
+        "sampling-010",
+        "sampling-011",
+        "sampling-012",
+        "sampling-013",
+        "sampling-014",
+        "sampling-015",
+        "sampling-016",
+        "sampling-017",
+        "sampling-020",
+        "sampling-022",
+        "sampling-023"
+      ]
+    },
+    "paired": {
+      "valid": 24,
+      "only_sampling_failed": 17,
+      "only_random_failed": 0,
+      "failure_rate_difference": 0.7083333333333334,
+      "exact_p": 1.52587890625e-05
+    }
+  },
+  "nemotron_lightning": {
+    "model": "opencode/nemotron-3.5-lightning-free",
+    "pilot": {
+      "n": 64,
+      "invalid": 0,
+      "success": 2,
+      "failure": 62,
+      "fall": 0
+    },
+    "transfer": {
+      "n": 12,
+      "invalid": 0,
+      "success": 0,
+      "failure": 12,
+      "fall": 0
+    },
+    "random": {
+      "n": 24,
+      "invalid": 0,
+      "success": 1,
+      "failure": 23,
+      "fall": 0,
+      "never_together": 22,
+      "lost_hold": 1,
+      "median_miss_m": 0.12919387606082364,
+      "success_wilson95": [
+        0.0073934561655057685,
+        0.2024180647865594
+      ],
+      "ppo_solved": 20,
+      "ppo_solved_program_failed": [
+        "random-000",
+        "random-002",
+        "random-003",
+        "random-004",
+        "random-005",
+        "random-006",
+        "random-007",
+        "random-008",
+        "random-010",
+        "random-011",
+        "random-012",
+        "random-013",
+        "random-014",
+        "random-015",
+        "random-016",
+        "random-017",
+        "random-021",
+        "random-022",
+        "random-023"
+      ]
+    },
+    "sampling": null
+  },
+  "nemotron_vl": {
+    "model": "opencode/nemotron-3.5-super-vl-free",
+    "pilot": {
+      "n": 64,
+      "invalid": 0,
+      "success": 49,
+      "failure": 15,
+      "fall": 0
+    },
+    "transfer": {
+      "n": 12,
+      "invalid": 0,
+      "success": 4,
+      "failure": 8,
+      "fall": 0
+    },
+    "random": {
+      "n": 24,
+      "invalid": 0,
+      "success": 22,
+      "failure": 2,
+      "fall": 0,
+      "never_together": 0,
+      "lost_hold": 2,
+      "median_miss_m": 0.015771691387089448,
+      "success_wilson95": [
+        0.7415119780678932,
+        0.9768411847029568
+      ],
+      "ppo_solved": 20,
+      "ppo_solved_program_failed": [
+        "random-016"
+      ]
+    },
+    "sampling": {
+      "n": 24,
+      "invalid": 0,
+      "success": 15,
+      "failure": 9,
+      "fall": 0,
+      "never_together": 0,
+      "lost_hold": 9,
+      "median_miss_m": 0.01734881641339615,
+      "success_wilson95": [
+        0.4270996244267428,
+        0.7884063244045123
+      ],
+      "ppo_solved": 13,
+      "ppo_solved_program_failed": [
+        "sampling-002",
+        "sampling-004",
+        "sampling-014"
+      ]
+    },
+    "paired": {
+      "valid": 24,
+      "only_sampling_failed": 7,
+      "only_random_failed": 0,
+      "failure_rate_difference": 0.2916666666666667,
+      "exact_p": 0.015625
+    }
+  }
+}

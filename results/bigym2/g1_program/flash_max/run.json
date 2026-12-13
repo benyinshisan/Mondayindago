@@ -1,0 +1,33 @@
+{
+  "task": "reach_target_dual",
+  "interface": "tools + privileged goal coordinates",
+  "policy_sha256": "a98da1230f3a9229c24c87ffda5a1b9ef876d19c88684a25fd8c48375bffaa70",
+  "pilot": 64,
+  "budget_per_arm": 24,
+  "candidates": 1000,
+  "workers": 8,
+  "axes": [
+    "dx_l",
+    "dy_l",
+    "dz_l",
+    "dx_r",
+    "dy_r",
+    "dz_r"
+  ],
+  "low": [
+    -0.08,
+    -0.18,
+    -0.18,
+    -0.08,
+    -0.18,
+    -0.18
+  ],
+  "high": [
+    0.18,
+    0.18,
+    0.15,
+    0.18,
+    0.18,
+    0.15
+  ]
+}

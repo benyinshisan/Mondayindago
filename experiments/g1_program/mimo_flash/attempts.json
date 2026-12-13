@@ -1,0 +1,17 @@
+{
+  "requested_model": "opencode/mimo-v2.6-flash-free",
+  "prompt_sha256": "6bf81c9025049a2a0b883649f9169dde96cf8287ea38feedb2c6874a58c5c6ad",
+  "attempts": [
+    {
+      "standalone": false,
+      "timeout_seconds": 600,
+      "status": "TimeoutExpired"
+    },
+    {
+      "standalone": true,
+      "timeout_seconds": 300,
+      "status": "TimeoutExpired"
+    }
+  ],
+  "evaluated": false
+}

@@ -1,0 +1,16 @@
+{
+  "requested_model": "opencode/nemotron-3.5-lightning-free",
+  "usage": [
+    {
+      "input": 8975,
+      "output": 671,
+      "reasoning": 14511,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    }
+  ],
+  "prompt_sha256": "6bf81c9025049a2a0b883649f9169dde96cf8287ea38feedb2c6874a58c5c6ad",
+  "policy_sha256": "8c4263028a5f75882f5d64391308d741c849d8a4a7399aa4c5cd0b9eb87cc4a1"
+}

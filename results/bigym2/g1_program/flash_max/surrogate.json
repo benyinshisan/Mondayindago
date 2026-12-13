@@ -1,0 +1,39 @@
+{
+  "seconds": 2.9887606000047526,
+  "meta": {
+    "input_size": 6,
+    "layers": 2,
+    "seed": 0,
+    "filter_percent": 0,
+    "n_total": 64,
+    "n_train_val": 51,
+    "n_test": 13,
+    "failures_total": 59,
+    "validation": {
+      "best_epoch": 395,
+      "best_val_loss": 0.3888716697692871,
+      "epochs_run": 400,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "auc": 1.0,
+      "n": 13,
+      "positives": 12
+    },
+    "test": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.6666666666666666,
+      "accuracy": 0.5384615384615384,
+      "auc": 0.6666666666666666,
+      "n": 13,
+      "positives": 12
+    },
+    "training": {
+      "best_epoch": 220,
+      "best_val_loss": 0.5355594158172607,
+      "epochs_run": 251
+    }
+  }
+}

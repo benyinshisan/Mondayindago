@@ -1,0 +1,16 @@
+{
+  "random": {
+    "n": 24,
+    "invalid": 0,
+    "success": 17,
+    "failure": 7,
+    "fall": 0
+  },
+  "sampling": {
+    "n": 24,
+    "invalid": 0,
+    "success": 0,
+    "failure": 24,
+    "fall": 0
+  }
+}
