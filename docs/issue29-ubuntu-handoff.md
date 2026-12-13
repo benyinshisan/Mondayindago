@@ -2,7 +2,7 @@
 
 2026-12-13 · [研究问题 #29](https://github.com/benyinshisan/Mondayindago/issues/29) · [工件交接 #22](https://github.com/benyinshisan/Mondayindago/issues/22) · [Phase 2 #12](https://github.com/benyinshisan/Mondayindago/issues/12)
 
-**当前最重要的事是找到 1,806,336 步的 PPO 和同一步的 VecNormalize，验证它们能否逐局重现旧结果。** 目前新增 PPO 仿真为 0 局。Windows、现有 WSL 和 Git 归档中尚未找到该权重。训练记录提到独立挂载点 `/mnt/kuorong`。本机另有两个 Linux 分区，尚未确认哪个存放实验，设备名、显卡型号都不足以判断来源。
+**更新　已在 Windows 找到 1,806,336 步 PPO、同一步 VecNormalize、训练日志和原代理，无需再挂载分区找权重。** Windows 回放与旧记录有 26/30 局标签吻合，另完成 680 局新配置仿真。请先读[新实验报告](../results/bigym2/reach_target_dual/issue29_ppo/README.md)。下文保留为工件恢复和原生 Ubuntu 复核指南，跨系统逐局差异仍待解释。
 
 ## 1　进入原生 Ubuntu 后先定位文件
 

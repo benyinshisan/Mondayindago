@@ -1,0 +1,1204 @@
+{
+  "reference": 1353,
+  "methods": {
+    "top": {
+      "n": 100,
+      "failures": 54,
+      "falls": 0,
+      "score": 0.5921190732717514,
+      "residual": -0.05211907327175136,
+      "interval": [
+        0.44264860323368227,
+        0.6343919169097589
+      ],
+      "coverage": 1.0,
+      "entropy": 0.923762306590585,
+      "counts": [
+        3,
+        13,
+        18,
+        8,
+        12
+      ],
+      "mean_distance": 2.2303197285488054,
+      "blocks": [
+        {
+          "failures": 6,
+          "coverage": 0.6,
+          "entropy": 0.6284208026252546,
+          "counts": [
+            0,
+            0,
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "failures": 4,
+          "coverage": 0.6,
+          "entropy": 0.6460148371100896,
+          "counts": [
+            0,
+            1,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "failures": 5,
+          "coverage": 0.6,
+          "entropy": 0.5904362833084089,
+          "counts": [
+            0,
+            3,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "failures": 6,
+          "coverage": 0.8,
+          "entropy": 0.8261650471771164,
+          "counts": [
+            0,
+            1,
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "failures": 4,
+          "coverage": 0.6,
+          "entropy": 0.6460148371100896,
+          "counts": [
+            1,
+            0,
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "failures": 7,
+          "coverage": 0.8,
+          "entropy": 0.7934659980357759,
+          "counts": [
+            1,
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "failures": 5,
+          "coverage": 0.6,
+          "entropy": 0.5904362833084089,
+          "counts": [
+            1,
+            1,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "failures": 5,
+          "coverage": 0.8,
+          "entropy": 0.8277293767706428,
+          "counts": [
+            0,
+            1,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "failures": 7,
+          "coverage": 0.8,
+          "entropy": 0.7934659980357759,
+          "counts": [
+            0,
+            3,
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "failures": 5,
+          "coverage": 0.6,
+          "entropy": 0.6554587535412857,
+          "counts": [
+            0,
+            2,
+            2,
+            0,
+            1
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.6799999999999999,
+      "mean_block_entropy": 0.6997608217022848,
+      "blocked": 0.8324999999999996,
+      "tiny": 0.8324999999999996,
+      "flat": 0.7914999999999998,
+      "stale": 0.8024999999999999,
+      "small": 0.8447299999999999
+    },
+    "fallback": {
+      "n": 100,
+      "failures": 100,
+      "falls": 0,
+      "score": 0.9463132929801941,
+      "residual": 0.053686707019805935,
+      "interval": [
+        0.9630065017930143,
+        1.0
+      ],
+      "coverage": 0.6,
+      "entropy": 0.5841505443867729,
+      "counts": [
+        58,
+        0,
+        0,
+        13,
+        29
+      ],
+      "mean_distance": 1.8298939545961346,
+      "blocks": [
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.6554587535412857,
+          "counts": [
+            4,
+            0,
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5579250481919705,
+          "counts": [
+            6,
+            0,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.31091750708257115,
+          "counts": [
+            8,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.639759388112919,
+          "counts": [
+            5,
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.49819787787319714,
+          "counts": [
+            7,
+            0,
+            0,
+            2,
+            1
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.639759388112919,
+          "counts": [
+            5,
+            0,
+            0,
+            2,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.39705281869724973,
+          "counts": [
+            8,
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.5799999999999998,
+      "mean_block_entropy": 0.5457476716456149,
+      "blocked": 0.7314999999999998,
+      "tiny": 0.006999999999999999,
+      "flat": 0.05249999999999999,
+      "stale": 0.056999999999999995,
+      "small": 0.08929999999999999
+    },
+    "uniform_round": {
+      "n": 100,
+      "failures": 100,
+      "falls": 1,
+      "score": 0.9435568636655808,
+      "residual": 0.05644313633441922,
+      "interval": [
+        0.9630065017930143,
+        1.0
+      ],
+      "coverage": 0.6,
+      "entropy": 0.62390276563663,
+      "counts": [
+        53,
+        0,
+        0,
+        18,
+        29
+      ],
+      "mean_distance": 1.9942964454887973,
+      "blocks": [
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5579250481919705,
+          "counts": [
+            6,
+            0,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.43067655807339306,
+          "counts": [
+            5,
+            0,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.6554587535412857,
+          "counts": [
+            4,
+            0,
+            0,
+            4,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5579250481919704,
+          "counts": [
+            6,
+            0,
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.6765715949230876,
+          "counts": [
+            3,
+            0,
+            0,
+            3,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.639759388112919,
+          "counts": [
+            5,
+            0,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.2019854079986195,
+          "counts": [
+            9,
+            0,
+            0,
+            1,
+            0
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.5599999999999999,
+      "mean_block_entropy": 0.5478707733877282,
+      "blocked": 0.22150000000000003,
+      "tiny": 0.17550000000000002,
+      "flat": 0.16499999999999995,
+      "stale": 0.1805,
+      "small": 0.21732999999999994
+    },
+    "uniform": {
+      "n": 100,
+      "failures": 100,
+      "falls": 0,
+      "score": 0.9597397547960281,
+      "residual": 0.04026024520397187,
+      "interval": [
+        0.9630065017930143,
+        1.0
+      ],
+      "coverage": 0.6,
+      "entropy": 0.45126283422499025,
+      "counts": [
+        73,
+        0,
+        0,
+        6,
+        21
+      ],
+      "mean_distance": 1.321732454043925,
+      "blocks": [
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5861353116146786,
+          "counts": [
+            5,
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.31091750708257115,
+          "counts": [
+            8,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.37955133114208023,
+          "counts": [
+            7,
+            0,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5579250481919705,
+          "counts": [
+            6,
+            0,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5579250481919705,
+          "counts": [
+            6,
+            0,
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.2019854079986195,
+          "counts": [
+            9,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.39705281869724973,
+          "counts": [
+            8,
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.31091750708257115,
+          "counts": [
+            8,
+            0,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.6,
+          "entropy": 0.5904362833084089,
+          "counts": [
+            6,
+            0,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.48,
+      "mean_block_entropy": 0.3892846263310121,
+      "blocked": 0.005,
+      "tiny": 0.00408,
+      "flat": 0.0,
+      "stale": 0.0,
+      "small": 0.01584
+    },
+    "random_full": {
+      "n": 100,
+      "failures": 100,
+      "falls": 0,
+      "score": 0.9870574247837066,
+      "residual": 0.012942575216293384,
+      "interval": [
+        0.9630065017930143,
+        1.0
+      ],
+      "coverage": 0.2,
+      "entropy": -0.0,
+      "counts": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mean_distance": 0.07730564246692806,
+      "blocks": [
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.2,
+          "entropy": -0.0,
+          "counts": [
+            10,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.2,
+      "mean_block_entropy": 0.0,
+      "blocked": 0.0,
+      "tiny": 0.0,
+      "flat": 0.0,
+      "stale": 0.28550000000000003,
+      "small": 0.0
+    },
+    "sampling": {
+      "n": 100,
+      "failures": 96,
+      "falls": 0,
+      "score": 0.9450669461488723,
+      "residual": 0.014933053851127642,
+      "interval": [
+        0.9016292856411208,
+        0.9843366960084523
+      ],
+      "coverage": 0.4,
+      "entropy": 0.43013704866025065,
+      "counts": [
+        50,
+        0,
+        0,
+        46,
+        0
+      ],
+      "mean_distance": 1.0785542442540654,
+      "blocks": [
+        {
+          "failures": 8,
+          "coverage": 0.4,
+          "entropy": 0.4110523512879347,
+          "counts": [
+            5,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "failures": 9,
+          "coverage": 0.4,
+          "entropy": 0.4268332262400657,
+          "counts": [
+            5,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.4181656600790517,
+          "counts": [
+            4,
+            0,
+            0,
+            6,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.43067655807339306,
+          "counts": [
+            5,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.43067655807339306,
+          "counts": [
+            5,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.43067655807339306,
+          "counts": [
+            5,
+            0,
+            0,
+            5,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.4181656600790517,
+          "counts": [
+            6,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "failures": 9,
+          "coverage": 0.4,
+          "entropy": 0.4268332262400657,
+          "counts": [
+            5,
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.37955133114208023,
+          "counts": [
+            7,
+            0,
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "failures": 10,
+          "coverage": 0.4,
+          "entropy": 0.37955133114208023,
+          "counts": [
+            3,
+            0,
+            0,
+            7,
+            0
+          ]
+        }
+      ],
+      "mean_block_coverage": 0.4,
+      "mean_block_entropy": 0.41521824604305085
+    }
+  },
+  "comparisons": {
+    "fallback-top": {
+      "delta": 0.46,
+      "wins": 46,
+      "losses": 0,
+      "exact_p": 2.842170943040401e-14,
+      "failures_ci": [
+        0.39999999999999997,
+        0.52
+      ],
+      "coverage_ci": [
+        -0.16000000000000006,
+        -0.04
+      ],
+      "entropy_ci": [
+        -0.2121707507435081,
+        -0.09423282700907759
+      ]
+    },
+    "uniform_round-top": {
+      "delta": 0.46,
+      "wins": 46,
+      "losses": 0,
+      "exact_p": 2.842170943040401e-14,
+      "failures_ci": [
+        0.39999999999999997,
+        0.52
+      ],
+      "coverage_ci": [
+        -0.20000000000000004,
+        -0.040000000000000015
+      ],
+      "entropy_ci": [
+        -0.24862309399188956,
+        -0.07251868628379168
+      ]
+    },
+    "uniform-top": {
+      "delta": 0.46,
+      "wins": 46,
+      "losses": 0,
+      "exact_p": 2.842170943040401e-14,
+      "failures_ci": [
+        0.39999999999999997,
+        0.52
+      ],
+      "coverage_ci": [
+        -0.3,
+        -0.1
+      ],
+      "entropy_ci": [
+        -0.4385578337195539,
+        -0.1917727764739363
+      ]
+    },
+    "random_full-top": {
+      "delta": 0.46,
+      "wins": 46,
+      "losses": 0,
+      "exact_p": 2.842170943040401e-14,
+      "failures_ci": [
+        0.39999999999999997,
+        0.52
+      ],
+      "coverage_ci": [
+        -0.54,
+        -0.41999999999999993
+      ],
+      "entropy_ci": [
+        -0.7583817856544608,
+        -0.6436872198823592
+      ]
+    },
+    "sampling-top": {
+      "delta": 0.42,
+      "wins": 42,
+      "losses": 0,
+      "exact_p": 4.547473508864641e-13,
+      "failures_ci": [
+        0.35,
+        0.49000000000000005
+      ],
+      "coverage_ci": [
+        -0.33999999999999997,
+        -0.21999999999999997
+      ],
+      "entropy_ci": [
+        -0.3431067176738739,
+        -0.22811195675877682
+      ]
+    },
+    "uniform-uniform_round": {
+      "delta": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "exact_p": 1.0,
+      "failures_ci": [
+        0.0,
+        0.0
+      ],
+      "coverage_ci": [
+        -0.15999999999999998,
+        0.0
+      ],
+      "entropy_ci": [
+        -0.26335896905922784,
+        -0.05533419662410915
+      ]
+    },
+    "fallback-sampling": {
+      "delta": 0.04,
+      "wins": 4,
+      "losses": 0,
+      "exact_p": 0.125,
+      "failures_ci": [
+        0.0,
+        0.08
+      ],
+      "coverage_ci": [
+        0.13999999999999996,
+        0.19999999999999996
+      ],
+      "entropy_ci": [
+        0.06087498342533068,
+        0.18994408900027948
+      ]
+    },
+    "fallback-random_full": {
+      "delta": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "exact_p": 1.0,
+      "failures_ci": [
+        0.0,
+        0.0
+      ],
+      "coverage_ci": [
+        0.33999999999999997,
+        0.39999999999999997
+      ],
+      "entropy_ci": [
+        0.4741860466183976,
+        0.6050827626151064
+      ]
+    }
+  },
+  "regions": {
+    "0.425": {
+      "delta": -0.1,
+      "wins": 0,
+      "losses": 1,
+      "exact_p": 1.0,
+      "dy_r_low": {
+        "n": 10,
+        "failures": 0,
+        "falls": 0,
+        "score": 0.4250563234090805,
+        "residual": -0.4250563234090805,
+        "interval": [
+          0.0,
+          0.27753279986288926
+        ]
+      },
+      "dz_l_high": {
+        "n": 10,
+        "failures": 1,
+        "falls": 0,
+        "score": 0.4250440001487732,
+        "residual": -0.3250440001487732,
+        "interval": [
+          0.017876213095072896,
+          0.4041500267952385
+        ]
+      },
+      "max_score_gap": 0.00022733211517333984
+    },
+    "0.575": {
+      "delta": 0.1,
+      "wins": 3,
+      "losses": 2,
+      "exact_p": 1.0,
+      "dy_r_low": {
+        "n": 10,
+        "failures": 3,
+        "falls": 0,
+        "score": 0.5749780654907226,
+        "residual": -0.2749780654907226,
+        "interval": [
+          0.10779126740630102,
+          0.6032218525388546
+        ]
+      },
+      "dz_l_high": {
+        "n": 10,
+        "failures": 2,
+        "falls": 0,
+        "score": 0.5750308632850647,
+        "residual": -0.3750308632850647,
+        "interval": [
+          0.056682151454375274,
+          0.5098375284633583
+        ]
+      },
+      "max_score_gap": 0.0004616379737854004
+    },
+    "0.725": {
+      "delta": 0.2,
+      "wins": 4,
+      "losses": 2,
+      "exact_p": 0.6875,
+      "dy_r_low": {
+        "n": 10,
+        "failures": 5,
+        "falls": 0,
+        "score": 0.7250419318675995,
+        "residual": -0.22504193186759947,
+        "interval": [
+          0.236593090512564,
+          0.7634069094874361
+        ]
+      },
+      "dz_l_high": {
+        "n": 10,
+        "failures": 3,
+        "falls": 0,
+        "score": 0.7249414086341858,
+        "residual": -0.4249414086341858,
+        "interval": [
+          0.10779126740630102,
+          0.6032218525388546
+        ]
+      },
+      "max_score_gap": 0.0007269382476806641
+    },
+    "0.925": {
+      "delta": 0.0,
+      "wins": 0,
+      "losses": 0,
+      "exact_p": 1.0,
+      "dy_r_low": {
+        "n": 10,
+        "failures": 9,
+        "falls": 0,
+        "score": 0.9248632550239563,
+        "residual": -0.024863255023956254,
+        "interval": [
+          0.5958499732047615,
+          0.9821237869049271
+        ]
+      },
+      "dz_l_high": {
+        "n": 10,
+        "failures": 9,
+        "falls": 0,
+        "score": 0.924896365404129,
+        "residual": -0.024896365404128984,
+        "interval": [
+          0.5958499732047615,
+          0.9821237869049271
+        ]
+      },
+      "max_score_gap": 0.002697885036468506
+    },
+    "all": {
+      "delta": 0.05,
+      "wins": 7,
+      "losses": 5,
+      "exact_p": 0.7744140625,
+      "dy_r_low": {
+        "n": 40,
+        "failures": 17,
+        "falls": 0,
+        "score": 0.6624848939478397,
+        "residual": -0.23748489394783973,
+        "interval": [
+          0.28509392559950375,
+          0.5780493145800892
+        ]
+      },
+      "dz_l_high": {
+        "n": 40,
+        "failures": 15,
+        "falls": 0,
+        "score": 0.6624781593680382,
+        "residual": -0.2874781593680382,
+        "interval": [
+          0.24222979167233272,
+          0.5296756086269889
+        ]
+      },
+      "max_score_gap": 0.002697885036468506
+    }
+  },
+  "replay": {
+    "random": [
+      620002,
+      620004
+    ],
+    "hc_saliency_fail": [
+      620000,
+      620003
+    ],
+    "sampling": []
+  }
+}

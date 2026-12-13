@@ -1,0 +1,15 @@
+[
+  {
+    "method": "uniform_round",
+    "slot": 26,
+    "seed": 970026,
+    "warnings": [
+      "Nan, Inf or huge value in QACC at DOF 0. The simulation is unstable. Time = 17.8670."
+    ],
+    "failure": 1,
+    "fell": true,
+    "mode": "fall",
+    "length": 694,
+    "match": true
+  }
+]

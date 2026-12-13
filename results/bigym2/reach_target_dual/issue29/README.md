@@ -1,5 +1,7 @@
 # PPO 双臂触达的显著性爬山为什么落后于 Sampling？
 
+> **后续验证**　已恢复原始工件并完成 [680 局新 PPO 仿真](../issue29_ppo/README.md)。下文保留找回权重之前的诊断结果。
+
 2026-12-13 · [开放问题 #29](https://github.com/benyinshisan/Mondayindago/issues/29) · BiGym ReachTargetDualG1，六维 Envelope
 
 **初步判断**　当前实现容易把一个坐标推到极限，其他坐标仍接近起点。允许搜索在方向受阻时换维，可以提高代理分数，但可能丢失输入多样性。当前证据还不能证明它提高了 PPO 的实际失败检出率。
