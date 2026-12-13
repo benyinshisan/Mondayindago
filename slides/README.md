@@ -2,13 +2,18 @@
 
 署名：陈博文 2260031814。更新：2026-12-13。
 
-## 2026-12-13 英文学术视觉故事版（30 分钟第二次 Pre）
+## 2026-12-13 英文学术视觉故事版 · Manim 动画升级（30 分钟第二次 Pre）
 
-本版为最新交付入口，包含 [可编辑英文学术演示稿](Monday-Indago-english-academic.pptx)、[29 页 PDF 预览](Monday-Indago-english-academic.pdf) 和 [30 分钟中文演讲提示词与 9 题预期问答](Monday-Indago-english-academic-speaker-notes.md)。
+本版为最新交付入口，包含 [可编辑英文学术演示稿](Monday-Indago-english-academic.pptx)、[30 页 PDF 预览](Monday-Indago-english-academic.pdf)、[30 分钟中文演讲提示词与 9 题预期问答](Monday-Indago-english-academic-speaker-notes.md) 与 [Manim CE Pong 动画源码](manim_pong_scenes.py)。
 
-- **结构规格**：29 页 16:9（24 页 30 分钟故事主线 + 5 页完整数据备份 B1–B5），英文幻灯片配 29/29 页中文口语化演讲者备注（含控时锚点）。
-- **内容覆盖**：开篇补齐 Indago 背景回顾与三大测试环境（Parking、新增 Pong、新增 BiGym 2.0）介绍，完整串联官方 Parking 复现（含 `0.457` 过滤漂移审计）、Pong 40 万帧等预算反馈实验（`1.4 → 9.9` 与 `574/576` 小空间诊断）、BiGym 2.0 PPO 奖励刷分与 6D 脆性、Issue #29 边界卡死诊断与最小轴回退验证（`54 → 100`、`5/5 → 3/5`）、多头安全代理与档案排斥、PickBox 严重度排序（`85 vs 17`、`16 → 20` 及事后 `22` 边界）、第 20 页内嵌 `pick_box_astra_compare.mp4` 实拍对比视频，以及 50 组同场景双策略先导发现（`2/30` 双成功隐性撞柜）。
-- **视觉与兼容性**：内含 6 张统一风格定制等距科研插画（AI 辅助生成已于第 22 页披露）与 5 张原创矢量 SVG 机理/研究线图；全稿 827 处主题色引用已固化为显式 RGB（`schemeClr = 0`），避免在 PowerPoint / WPS / 深色模式下出现文字与色块融合；PDF 由 Microsoft PowerPoint 直接导出并逐页目视核验。
+- **结构规格**：30 页 16:9（25 页 30 分钟故事主线 + 5 页完整数据备份 B1–B5），英文幻灯片配 30/30 页中文口语化演讲者备注（含控时锚点）。
+- **四段内嵌可点击 MP4 视频**：
+  - **第 9 页**：Manim CE 重绘 Living Pong 同状态双分支分叉机理动画（`pong_paired_fork_manim.mp4`，MUST 浅色学术配色，改编自 `MIAE01E1-1` `s18` 场景）
+  - **第 12 页**：Manim CE 重绘 31 宏动作搜索演化动画（`pong_macro_search_manim.mp4`，从随机探索 `15.9` → 原版 Indago 坍缩 `1.4` → 反馈闭环拓宽 7× 至 `9.9`，改编并拓展自 `MIAE01E1-1` `s20` 场景）
+  - **第 14 页**：真实 Atari Pong 双分支对比录像（`pong_real_replays.mp4`，由 `results/pong_feedback/demonstrations/beneficial.gif` 与 `harmful.gif` 裁剪拼接转码，去除中文覆层）
+  - **第 21 页**：BiGym 2.0 `PickBoxG1` 官方策略 `astra-s2` 实拍分屏对比视频（`pick_box_astra_compare.mp4`，种子 620000）
+- **内容覆盖**：开篇补齐 Indago 背景回顾与三大测试环境（Parking、新增 Pong、新增 BiGym 2.0）介绍，完整串联官方 Parking 复现（含 `0.457` 过滤漂移审计）、Pong 40 万帧等预算反馈实验（`1.4 → 9.9` 与 `574/576` 小空间诊断）、BiGym 2.0 PPO 奖励刷分与 6D 脆性、Issue #29 边界卡死诊断与最小轴回退验证（`54 → 100`、`5/5 → 3/5`）、多头安全代理与档案排斥、PickBox 严重度排序（`85 vs 17`、`16 → 20` 及事后 `22` 边界），以及 50 组同场景双策略先导发现（`2/30` 双成功隐性撞柜）。
+- **视觉与兼容性**：内含 6 张统一风格定制等距科研插画（AI 辅助生成已于第 23 页披露）、2 段 Manim CE 重绘动画、2 段实拍对比视频与原创矢量 SVG 机理/研究线图；全稿 803 处主题色引用已固化为显式 RGB（`schemeClr = 0`），避免在 PowerPoint / WPS / 深色模式下出现文字与色块融合；PDF 由 Microsoft PowerPoint 直接导出并逐页目视核验。
 
 ## 2026-12-10 反馈改进版
 
