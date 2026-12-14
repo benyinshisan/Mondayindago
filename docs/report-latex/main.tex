@@ -1,0 +1,274 @@
+\documentclass{article}
+\newif\ifzh
+\zhfalse
+\input{layout}
+\begin{document}
+\maketitle
+\begin{abstract}
+How should a tester choose its next simulation when many inputs already cause failure? We reproduce Indago on Parking and change the search objective in two further domains. Starting hill climbing from prior failures increases detections from 1 to 20 per 100 tests. Sampling finds 18, concentrated in one of five input clusters. In Pong, paired interventions let a challenger learn which actions help and which hurt. Feedback expands the mean number of distinct sequences from 1.4 to 9.9 per 24 confirmations, yet all three confidence intervals for the change in match win rate include zero. In simulated humanoid reaching, switching coordinates when a gradient points into a boundary raises detections from 54 to 100 per 100 tests while reducing cluster coverage. In box manipulation, two searches each find 100 failures but expose 85 versus 17 drops or edge contacts. We show how to select tests for breadth, learning value and physical consequences, and how a reference controller can identify feasible counterexamples for program repair.
+\end{abstract}
+\keywords{Reinforcement learning \and surrogate testing \and counterfactuals \and robot safety}
+
+\section{What makes a failure useful?}
+A player wins a point after moving the paddle up and down. Would it have won by simply continuing its usual play? A robot puts a box in place. Did it strike the cabinet on the way? The score hides the first comparison and the final pose hides the second. Both examples call for a test whose outcome captures the decision we want to make.
+
+Indago learns a predictor of failure from a reinforcement learning agent's training history and uses it to choose configurations for simulation \citep{indago}. We begin with the authors' Parking artifacts, then follow the same selection principle into a competitive game and a humanoid simulator. Each setting changes what the tester can vary and what counts as evidence.
+
+\topic{RQ1. Discovery.}How much do past failures change the number and spread of Parking failures?
+
+\topic{RQ2. Learning.}If search consumes part of a training budget, does feedback help a challenger win more complete Pong matches at the same total cost?
+
+\topic{RQ3. Safety.}When can a change in the search direction, the ranking rule or the recorded outcome reveal robot failures that binary task scores obscure?
+
+\nextpage
+\section{Reproducing Indago on Parking}
+\subsection{From training records to test cases}
+Let $x$ describe an initial scene and $F=1$ denote a collision or failure to park before timeout. A multilayer perceptron fits a score $s(x)$ to historical pairs $(x,F)$. Training records span policies of different abilities. Filtering early records changes which failures inform the predictor and which can seed the search. The policy under test stays fixed throughout evaluation.
+
+Random testing executes a random configuration. Sampling \citep{uesato} scores a pool of 1,000 candidates and executes the highest ranked. Indago's hill climbing (HC) starts from one configuration, proposes neighbors and keeps an improvement. Its genetic algorithm (GA) evolves a population by selection, crossover and mutation. Both can start from random inputs or stored failures. Saliency uses the sensitivity of the score to each feature, $\lvert\partial s/\partial x_j\rvert$, to guide mutation. Only the simulator determines whether the selected scene fails.
+
+\tabstart{tab:design}{Parking protocol. The two filters act on different stages of the pipeline.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule Setting & Original study & Replication\\\midrule
+Configurations per method & $10\times100$ & $10\times10$\\
+Search time per configuration & 5 s & 3 s\\
+Predictor training filter & 50\% & 50\%\\
+Prior failure filter for initialization & 30\% & 50\%\\
+\bottomrule\end{tabular*}\tabend
+
+We reload the authors' policy trained with hindsight experience replay \citep{her} and the four-layer predictor. Restoring the original 24 inputs preserves the meaning of the weights. The vector encodes the goal bay, heading, 20 parking occupancy indicators and two vehicle coordinates. We use the legacy Gym environment and split long evaluations into ten batches (Table~\ref{tab:design}).
+
+\subsection{Counting failures and measuring their spread}
+We cluster failed inputs and vehicle trajectories separately across methods. For proportions $p_j$ in $k$ clusters, coverage measures how many regions a method reaches and normalized entropy measures how evenly it distributes failures.
+\begin{equation}
+ C=\frac{1}{k}\sum_{j=1}^k \mathbf{1}[p_j>0],\qquad
+ H=-\frac{\sum_{j:p_j>0}p_j\log p_j}{\log k}.
+\end{equation}
+\tabstart{tab:parking}{Parking failures per 100 tests. The paper reports a mean across ten runs. Our totals pool ten batches. Input and trajectory metrics average ten clustering runs at fixed $k=5$.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Method and start & Paper & Ours & Input $C$ & Input $H$ & Path $C$ & Path $H$\\\midrule
+Random testing & 1 & 4 & .60 & .65 & .60 & .65\\
+Sampling & 13 & 18 & .20 & .00 & .40 & .22\\
+HC, random & 6 & 1 & .20 & .00 & .20 & .00\\
+HC, past failure & 13 & \textbf{20} & \textbf{1.00} & \textbf{.89} & .60 & .67\\
+GA, random & 8 & 5 & .20 & .00 & .40 & .31\\
+GA, past failure & 27 & 16 & .20 & .00 & .20 & .00\\
+\bottomrule\end{tabular*}\tabend
+
+Starting from past failures lifts HC from 1 to 20 detections and GA from 5 to 16 (Table~\ref{tab:parking}). HC and Sampling differ by two detections (Mann--Whitney $p=.875$ across batches). Their spatial contrast is larger. HC reaches all five input clusters while Sampling reaches one. With the automatically selected $k=2$, HC still covers both and Sampling one. Clusters describe scene geometry and may share a failure mechanism.
+
+The original 50\% gain summarizes three domains \citep{indago}. On Parking alone, seeded HC and Sampling both averaged 13. The original advantage of seeded GA (27 versus 13) reverses here. Shorter searches and a smaller pool of historical failures both change the opportunities for population search.
+\nextpage
+\section{Learning from paired interventions in Pong}
+\subsection{What would the challenger have scored without the move?}
+Parking varies the initial scene. In two-player Pong, we change what the other player does during a rally. The left challenger begins with a fixed imitation policy (student 29102). The right player is one of three deep Q-networks (DQN) trained for five million decisions each \citep{dqn}. Its weights stay fixed and its exploration probability is 0.05. We run the multiplayer Arcade Learning Environment through PettingZoo \citep{ale}. The first player to 21 points wins.
+
+\figstart
+\begin{tikzpicture}[box/.style={rounded corners=2pt,draw=slate,align=center,font=\small,minimum height=10mm},arr/.style={-{Latex[length=2mm]},thick,slate}]
+\node[box,text width=26mm] (s) at (0,0) {Saved state\\same rally};
+\node[box,text width=49mm] (a) at (5,0.86) {Continue with student};
+\node[box,text width=49mm] (b) at (5,-0.86) {Execute macro $a$\\then resume student};
+\node[box,text width=22mm] (c) at (9.3,0.86) {Next point $Y_0$};
+\node[box,text width=22mm] (d) at (9.3,-0.86) {Next point $Y_a$};
+\node[box,text width=22mm,draw=ocean,fill=ocean!6] (e) at (12.9,0) {Label\\$Y_a-Y_0$};
+\draw[arr] (s.east)--++(0.42,0) |- (a.west);
+\draw[arr] (s.east)--++(0.42,0) |- (b.west);
+\draw[arr] (a)--(c);\draw[arr] (b)--(d);
+\draw[arr] (c.east)--++(0.4,0) |- (e.west);
+\draw[arr] (d.east)--++(0.4,0) |- (e.west);
+\end{tikzpicture}
+\figend{fig:fork}{Paired training labels. The two continuations share the saved simulator state. In evaluation the challenger plays each match once, with no rollback.}
+
+In Figure~\ref{fig:fork}, $Y=1$ if the challenger wins the next ordinary point and 0 otherwise. We record service penalties separately. If either branch has no ordinary point within 600 decisions, the pair is censored. A loss turned into a win gives $+1$, the reverse gives $-1$, and unchanged outcomes give 0. Two branches can both win, in which case the new action earns no credit for the point.
+
+The predictor sees seven geometry features derived from the screen and seven action features. A macro is a legal sequence of 4, 8 or 16 decisions. The 31 parameter settings produce 27 distinct sequences. In our first study, scoring the entire menu and climbing locally selected the same action in 574 of 576 comparisons. Against target 2, guided actions helped on 27 pairs and hurt on 43. A model that scores only the chance of improvement can overlook costly mistakes.
+
+\subsection{A feedback rule for choosing the next test}
+For each state $s$ and sequence $a$, three networks estimate probabilities of benefit, no change and harm. The ensemble averages the net point effect $g$. The search score $S$ adds disagreement $\sigma_g$ and a bonus for sequences with few previous selections $n(a)$.
+\begin{equation}
+ g(s,a)=\overline{p_+(s,a)-p_-(s,a)},\qquad
+ S(s,a)=g(s,a)+0.25\,\sigma_g(s,a)+\frac{0.10}{\sqrt{1+n(a)}}.
+ \label{eq:gain}
+\end{equation}
+
+\topic{Initialization.}For each opponent and training seed we collect three random sequences in each of 24 opening families. We resample families with replacement to train three $14$--$32$--$32$--$3$ classifiers using cross-entropy and Adam for 200 epochs at learning rate 0.001.
+
+\topic{Selection and update.}Before each of three rounds, fit on the initial data and all earlier confirmations. For eight new openings per round, rank distinct sequences by Eq.~\ref{eq:gain}, execute paired continuations and store the outcomes. The static rule ranks by $g$ alone and abstains if the best estimate is nonpositive. The feedback arm continues to explore.
+
+\topic{Playing the match.}A separate $7$--$64$--$64$--$32$ network learns the next-point return from the screen geometry. Option 0 retains the student and options 1--31 activate macros. The player selects its highest valued option without querying the search ensemble. This separation lets us test whether information gathered by search transfers to play.
+
+\topic{Connecting search to learning.}After each batch, the learner adds observations from the paired trials to a replay buffer alongside examples from online play. Each chosen option receives $+1$ or $-1$ for the next point. We use batches of 64, a buffer of 20,000 examples and a smooth L1 loss. The proxy learns whether an action changed the result. The player learns the return of taking that action.
+
+\nextpage
+\section{Does wider search improve match play?}
+\subsection{Two experiments with separate budgets}
+In the first experiment, 4,500 learned-policy games compared five training conditions on three targets. The unchanged student already won 88 of 100 reference games against each target. Indago-assisted challengers won 90.7\%, 88.7\% and 97.7\%. Giving ordinary learning the frames that assistance spent on search reduced these margins to 1.3, 1.0 and 1.7 percentage points (Figure~\ref{fig:interval}). This experiment shares the Pong runs of our DQN replication project.
+
+The second experiment fixes the combined search and learning allowance at 400,000 emulator frames per run. We charge each assisted method for its entire initialization, both branches and online play. Feedback spends 68,468 frames on search on average (17.1\%). Five methods, three opponents and three training seeds give 45 runs. All use the same option learner. At 150,000 and 275,000 frames we evaluate 20 openings each. At the final budget we use all 50 held-out openings, giving 2,250 final games among 4,050 evaluations.
+
+\tabstart{tab:pong}{Second study. Breadth is the mean number of distinct sequences per 24 confirmations. Helpful and harmful counts pool nine runs per arm. Win rates use 150 matches per target.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule Training arm & Breadth & Help & Harm & Target 1 & Target 2 & Target 3\\\midrule
+Ordinary & -- & -- & -- & 80.0\% & 84.0\% & 96.0\%\\
+Random assistance & 15.9 & 35 & 25 & 79.3\% & 85.3\% & 96.7\%\\
+Indago-style HC & 1.4 & 37 & 30 & 84.0\% & 74.0\% & 96.7\%\\
+Static net benefit & 2.2 & 36 & 21 & 86.0\% & 77.3\% & 96.7\%\\
+Feedback & 9.9 & 35 & 37 & 83.3\% & 82.7\% & 93.3\%\\
+\bottomrule\end{tabular*}\tabend
+
+\figstart
+\begin{tikzpicture}[x=0.112cm,y=0.63cm,font=\small]
+\foreach \xx/\lab/\co in {0/A/slate,73/B/ocean}{
+\begin{scope}[shift={(\xx,0)}]
+\foreach \x in {-20,-10,0,10,20,30}{
+\draw[fog] (\x,0.55)--(\x,3.5);
+\node[below] at (\x,0.6){\scriptsize $\x$};}
+\draw[black!70] (0,.55)--(0,3.5);
+\ifnum\xx=0
+\node at (4,4.2) {\bfseries A. Indago vs. ordinary};
+\def\vals{3/-6.7/1.3/9.3,2/-7.7/1.0/9.7,1/-3/1.7/7.7}
+\else
+\node at (4,4.2) {\bfseries B. Feedback vs. Indago};
+\def\vals{3/-19.35/-0.7/14.7,2/-8.7/8.7/27.3,1/-12/-3.3/6}
+\fi
+\foreach \y/\lo/\v/\hi in \vals{
+\draw[\co,line width=1pt] (\lo,\y)--(\hi,\y);
+\foreach \xxi in {\lo,\hi} \draw[\co] (\xxi,\y-.12)--(\xxi,\y+.12);
+\fill[\co] (\v,\y) circle (2.25pt);
+\pgfmathtruncatemacro{\idx}{4-\y}
+\node[anchor=east] at (-21,\y){T\idx};
+\node[anchor=west] at (31,\y){$\v$};}
+\end{scope}}
+\end{tikzpicture}
+\figend{fig:interval}{Win-rate differences in percentage points with paired 95\% bootstrap intervals. A and B compare different training arms on separate sets of openings. Positive values favor the first method.}
+
+\subsection{The price of exploration}
+Table~\ref{tab:pong} explains why a broader search can leave match outcomes unchanged. Compared with HC, feedback finds about seven times as many distinct sequences but records seven more harmful flips and two fewer helpful ones. The static method declines 21 interventions against target 3. The exploration bonus and the decision to abstain both change across these arms.
+
+The feedback contrasts in Figure~\ref{fig:interval}B are $-0.7$, $+8.7$ and $-3.3$ points. The respective intervals are $[-19.35,14.67]$, $[-8.67,27.33]$ and $[-12.00,6.00]$. We resample training seeds and common opening families separately, retaining paired outcomes. With only three seeds the intervals allow gains and losses. Against ordinary learning, the feedback differences are $+3.3$, $-1.3$ and $-2.7$ points. These intervals also include zero. Even on target 2, feedback reaches 82.7\% while ordinary learning reaches 84.0\%.
+
+An intervention can reverse a single rally and still be a poor investment. If its effect is confined to a rare opening, searching further examples uses frames that ordinary learning can spend on common situations. A direct follow-up would randomize the abstention rule while fixing the candidate pool and the number of refits.
+\nextpage
+\section{When a gradient points out of bounds}
+\subsection{A continuous search space}
+An exhaustive pass is cheap for 27 Pong sequences. In BiGym 2.0 \citep{bigym}, each hand of a simulated Unitree G1 has a continuous three-dimensional target. The agent controls the upper body over a frozen GR00T-WBC controller at 50 Hz. In the Reach task, the hands must stay within 5 cm of both targets simultaneously for 50 consecutive steps, with a 700-step horizon.
+
+We trained a reaching policy by proximal policy optimization (PPO) \citep{ppo}. The first reward paid repeatedly for remaining near the goal. Hovering was profitable and success on the training distribution reached only 44\% after 1.61 million steps. We rewarded progress in holding the pose and added a completion bonus. After continued training to 1.81 million steps the policy succeeded on 100\% of the in-distribution check and 84\% of an expanded-range check. We froze this checkpoint for search experiments.
+
+\subsection{Diagnosing stalled hill climbing}
+In an initial comparison of 200 simulations per method, gradient HC detected failures in 44\%, Sampling in 96\% and full-range random mutation HC in 100\%. We reconstructed 200 search paths from saved inputs and random streams. Across 4,000 iterations, the steepest direction had at most one millionth of the coordinate range left in 3,355 iterations. In 185 paths the same axis was chosen in all 20 rounds. Generating 50 neighbors along that axis often produced indistinguishable scores.
+
+For input $x_j$ bounded by $[l_j,u_j]$, let $d_j$ be the distance to the bound in the direction of increasing score, divided by $u_j-l_j$. When the preferred axis is blocked, choose
+\begin{equation}
+ j^*=\arg\max_{j:\,d_j>10^{-6}} \left|\partial s(x)/\partial x_j\right|.
+\end{equation}
+If all axes are blocked we keep the original choice. Table~\ref{tab:reach} reports a new batch paired by test index. Each row uses the same partition fitted to 1,353 archived failures.
+
+\tabstart{tab:reach}{Fresh Reach simulations. Counts in the five input clusters sum to the number of failures. The cluster labels are local to Reach.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule Search rule & Failures / 100 & C1 & C2 & C3 & C4 & C5 & Occupied\\\midrule
+Steepest axis & 54 & 3 & 13 & 18 & 8 & 12 & 5\\
+Axis fallback & 100 & 58 & 0 & 0 & 13 & 29 & 3\\
+Sampling & 96 & 50 & 0 & 0 & 46 & 0 & 2\\
+Random full-range HC & 100 & 100 & 0 & 0 & 0 & 0 & 1\\
+\bottomrule\end{tabular*}\tabend
+
+Fallback alone detected 46 failures missed by the steepest-axis rule, with zero discordant pairs in the reverse direction. Resampling ten blocks of ten paired positions 20,000 times gives a 95\% interval of 40 to 52 percentage points for the gain. Against Sampling the gap is four points (exact McNemar $p=.125$). Both HC variants that reach 100 failures still differ in the input regions they cover. The detected failures in these four rows are timeouts.
+
+\topic{Preserving coverage.}In the earlier 200-test study we also combined a safety-margin predictor with a penalty for proximity to archived inputs and restarts after stagnation. This raised detection from 44\% to 60\% at input entropy 0.91. A separate sweep at 2,500 queries gave 47\% and 81\%, respectively. These experiments change several components together.
+
+High predictions can also reflect extrapolation. In a narrower in-distribution test, the top choices from pools of 10,000 candidates received a mean score of .77, yet only two of 100 failed. When the search selects extremes, checking the observed frequency in the selected subset becomes especially important.
+
+\nextpage
+\section{Ranking the consequences of a failed grasp}
+\subsection{Identical failure counts, different outcomes}
+In PickBox the robot must pick up a box and put it in place. We vary its initial stance and the box pose in six dimensions. The official Opus policy (opus-s2) achieved 99\% success under default conditions. Over a wider tabletop range, 38 of 100 random tests failed. A surrogate fitted on a separate 160-case Latin hypercube pilot (70 failures) selected 100 failures in 100 tests. The last figure measures how well search concentrates failure cases. Estimating operational risk would require the distribution of actual starts.
+
+We distinguish task completion (level 0), timeout or noncompletion (1), a dropped box or edge collision (2), and a fall (3). For the Astra policy (astra-s2), Sampling and failure-seeded GA both returned 100 failed trials. Figure~\ref{fig:severity} shows why the binary label loses useful information.
+
+\figstart
+\begin{tikzpicture}[x=.112cm,y=.65cm,font=\small]
+\foreach \n/\v/\u/\name in {2/85/15/Sampling,1/17/83/GA}{
+\node[anchor=east] at (-2,\n){\name};
+\fill[plum] (0,\n-.32) rectangle (\v,\n+.32);
+\fill[fog!80] (\v,\n-.32) rectangle (100,\n+.32);
+\node[white] at (\v/2,\n){\bfseries \v};
+\node[slate] at ({(\v+100)/2},\n){\bfseries \u};}
+\fill[plum] (1,-.12) rectangle (3.6,.28);
+\node[anchor=west] at (4,.08){Drop or edge collision};
+\fill[fog!80] (55,-.12) rectangle (57.6,.28);
+\node[anchor=west] at (58,.08){Timeout only};
+\end{tikzpicture}
+\figend{fig:severity}{Astra PickBox, 100 tests per method. Sampling exposes five times as many level-2 events. Neither group contains a fall.}
+
+\subsection{Choosing five of the next ten simulations}
+We keep the candidate generator fixed and prioritize cases with severity at least 2. After observing 20 outcomes, each rule selects five of ten candidates in each of eight batches, then sees only its selected labels. The score counts severe cases among the five nearest tested inputs. The full rule weights squared distances by $w_j=1+n r_j^2$, where $r_j$ correlates feature $j$ with the severe-event indicator in $n$ observed cases. We use circular distance for yaw. A tie favors the candidate farthest from past and current selections. The simplified rule omits feature weighting.
+
+\tabstart{tab:rank}{Level-2 or higher events. Replay uses nine pools with 60 selections each. Fresh Opus results use 60 selections per rule from the same 100 new simulations.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule Priority rule & Replay / 540 & Regions / 90 & Fresh / 60\\\midrule
+Original failure score & 274 & 59 & 16\\
+Nearest neighbors & 301 & 63 & 19\\
+Weighted with tie-break & 302 & 67 & 19\\
+Unweighted with tie-break & 304 & 69 & 20\\
+Weighted only, post hoc & 301 & 65 & 22\\
+\bottomrule\end{tabular*}\tabend
+
+Table~\ref{tab:rank} counts regions within each pool separately. The simplified rule was selected after development. For the fresh check we used the Opus pool with its largest development gain and refitted the common upstream predictor. Choices were locked before each batch ran. The full rule tied plain neighbors, and the simplified rule gained one event over them. The largest fresh count, 22, emerged from post hoc comparison.
+
+The 100 fresh simulations are shared across rules. We can compare their selections at equal budgets because each rule updates from its own choices alone. Reordering the development batches 200 ways put the full rule ahead of plain neighbors 142 times, level 10 times and behind 48 times. The same underlying cases recur across orders.
+
+\topic{Contact during successful trials.}A separate pilot paired Astra and Opus on 25 default and 25 expanded scenes with matched seeds. Both succeeded in 30 pairs. In two of these pairs only Astra touched the cabinet rim. A step-level contact flag can preserve that distinction even when the box reaches its destination.
+\nextpage
+\section{Which counterexamples could guide program repair?}
+\subsection{A reference policy as a feasibility check}
+A failed trial supplies a useful debugging target when another controller can complete it. For example, a hand target outside the reach of every strategy would say little about a particular program. We therefore replay each failure with the frozen PPO controller under the same targets and simulator seed. A successful replay provides a witness of feasibility. When PPO also fails, feasibility remains open.
+
+We freeze one control program per language model and give each program target coordinates and inverse kinematics tools. Each sees the same 64 pilot configurations. We fit a separate predictor only when the pilot has at least three successes and three failures. For each of 24 fresh seeds, generate one pool of 1,000 configurations. Random testing takes the first candidate, while Sampling takes the highest score for that program. All programs share the random tests. Their selected tests can differ.
+
+\tabstart{tab:program}{Frozen programs on Reach. The last two columns count failures that PPO could solve. Each test arm uses 24 trials. Lightning had only two pilot successes.}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule & Pilot passes & \multicolumn{2}{c}{Failures} & \multicolumn{2}{c}{PPO-solvable failures}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Program & / 64 & Random & Sampling & Random & Sampling\\\midrule
+Hy4 Flash & 45 & 7 & 24 & 5 & 18\\
+DeepSeek V4.1 Flash & 5 & 17 & 24 & 14 & 12\\
+Nemotron 3.5 Super VL & 49 & 2 & 9 & 1 & 3\\
+Nemotron 3.5 Lightning & 2 & 23 & -- & 19 & --\\
+\bottomrule\end{tabular*}\tabend
+
+Table~\ref{tab:program} gives two different answers to the question of whether guided testing helps. On Hy4, Sampling finds 17 additional failures and 13 more with a successful PPO replay. On DeepSeek, the number of failures rises by seven while the number with a successful replay falls by two. Ranking programs by these raw counts would conflate program quality with the difficulty of their selected inputs.
+
+For the three programs with fitted predictors, the counts of seed pairs in which only Sampling failed were 17, 7 and 7 in table order. In the reverse direction all counts were zero. The corresponding two-sided exact paired tests give $p<.001$, $p=.0156$ and $p=.0156$ before adjustment. The unit of comparison is a candidate pool and seed, since the chosen targets can differ within a pair.
+
+\subsection{Replaying the same targets across programs}
+We replayed the 12 selected DeepSeek failures completed by PPO on the other three programs. Hy4 and Lightning completed none. Super VL completed four. In one shared scene PPO finished in 194 steps. Three programs never reached both targets together. Super VL reached both but held the pose for just 24 consecutive steps, short of the required 50. The same timeout label suggests different repairs for reaching and for maintaining a pose.
+
+These 12 scenes were selected for a specific weakness. They support a targeted regression suite. A repair experiment should keep these cases for diagnosis and reserve additional unseen targets for a final comparison. Measuring both would separate a fix to the known examples from an improvement that transfers.
+
+\section{What should the next test optimize?}
+The three studies suggest a practical sequence of decisions. First specify the action that follows a test. A tester mapping the operating envelope needs coverage. A player choosing a move needs its incremental effect relative to continuing play. A developer repairing a control program needs a reproducible failure and evidence that the task is feasible. The best candidate can change with each choice.
+
+\nextpage
+\section{Validity, reproducibility and responsibilities}
+\topic{Selection and generalization.}Models trained on yesterday's weaknesses may rank today's failures poorly. In a separate Parking audit, 46 of 2,085 late-training episodes failed. With 0, 30, 50 and 70\% filtering, the areas under the receiver operating characteristic curve were .653, .516, .457 and .669. The 50\% filter also reduced the historical failure pool from 529 to 132 cases. A time-ordered validation set helps distinguish a useful ranking from one fitted to earlier behavior.
+
+\topic{Metrics and cost.}Diversity depends on the representation and partition \citep{nexus}. A method can explore many inputs yet repeat the same timeout. Search also competes with training for simulator frames. In Reach, scoring 10,000 candidates in a batch took 1.69 ms per selection versus 105.2 ms for gradient HC in the original comparison. In Pong the simulator-frame budget leaves surrogate fitting time outside the comparison. The relative cost of simulation and prediction therefore matters when choosing a method.
+
+\topic{Reproducibility.}Parking uses Python 3.8 and Gym 0.21. The project retains per-seed summaries for this case. The second Pong study uses Python 3.12, PyTorch 2.4.1 and an RTX 3080 Laptop GPU with training seeds 2411--2413. Its paired labels and game records support recomputation of Table~\ref{tab:pong}. In Reach, rerunning 30 historical cases across platforms reproduced 26 labels. We therefore compare paired methods within the same run environment. We report the 50-pair contact pilot separately from the severity experiment.
+
+\topic{Ethics, social impact, licensing and safety.}A stress test deliberately overrepresents difficult starts. Presenting its failure rate as everyday risk could mislead operators. A single successful placement can also hide contact that would matter to a nearby person. We keep the tests in simulation, report contacts separately and flag numerical instability before classifying a fall. Physical use would require supervised trials, workspace limits and independent stopping procedures. Reuse of benchmark assets, model weights and game software follows their respective licenses. The project excludes game ROMs from redistribution.
+
+\section{Conclusion}
+Past failures gave Parking search a useful starting point. In Pong, repeated feedback broadened exploration, while the benefit to complete matches remained uncertain. In Reach, a small change to the feasible search direction recovered 46 missed failures per 100 tests. PickBox and the program trials show what to measure next once failure counts saturate. Recording the consequence and a feasible alternative makes a counterexample more useful for repair.
+
+\small
+\topic{Contributions.}Kunlong Shen conducted the Parking and BiGym studies and prepared the presentation. Bowen Chen developed the Pong experiments, checked Parking summaries and prepared the report. AI tools assisted coding, analysis and manuscript preparation.
+
+\begingroup\latin\small\linespread{1.00}\selectfont
+\ifzh\renewcommand{\refname}{{\cn 参考文献}}\fi
+\setlength{\bibsep}{2pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

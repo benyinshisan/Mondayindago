@@ -1,0 +1,54 @@
+\usepackage{arxiv}
+\usepackage{fontspec}
+\newfontfamily\cn{Study-Regular.ttf}[Path=fonts/,BoldFont=Study-Bold.ttf,ItalicFont=Study-Regular.ttf,BoldItalicFont=Study-Bold.ttf]
+\newfontfamily\latin{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption,tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\definecolor{ocean}{HTML}{086864}
+\definecolor{plum}{HTML}{914329}
+\definecolor{slate}{HTML}{273E58}
+\definecolor{fog}{HTML}{CAD5DA}
+\captionsetup{hypcap=false,font=small,labelfont=bf,skip=6pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\headeright}{AI Applications}
+\renewcommand{\shorttitle}{From Learning Aid to Safety Probe}
+\renewcommand{\undertitle}{Research Report}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\tabstart}[2]{\begin{minipage}{\linewidth}\captionof{table}{#2}\label{#1}\centering\small}
+\newcommand{\tabend}{\end{minipage}\par}
+\newcommand{\figstart}{\begin{minipage}{\linewidth}\centering}
+\newcommand{\figend}[2]{\captionof{figure}{#2}\label{#1}\end{minipage}\par}
+\newcommand{\nextpage}{\par\clearpage}
+\newcommand{\topic}[1]{\textbf{#1}\enspace}
+\hypersetup{pdftitle={From Learning Aid to Safety Probe},pdfauthor={Kunlong Shen; Bowen Chen},pdfsubject={Replicating Indago and testing its extensions in Pong and BiGym 2.0}}
+\ifzh
+ \setmainfont{Study-Regular.ttf}[Path=fonts/,BoldFont=Study-Bold.ttf,ItalicFont=Study-Regular.ttf,BoldItalicFont=Study-Bold.ttf]
+ \rhead{\latin\footnotesize\scshape AI Applications}
+ \chead{\latin From Learning Aid to Safety Probe}
+ \renewcommand{\sc}{\upshape}
+ \renewcommand{\textsc}[1]{#1}
+ \linespread{1.27}
+ \XeTeXlinebreaklocale "zh"
+ \XeTeXlinebreakskip=0pt plus 0.6pt
+ \renewcommand{\figurename}{图}
+ \renewcommand{\tablename}{表}
+ \renewcommand{\refname}{参考文献}
+ \renewcommand{\keywordname}{\textbf{关键词}}
+ \renewenvironment{abstract}{\centerline{\large\bfseries 摘要}\begin{quote}}{\end{quote}}
+ \title{\normalfont\LARGE\bfseries 从辅助学习到安全风险探测\\[4pt]\large Indago 复现及其在对抗学习与机器人测试中的应用}
+ \hypersetup{pdftitle={从辅助学习到安全风险探测},pdfauthor={沈坤龙、陈博文}}
+\else
+ \linespread{1.10}
+ \title{From Learning Aid to Safety Probe\\[3pt]{\normalfont\large Replicating Indago and Testing Its Extensions in Pong and BiGym 2.0}}
+\fi
+\author{\latin\bfseries Kunlong Shen ({\cn 沈坤龙})\\2260031685
+\And \latin\bfseries Bowen Chen ({\cn 陈博文})\\2260031814}
+\date{\latin Macau University of Science and Technology\\AI Applications \enspace $\cdot$ \enspace December 2026}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}

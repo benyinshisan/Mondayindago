@@ -1,5 +1,8 @@
 # 课程报告提交检查
 
+> 本文为 12 月 10 日反馈实验阶段材料。涵盖 Parking、Pong 和 BiGym 2.0 的双语论文与提交核对表见[课程报告索引](final-report.md)。
+
+
 陈博文 2260031814 · 2026-12-10
 
 文件：indago-reproduction-paper.pdf；11页。源文件：course-report.md；文献：references.bib。
