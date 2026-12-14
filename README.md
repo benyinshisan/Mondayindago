@@ -1,5 +1,14 @@
 # Indago：官方 Parking 复现（课程第二次 pre + 论文）
 
+## 课程论文 · 从辅助学习到安全风险探测
+
+**沈坤龙 2260031685　陈博文 2260031814**
+
+[中文论文](docs/deliverables/indago-final/indago-reproduction-paper.pdf) · [English paper](docs/deliverables/indago-final/indago-reproduction-paper-en.pdf) · [LaTeX 源包](docs/deliverables/indago-final/indago-reproduction-source.zip) · [报告与证据索引](docs/final-report.md) · [31 页演示](slides/Monday-Indago-english-academic.pptx)
+
+历史失败帮助泊车搜索覆盖更多区域。Pong 的反馈实验检验探索广度能否转化为整局胜率。BiGym 2.0 的双臂触达、搬箱和控制程序测试进一步考察失效后果与反例的可完成性。
+
+
 > **2026-11-17 换题后**：正式复现改为官方 Indago 的 **Parking** 案例——预训练 HER agent + 已训 24 维 AVF surrogate，比较 sampling 与 Indago 搜索；并已拓展至 **BiGym 2.0（Unitree G1）人形具身安全红队**（详见 [docs/bigym2-empirical-findings.md](docs/bigym2-empirical-findings.md)）。
 > **面向 12.14 Pre 的人工代码与数据 Review 检查点指南（CP1–CP5）**：请直接查看 **[docs/review-guide.md](docs/review-guide.md)**。
 > 详细设置、结果、工程坑见 **[docs/official-repro.md](docs/official-repro.md)**。
@@ -27,7 +36,7 @@
 
 每格合计三个方法种子、150局。反馈方法减少了候选集中；相对现有Indago的胜率差依次为−0.7、+8.7、−3.3个百分点，三个配对区间均覆盖零。当前实验未确立额外学习效率优势，完整区间、负向结果与下一步设计见报告。
 
-- [11页课程报告 PDF](docs/deliverables/indago-reproduction-paper.pdf)、[可编辑源](docs/course-report.md)、[参考文献](docs/references.bib)、[一页提交检查表](docs/deliverables/indago-reproduction-checklist.pdf)。
+- [11页反馈实验阶段报告 PDF](docs/deliverables/indago-reproduction-paper.pdf)、[可编辑源](docs/course-report.md)、[参考文献](docs/references.bib)、[一页提交检查表](docs/deliverables/indago-reproduction-checklist.pdf)。
 - [17页可编辑 PPTX](slides/Monday-Indago-feedback-presentation.pptx)、[展示 PDF](slides/Monday-Indago-feedback-presentation.pdf)、[11分钟讲解安排与六项问答](slides/feedback-speaker-notes.md)。
 - [逐次数据、训练样本、模型与图表](results/pong_feedback/README.md)、[冻结协议](docs/pong-feedback-protocol.md)、[复跑说明](docs/pong-feedback-reproduction.md)。
 - [有益干预回放](results/pong_feedback/demonstrations/beneficial.gif)、[有害干预回放](results/pong_feedback/demonstrations/harmful.gif)：同状态双分支逐项匹配原记录。
@@ -176,7 +185,7 @@ Sampling 與 HC 在 574/576 次選擇中相同，指出小動作空間和搜索�
 
 `src/indago_lite/pong_behaviour.py` 是新的 Pong 方法模組；其餘早期 CartPole
 結果仍按上文標為歷史探索。Parking 原有六方法統計已完成算術核驗。
-週一最終 report 依使用者安排暫緩。
+
 
 展示材料：[14 頁主展示＋3 頁備用](slides/Monday-Indago-presentation.pptx)，
 [12 分鐘中文講稿與問答](slides/speaker-notes.md)。實際彩排在 #3 記錄。

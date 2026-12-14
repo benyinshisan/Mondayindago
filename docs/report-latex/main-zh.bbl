@@ -1,0 +1,58 @@
+\begin{thebibliography}{8}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Andrychowicz et~al.(2017)Andrychowicz, Wolski, Ray, Schneider, Fong,
+  Welinder, McGrew, Tobin, Abbeel, and Zaremba]{her}
+Marcin Andrychowicz, Filip Wolski, Alex Ray, Jonas Schneider, Rachel Fong,
+  Peter Welinder, Bob McGrew, Josh Tobin, Pieter Abbeel, and Wojciech Zaremba.
+\newblock Hindsight experience replay.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2017.
+
+\bibitem[Bartlett et~al.(2025)Bartlett, Liem, and Panichella]{nexus}
+Antony Bartlett, Cynthia Liem, and Annibale Panichella.
+\newblock The pursuit of diversity: Multi-objective testing of deep
+  reinforcement learning agents.
+\newblock \emph{arXiv preprint arXiv:2510.14727}, 2025.
+
+\bibitem[Biagiola and Tonella(2024)]{indago}
+Matteo Biagiola and Paolo Tonella.
+\newblock Testing of deep reinforcement learning agents with surrogate models.
+\newblock \emph{ACM Transactions on Software Engineering and Methodology},
+  33\penalty0 (3), 2024.
+
+\bibitem[Mnih et~al.(2015)Mnih, Kavukcuoglu, Silver, et~al.]{dqn}
+Volodymyr Mnih, Koray Kavukcuoglu, David Silver, et~al.
+\newblock Human-level control through deep reinforcement learning.
+\newblock \emph{Nature}, 518:\penalty0 529--533, 2015.
+
+\bibitem[Schulman et~al.(2017)Schulman, Wolski, Dhariwal, Radford, and
+  Klimov]{ppo}
+John Schulman, Filip Wolski, Prafulla Dhariwal, Alec Radford, and Oleg Klimov.
+\newblock Proximal policy optimization algorithms.
+\newblock \emph{arXiv preprint arXiv:1707.06347}, 2017.
+
+\bibitem[Terry et~al.(2020)Terry, Black, and Santos]{ale}
+J.~K. Terry, Benjamin Black, and Luis Santos.
+\newblock Multiplayer support for the arcade learning environment.
+\newblock \emph{arXiv preprint arXiv:2009.09341}, 2020.
+
+\bibitem[Uesato et~al.(2019)Uesato, Kumar, Szepesv{\'a}ri, Erez, Ruderman,
+  Anderson, Dvijotham, Heess, and Kohli]{uesato}
+Jonathan Uesato, Ananya Kumar, Csaba Szepesv{\'a}ri, Tom Erez, Avraham
+  Ruderman, Keith Anderson, Krishnamurthy Dvijotham, Nicolas Heess, and
+  Pushmeet Kohli.
+\newblock Rigorous agent evaluation: An adversarial approach to uncover
+  catastrophic failures.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+
+\bibitem[Zhang et~al.(2026)Zhang, Zhu, Chen, Tuya, and James]{bigym}
+Zexi Zhang, Zecheng Zhu, Zidong Chen, Zulkhuu Tuya, and Stephen James.
+\newblock {BiGym 2.0}: Benchmarking learned and agent-developed policies for
+  humanoid household manipulation.
+\newblock \emph{arXiv preprint arXiv:2610.07594}, 2026.
+
+\end{thebibliography}
